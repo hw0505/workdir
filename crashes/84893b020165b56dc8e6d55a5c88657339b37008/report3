@@ -1,0 +1,58 @@
+EXT4-fs (loop7): mounted filesystem without journal. Opts: stripe=0x0000000000000002,usrjquota=./file0,nolazytime,inlinecrypt,noload,quota,nogrpid,journal_dev=0x0000000000000004,,errors=continue. Quota mode: writeback.
+ext4 filesystem being mounted at /57/file0 supports timestamps until 2038 (0x7fffffff)
+------------[ cut here ]------------
+Trying to write to read-only block-device loop0 (partno 0)
+WARNING: CPU: 1 PID: 245 at block/blk-core.c:700 bio_check_ro -5.14/block/blk-core.c:700 [inline]
+WARNING: CPU: 1 PID: 245 at block/blk-core.c:700 submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Modules linked in:
+CPU: 1 PID: 245 Comm: syz-executor Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:bio_check_ro -5.14/block/blk-core.c:700 [inline]
+RIP: 0010:submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Code: 00 00 45 0f b6 a4 24 38 03 00 00 48 89 ef 48 8d 74 24 50 e8 2c a0 fe ff 48 c7 c7 c0 07 f7 bd 48 89 c6 44 89 e2 e8 f3 31 c0 01 <0f> 0b e9 52 f9 ff ff e8 fe 63 63 ff 4c 89 e2 48 b8 00 00 00 00 00
+RSP: 0018:ffff88800e82fb18 EFLAGS: 00010282
+RAX: 0000000000000000 RBX: 1ffff11001d05f69 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffff88800e1b2e80 RDI: ffffed1001d05f55
+RBP: ffff88800ecf1200 R08: ffffffffbb05ed23 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed100da25cca R12: 0000000000000000
+R13: ffff88800ecf1210 R14: ffff888003c58000 R15: ffff888004a10000
+FS:  0000555556d52a00(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fc7217bdd38 CR3: 000000000e030000 CR4: 0000000000750ee0
+PKRU: 80000000
+Call Trace:
+ submit_bio_noacct+0x7e/0xeb0 -5.14/block/blk-core.c:1028
+ submit_bio+0x17e/0x340 -5.14/block/blk-core.c:1105
+ submit_bh_wbc.isra.0+0x4e4/0x690 -5.14/fs/buffer.c:3050
+ submit_bh -5.14/fs/buffer.c:3056 [inline]
+ __sync_dirty_buffer+0x157/0x3a0 -5.14/fs/buffer.c:3151
+ fat_set_state+0x22b/0x310 -5.14/fs/fat/inode.c:709
+ fat_put_super+0x3b/0xc0 -5.14/fs/fat/inode.c:735
+ generic_shutdown_super+0x147/0x370 -5.14/fs/super.c:465
+ kill_block_super+0x9d/0xf0 -5.14/fs/super.c:1395
+ deactivate_locked_super+0x8e/0xf0 -5.14/fs/super.c:335
+ deactivate_super -5.14/fs/super.c:366 [inline]
+ deactivate_super+0xad/0xd0 -5.14/fs/super.c:362
+ cleanup_mnt+0x347/0x4b0 -5.14/fs/namespace.c:1136
+ task_work_run+0xff/0x1c0 -5.14/kernel/task_work.c:164
+ tracehook_notify_resume -5.14/include/linux/tracehook.h:189 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:175 [inline]
+ exit_to_user_mode_prepare+0x145/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f4c91fb609b
+Code: ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 90 f3 0f 1e fa 31 f6 e9 05 00 00 00 0f 1f 44 00 00 f3 0f 1e fa b8 a6 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd52f8cef8 EFLAGS: 00000246 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 00007f4c91fb609b
+RDX: 00007f4c91e4f130 RSI: 0000000000000009 RDI: 00007ffd52f8cfc0
+RBP: 00007ffd52f8cfc0 R08: 00007f4c9203877e R09: 00007ffd52f8cd80
+R10: 00000000fffffffb R11: 0000000000000246 R12: 00007f4c9203875a
+R13: 00007ffd52f8e060 R14: 0000555556d658f0 R15: 00007ffd52f8e030
+---[ end trace caf9305754b70c9b ]---
+loop3: detected capacity change from 0 to 2048
+EXT4-fs (loop3): mounted filesystem without journal. Opts: noload,discard,noblock_validity,delalloc,barrier,i_version,bsddf,,errors=continue. Quota mode: none.
+ext4 filesystem being mounted at /51/file0 supports timestamps until 2038 (0x7fffffff)
+audit: type=1400 audit(1752756788.686:28): avc:  denied  { create } for  pid=5243 comm="syz.0.445" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=dccp_socket permissive=1
+loop1: detected capacity change from 0 to 2048

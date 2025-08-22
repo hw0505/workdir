@@ -1,0 +1,18 @@
+Select Item: 0x0
+FW CFG Signature: 0x554D4551
+Select Item: 0x1
+FW CFG Revision: 0x3
+QemuFwCfg interface (DMA) is supported.
+WARNING: Tpm2RegisterTpm2DeviceLib - does not support 286BF25A-C2C3-408C-B3B4-25E6758B7317 registration
+Error: Image at 0003E01B000 start failed: Unsupported
+Loading driver 378D7B65-8DA9-4773-B6E4-A47826A833E1
+Tcg2Protocol = 0, CcMeasurementProtocol = 3E0338E0
+DxeTpm2MeasureBootHandler - Success
+InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B 3D56BC40
+Loading driver at 0x0003E186000 EntryPoint=0x0003E189365 PcRtc.efi
+InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF 3D56B998
+ProtectUefiImageCommon - 0x3D56BC40
+  - 0x000000003E186000 - 0x0000000000006000
+SetUefiImageMemoryAttributes - 0x000000003E186000 - 0x0000000000001000 (0x0000000000004000)
+SetUefiImageMemoryAttributes - 0x000000003E187000 - 0x0000000000004000 (0x0000000000020000)
+SetUefiImageMemoryAttributes - 0x000000003E18B000 - 0x0000000000001000 (0x0000000000004000)

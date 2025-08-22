@@ -1,0 +1,317 @@
+last executing test programs:
+
+672.632981ms ago: executing program 2 (id=3):
+openat$selinux_create(0xffffffffffffff9c, 0x0, 0x2, 0x0)
+kcmp(0x0, 0x0, 0x2, 0xffffffffffffffff, 0xffffffffffffffff)
+lstat(0x0, 0x0)
+newfstatat(0xffffffffffffff9c, 0x0, 0x0, 0x5100)
+setresuid(0x0, 0x0, 0x0)
+syz_mount_image$ext4(&(0x7f0000000740)='ext4\x00', &(0x7f0000000000)='./file2\x00', 0x3000440, &(0x7f0000000200)={[{@quota}, {@discard}, {@noinit_itable}, {@delalloc}, {@errors_remount}, {@nodioread_nolock}, {}]}, 0x1, 0x73e, &(0x7f0000000800)="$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")
+getsockopt$SO_TIMESTAMP(0xffffffffffffffff, 0x1, 0x3f, 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+write(r0, &(0x7f0000000080)="01", 0x1)
+
+582.94576ms ago: executing program 2 (id=9):
+socketpair$unix(0x1, 0x1, 0x0, &(0x7f0000000040))
+pselect6(0x0, 0x0, 0x0, 0x0, 0x0, 0x0)
+mmap(&(0x7f0000000000/0x1000)=nil, 0x1000, 0x2000005, 0x32, 0xffffffffffffffff, 0x0)
+listxattr(0x0, 0x0, 0x0)
+ioctl$AUTOFS_DEV_IOCTL_VERSION(0xffffffffffffffff, 0xc0189371, 0x0)
+syz_open_procfs$namespace(0x0, 0x0)
+readahead(0xffffffffffffffff, 0x400, 0x6)
+ioctl$CDROMSTOP(0xffffffffffffffff, 0x5307)
+gettid()
+capset(0x0, 0x0)
+socket$inet_tcp(0x2, 0x1, 0x0)
+perf_event_open(&(0x7f00000000c0)={0x1, 0x80, 0x8, 0x5, 0x3, 0xf, 0x0, 0x2, 0x5d5f23481b284f70, 0x1, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x0, 0x5, 0x4, @perf_config_ext={0xfffffffffffffffb, 0x9}, 0x10a9a2, 0x7fffffffffffffff, 0xbf7b, 0x7, 0xffffffffffffffff, 0x2ee, 0xcd, 0x0, 0x3, 0x0, 0xfffffffffffffffd}, 0xffffffffffffffff, 0x0, 0xffffffffffffffff, 0xa)
+
+266.260323ms ago: executing program 0 (id=1):
+openat$full(0xffffffffffffff9c, &(0x7f0000000080), 0x28680, 0x0)
+r0 = syz_io_uring_setup(0x7d5c, &(0x7f0000000080)={0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}, &(0x7f0000000100), &(0x7f0000000300))
+io_uring_enter(r0, 0x1, 0x1, 0x1, 0x0, 0x0)
+syz_open_dev$tty20(0xc, 0x4, 0x1)
+r1 = openat$sndseq(0xffffffffffffff9c, &(0x7f0000000080), 0x121142)
+fcntl$dupfd(r1, 0x406, r1)
+r2 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+sched_setaffinity(r2, 0x8, &(0x7f0000000000)=0xfffffffffffffff7)
+newfstatat(0xffffffffffffff9c, &(0x7f0000004e80)='./file0\x00', &(0x7f0000004ec0), 0x1000)
+r3 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+setpgid(0x0, r3)
+
+153.391667ms ago: executing program 0 (id=10):
+ioprio_set$uid(0x0, 0x0, 0x0)
+r0 = socket$inet6_icmp_raw(0xa, 0x3, 0x3a)
+ioctl$sock_inet6_SIOCDELRT(r0, 0x890c, 0x0)
+rseq(&(0x7f0000000000), 0x20, 0x0, 0x0)
+unlinkat(0xffffffffffffff9c, &(0x7f00000003c0)='./file2\x00', 0x0)
+syz_io_uring_setup(0x4c30, &(0x7f00000010c0)={0x0, 0xa21e, 0x2, 0x2, 0xe3}, &(0x7f0000001140), &(0x7f0000000180))
+mknodat(0xffffffffffffff9c, &(0x7f00000000c0)='./file2\x00', 0x81c0, 0x0)
+
+64.368638ms ago: executing program 0 (id=11):
+openat$hpet(0xffffffffffffff9c, &(0x7f0000000000), 0x400, 0x0)
+syz_open_dev$loop(&(0x7f0000000000), 0x4, 0x40401)
+syz_open_dev$tty20(0xc, 0x4, 0x1)
+mq_open(&(0x7f00000000c0)='ipvs\x00', 0x40, 0x112, 0x0)
+close_range(0xffffffffffffffff, 0xffffffffffffffff, 0x2)
+pselect6(0x40, &(0x7f0000003880)={0x78, 0xfffffffffffffffa, 0xe2fa, 0x6, 0x8, 0x200000000000fff, 0x4, 0x3}, 0x0, 0x0, 0x0, 0x0)
+
+63.696924ms ago: executing program 0 (id=12):
+r0 = syz_open_dev$tty1(0xc, 0x4, 0x1)
+pipe(&(0x7f0000000000)={<r1=>0x0, <r2=>0x0})
+fsetxattr$security_capability(r2, 0x0, 0x0, 0x0, 0x2)
+prlimit64(0x0, 0x2, &(0x7f0000000080)={0x2, 0xb8000000000}, 0x0)
+r3 = creat(&(0x7f0000000000)='./file0\x00', 0x122)
+finit_module(r3, 0x0, 0x2)
+ioctl$KDSKBENT(r0, 0x4b47, &(0x7f00000001c0)={0x44, 0x1, 0x4})
+openat$selinux_load(0xffffffffffffff9c, &(0x7f0000000000), 0x2, 0x0)
+socket$inet_tcp(0x2, 0x1, 0x0)
+r4 = openat$selinux_access(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)
+syz_clone3(&(0x7f0000000200)={0x109004091, 0x0, 0x0, 0x0, {0x15}, 0x0, 0x0, 0x0, 0x0, 0x0, {r1}}, 0x58)
+copy_file_range(r4, &(0x7f0000000100)=0x97f, r0, &(0x7f0000000140)=0x5, 0x1, 0x0)
+
+0s ago: executing program 0 (id=13):
+r0 = socket$igmp(0x2, 0x3, 0x2)
+r1 = syz_open_procfs(0x0, &(0x7f0000000140)='net/ip_tables_names\x00')
+read$snapshot(r1, &(0x7f00000006c0)=""/198, 0xc6)
+socket$inet6_tcp(0xa, 0x1, 0x0)
+prctl$PR_SET_MM(0x23, 0x4, &(0x7f0000ffe000/0x1000)=nil)
+setsockopt$MRT_ADD_MFC(r0, 0x0, 0xcc, &(0x7f0000000280)={@loopback, @rand_addr=0x64010102, 0x0, "5975f4810e24bc093524455665e75000ceb7bf1ba72aa3dda19be095f906f6e2", 0x5f, 0x200, 0x1, 0x5}, 0x3c)
+r2 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+r3 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0x0)
+migrate_pages(r2, 0x2, &(0x7f0000000000)=0x7, &(0x7f0000000080)=0xd)
+unlink(&(0x7f0000000080)='.\x00')
+r4 = syz_open_dev$evdev(&(0x7f0000000300), 0x2, 0x0)
+set_robust_list(&(0x7f0000000080)={0x0, 0x9}, 0x18)
+r5 = syz_open_dev$evdev(&(0x7f0000001500), 0x2, 0x100)
+ioctl$EVIOCGRAB(r5, 0x40044590, 0x0)
+r6 = openat$selinux_checkreqprot(0xffffffffffffff9c, &(0x7f00000004c0), 0x0, 0x0)
+poll(&(0x7f00000007c0)=[{r4, 0x281}, {r6, 0x4f0}], 0x2, 0xfffffff7)
+fcntl$setlease(r3, 0x400, 0x1)
+r7 = socket$igmp(0x2, 0x3, 0x2)
+timer_create(0x3, 0x0, &(0x7f0000000040)=<r8=>0x0)
+timer_settime(r8, 0x0, &(0x7f0000000040)={{0x77359400}, {0x0, 0x989680}}, 0x0)
+timer_settime(r8, 0x0, &(0x7f0000000080)={{}, {0x77359400}}, &(0x7f00000000c0))
+setsockopt$inet_int(r7, 0x0, 0x3, 0x0, 0x0)
+close(r3)
+r9 = socket$igmp(0x2, 0x3, 0x2)
+setsockopt$MRT_FLUSH(r9, 0x0, 0xd4, &(0x7f0000000480)=0x9, 0x4)
+openat(r3, &(0x7f0000000140)='./cgroup.cpu/cgroup.procs\x00', 0x2, 0x0)
+open$dir(&(0x7f00000000c0)='./cgroup.cpu/cgroup.procs\x00', 0x252f00, 0x10)
+syz_create_resource$binfmt(&(0x7f0000000100)='./cgroup.cpu/cgroup.procs/file0\x00')
+
+0s ago: executing program 0 (id=14):
+perf_event_open(&(0x7f0000000100)={0x6, 0x80, 0x3, 0x66, 0xae, 0x5, 0x0, 0xa5, 0x10000, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x3, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x7, 0x2, @perf_bp={0x0, 0xffffffffff600000}, 0x1210, 0x20000000000010, 0x3fd, 0x3, 0xdf1c, 0xb, 0x7fff, 0x0, 0x1ff, 0x0, 0x3}, 0x0, 0x1, 0xffffffffffffffff, 0x1)
+
+kernel console output (not intermixed with test programs):
+
+syzkaller login: [   74.929684] sshd (196) used greatest stack depth: 24560 bytes left
+Warning: Permanently added '[localhost]:43090' (ECDSA) to the list of known hosts.
+[   84.065040] cgroup: Unknown subsys name 'net'
+[   84.167352] cgroup: Unknown subsys name 'rlimit'
+[   84.170381] cgroup: Unknown subsys name 'memory'
+[   84.237479] kmemleak: Automatic memory scanning thread ended
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=7804f2d9-0f4a-4c5e-87a3-52cd68aaa05d
+[  102.550708] Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+[  106.540633] audit: type=1400 audit(1753341613.203:6): avc:  denied  { execmem } for  pid=222 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+[  213.714837] memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=5537 'syz.2.3'
+[  213.723231] loop2: detected capacity change from 0 to 2048
+[  213.723785] =======================================================
+[  213.723785] WARNING: The mand mount option has been deprecated and
+[  213.723785]          and is ignored by this kernel. Remove the mand
+[  213.723785]          option from the mount to silence this warning.
+[  213.723785] =======================================================
+[  213.762399] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  213.763167] ext4 filesystem being mounted at /0/file2 supports timestamps until 2038 (0x7fffffff)
+[  213.790103] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  213.899333] audit: type=1400 audit(1753341720.562:7): avc:  denied  { open } for  pid=5557 comm="syz.2.9" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+[  213.899738] unchecked MSR access error: WRMSR to 0x38f (tried to write 0x0001000f0000003f) at rIP: 0xffffffffa3321688 (native_write_msr+0x8/0x30)
+[  213.900599] audit: type=1400 audit(1753341720.562:8): avc:  denied  { kernel } for  pid=5557 comm="syz.2.9" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+[  213.901250] Call Trace:
+[  213.901255]  <TASK>
+[  213.901259]  __intel_pmu_enable_all.constprop.0+0x108/0x330
+[  213.902997]  x86_pmu_enable+0x3ec/0xc20
+[  213.903261]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.903563]  perf_ctx_enable+0xc7/0x140
+[  213.903809]  ctx_resched+0xac/0x100
+[  213.904051]  __perf_install_in_context+0x322/0x870
+[  213.904361]  ? percpu_counter_add_batch+0xb1/0x150
+[  213.904657]  ? __pfx___perf_install_in_context+0x10/0x10
+[  213.904993]  remote_function+0x127/0x1b0
+[  213.905251]  ? __pfx_remote_function+0x10/0x10
+[  213.905541]  generic_exec_single+0x176/0x270
+[  213.905818]  smp_call_function_single+0x327/0x410
+[  213.906119]  ? __pfx_remote_function+0x10/0x10
+[  213.906405]  ? __pfx_smp_call_function_single+0x10/0x10
+[  213.906732]  ? __pfx_remote_function+0x10/0x10
+[  213.907013]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.907309]  ? exclusive_event_installable+0x1d8/0x250
+[  213.907626]  ? write_comp_data+0x2a/0x90
+[  213.907887]  perf_install_in_context+0x43b/0x4d0
+[  213.908172]  ? __pfx_perf_install_in_context+0x10/0x10
+[  213.908484]  ? __pfx___perf_install_in_context+0x10/0x10
+[  213.908821]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.909108]  ? write_comp_data+0x2a/0x90
+[  213.909353]  ? write_comp_data+0x2a/0x90
+[  213.909594]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.909891]  __do_sys_perf_event_open+0x1517/0x2190
+[  213.910189]  ? __pfx___do_sys_perf_event_open+0x10/0x10
+[  213.910506]  ? xfd_validate_state+0x51/0x170
+[  213.910781]  ? switch_fpu_return+0x10f/0x270
+[  213.911057]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.911350]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  213.911642]  do_syscall_64+0x3c/0x90
+[  213.911879]  entry_SYSCALL_64_after_hwframe+0x72/0xdc
+[  213.912198] RIP: 0033:0x7ff922aab72d
+[  213.912419] Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+[  213.913458] RSP: 002b:00007ff9210cbba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+[  213.913907] RAX: ffffffffffffffda RBX: 00007ff922ccc080 RCX: 00007ff922aab72d
+[  213.914319] RDX: 0000000000000000 RSI: ffffffffffffffff RDI: 00002000000000c0
+[  213.914728] RBP: 00007ff922b30bc0 R08: 000000000000000a R09: 0000000000000000
+[  213.915151] R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+[  213.915574] R13: 00007ff922ccc08c R14: 00007ff922ccc118 R15: 00007ff9210cbd40
+[  213.916008]  </TASK>
+[  214.402807] BUG: unable to handle page fault for address: fffffbfff51c6000
+[  214.403390] #PF: supervisor read access in kernel mode
+[  214.403845] #PF: error_code(0x0000) - not-present page
+[  214.404266] PGD 7e1d0067 P4D 7e1d0067 PUD 7e1cc067 PMD 681f9067 PTE 0
+[  214.404845] Oops: 0000 [#1] PREEMPT SMP KASAN NOPTI
+[  214.405210] CPU: 0 PID: 5666 Comm: syz.0.14 Not tainted 6.3.0-rc6 #1
+[  214.405835] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+[  214.406705] RIP: 0010:arch_adjust_kprobe_addr+0x2b/0x190
+[  214.407031] Code: 0f 1f 00 41 56 41 55 49 89 d5 41 54 49 89 fc 55 53 48 89 f3 e8 b6 ba 31 00 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 <0f> b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 14
+[  214.408105] RSP: 0018:ffff88802633fa58 EFLAGS: 00010a06
+[  214.408428] RAX: dffffc0000000000 RBX: 00000000567d0000 RCX: 0000000000080000
+[  214.408854] RDX: 1ffffffff51c6000 RSI: ffff8880018e6480 RDI: 0000000000000002
+[  214.409275] RBP: 1ffff11004c67f51 R08: 0000000000000004 R09: ffffed1004c67f13
+[  214.409693] R10: 0000000000000003 R11: ffffed1004c67f12 R12: ffffffffa8e30000
+[  214.410113] R13: ffff88802633fb58 R14: ffff88802633fb58 R15: ffffed1002afa8ad
+[  214.410536] FS:  00007fce36027700(0000) GS:ffff888067600000(0000) knlGS:0000000000000000
+[  214.411020] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  214.411376] CR2: fffffbfff51c6000 CR3: 000000002590a000 CR4: 0000000000750ef0
+[  214.411794] PKRU: 80000000
+[  214.411971] Call Trace:
+[  214.412131]  <TASK>
+[  214.412272]  _kprobe_addr+0x11b/0x150
+[  214.412517]  ? __pfx__kprobe_addr+0x10/0x10
+[  214.412784]  ? kmem_cache_alloc+0xe2/0x260
+[  214.413049]  register_kretprobe+0xe8/0x8f0
+[  214.413317]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  214.413610]  ? __set_print_fmt+0x813/0x980
+[  214.413874]  ? __pfx_register_kretprobe+0x10/0x10
+[  214.414175]  ? kasan_set_track+0x25/0x30
+[  214.414427]  ? __kasan_kmalloc+0x7f/0x90
+[  214.414682]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  214.414979]  __register_trace_kprobe+0x23a/0x2d0
+[  214.415284]  ? __pfx_kretprobe_dispatcher+0x10/0x10
+[  214.415589]  create_local_trace_kprobe+0x1e7/0x350
+[  214.415894]  perf_kprobe_init+0x119/0x200
+[  214.416224]  perf_kprobe_event_init+0xfc/0x1d0
+[  214.416505]  perf_try_init_event+0x12d/0x570
+[  214.416785]  perf_event_alloc+0x1585/0x36d0
+[  214.417051]  ? alloc_fd+0x432/0x600
+[  214.417280]  __do_sys_perf_event_open+0x45c/0x2190
+[  214.417580]  ? __pfx___do_sys_perf_event_open+0x10/0x10
+[  214.417907]  ? 0xffffffffff600000
+[  214.418120]  ? write_comp_data+0x2a/0x90
+[  214.418372]  ? fpregs_assert_state_consistent+0xbd/0xe0
+[  214.418694]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  214.418997]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  214.419299]  do_syscall_64+0x3c/0x90
+[  214.419533]  entry_SYSCALL_64_after_hwframe+0x72/0xdc
+[  214.419855] RIP: 0033:0x7fce379e572d
+[  214.420080] Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+[  214.421130] RSP: 002b:00007fce36026ba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+[  214.421575] RAX: ffffffffffffffda RBX: 00007fce37c05fa0 RCX: 00007fce379e572d
+[  214.421991] RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000100
+[  214.422405] RBP: 00007fce37a6abc0 R08: 0000000000000001 R09: 0000000000000000
+[  214.422822] R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+[  214.423250] R13: 00007fce37c05fac R14: 00007fce37c06038 R15: 00007fce36026d40
+[  214.423670]  </TASK>
+[  214.423812] Modules linked in:
+[  214.424007] CR2: fffffbfff51c6000
+[  214.424219] ---[ end trace 0000000000000000 ]---
+[  214.424495] RIP: 0010:arch_adjust_kprobe_addr+0x2b/0x190
+[  214.424826] Code: 0f 1f 00 41 56 41 55 49 89 d5 41 54 49 89 fc 55 53 48 89 f3 e8 b6 ba 31 00 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 <0f> b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 14
+[  214.425880] RSP: 0018:ffff88802633fa58 EFLAGS: 00010a06
+[  214.426201] RAX: dffffc0000000000 RBX: 00000000567d0000 RCX: 0000000000080000
+[  214.426621] RDX: 1ffffffff51c6000 RSI: ffff8880018e6480 RDI: 0000000000000002
+[  214.427043] RBP: 1ffff11004c67f51 R08: 0000000000000004 R09: ffffed1004c67f13
+[  214.427467] R10: 0000000000000003 R11: ffffed1004c67f12 R12: ffffffffa8e30000
+[  214.427884] R13: ffff88802633fb58 R14: ffff88802633fb58 R15: ffffed1002afa8ad
+[  214.428303] FS:  00007fce36027700(0000) GS:ffff888067600000(0000) knlGS:0000000000000000
+[  214.428783] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  214.429136] CR2: fffffbfff51c6000 CR3: 000000002590a000 CR4: 0000000000750ef0
+[  214.429561] PKRU: 80000000
+[  214.429796] note: syz.0.14[5666] exited with irqs disabled
+SYZFAIL: failed to recv rpc
+fd=3 want=4 recv=0 n=0 (errno 9: Bad file descriptor)
+
+VM DIAGNOSIS:
+15:22:01  Registers:
+info registers vcpu 0
+RAX=dffffc0000000005 RBX=0000000000000001 RCX=0000000000000000 RDX=00000000000003f9
+RSI=ffff8880018e6480 RDI=ffffffffa8cb3c48 RBP=ffffffffa8cb3c40 RSP=ffff88802633f2f0
+R8 =0000000000000001 R9 =ffffed1004c67e56 R10=0000000000000003 R11=ffffed1004c67e55
+R12=ffffffffa8979360 R13=0000000000000048 R14=ffffffffa8cb3c58 R15=ffffffffa8cb3e98
+RIP=ffffffffa454ec75 RFL=00000006 [-----P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007fce36027700 ffffffff 00c00000
+GS =0000 ffff888067600000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe12356bd000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe12356bb000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=fffffbfff51c6000 CR3=000000002590a000 CR4=00750ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000009896800000000000000000 XMM01=00000000000000000000000000989680
+XMM02=00000000000000000000000000000000 XMM03=00000000000000000000000000000000
+XMM04=00ff00000000000000ff000000000000 XMM05=00000000000000000000000000000000
+XMM06=0000000000000000000000524f525245 XMM07=00000000000000000000000000000000
+XMM08=000000000000000000524f5252450040 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000
+info registers vcpu 1
+RAX=0000000000000007 RBX=ffffffffa78ac6f4 RCX=ffffffffa391da64 RDX=ffffffffa78ac6f8
+RSI=ffffffffa7baf98a RDI=ffffffffa78ac6e0 RBP=ffffffffa78ac6f8 RSP=ffff888021c57428
+R8 =ffffffffa7baf9ea R9 =ffffffffa7baf98a R10=000000000001f48b R11=0000000000032001
+R12=ffffffffa78ac6f8 R13=ffffffffa78ac6e0 R14=ffffffffa78ac6f4 R15=dffffc0000000000
+RIP=ffffffffa332672a RFL=00000246 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffff888067700000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe347901b000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe3479019000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007fd48904b000 CR3=000000000e654000 CR4=00750ee0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=756e696c2d34365f3638782f62696c2f XMM01=2e6f747079726362696c2f756e672d78
+XMM02=00312e312e6f732e6f74707972636269 XMM03=6c2f756e672d78756e696c2d34365f36
+XMM04=00000000000000000000000000000000 XMM05=00000000000000000000000000000000
+XMM06=00000000000000000000000000000000 XMM07=00000000000000000000000000000000
+XMM08=00000000000000000000000000000000 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

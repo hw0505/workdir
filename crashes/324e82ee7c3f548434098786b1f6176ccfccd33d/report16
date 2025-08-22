@@ -1,0 +1,95 @@
+loop7: detected capacity change from 0 to 1024
+EXT4-fs (loop7): mounted filesystem without journal. Opts: ,errors=continue. Quota mode: writeback.
+kernel profiling enabled (shift: 0)
+==================================================================
+BUG: KASAN: stack-out-of-bounds in profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+Read of size 8 at addr ffff88801bb27cb8 by task modprobe/17938
+
+CPU: 0 PID: 17938 Comm: modprobe Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ print_address_description.constprop.0+0x21/0x140 -5.14/mm/kasan/report.c:233
+ __kasan_report -5.14/mm/kasan/report.c:419 [inline]
+ kasan_report.cold+0x7f/0x11b -5.14/mm/kasan/report.c:436
+ profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+ profile_tick+0xa4/0xf0 -5.14/kernel/profile.c:408
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:arch_atomic_try_cmpxchg -5.14/arch/x86/include/asm/atomic.h:202 [inline]
+RIP: 0010:atomic_try_cmpxchg_acquire -5.14/include/asm-generic/atomic-instrumented.h:513 [inline]
+RIP: 0010:queued_spin_lock -5.14/include/asm-generic/qspinlock.h:82 [inline]
+RIP: 0010:do_raw_spin_lock -5.14/include/linux/spinlock.h:183 [inline]
+RIP: 0010:__raw_spin_lock -5.14/include/linux/spinlock_api_smp.h:143 [inline]
+RIP: 0010:_raw_spin_lock+0x83/0xd0 -5.14/kernel/locking/spinlock.c:151
+Code: c7 44 24 20 00 00 00 00 e8 0a 88 be fd be 04 00 00 00 48 8d 7c 24 20 e8 fb 87 be fd ba 01 00 00 00 8b 44 24 20 f0 0f b1 55 00 <75> 29 48 b8 00 00 00 00 00 fc ff df 48 c7 04 03 00 00 00 00 48 8b
+RSP: 0018:ffff88801bb27cb8 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 1ffff11003764f97 RCX: ffffffff9a4561f5
+RDX: 0000000000000001 RSI: 0000000000000004 RDI: ffff88801bb27cd8
+RBP: ffff88802447a780 R08: 0000000000000001 R09: ffffed1003764f9c
+R10: 0000000000000003 R11: ffffed1003764f9b R12: dffffc0000000000
+R13: ffff88801bb27ea8 R14: 0000000000000400 R15: 0000000000000000
+ spin_lock -5.14/include/linux/spinlock.h:354 [inline]
+ alloc_fd+0x6d/0x5f0 -5.14/fs/file.c:477
+ do_sys_openat2+0x490/0x8e0 -5.14/fs/open.c:1202
+ do_sys_open+0xc3/0x140 -5.14/fs/open.c:1220
+ do_syscall_x64 -5.14/arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x38/0x90 -5.14/arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f00d7be3528
+Code: 24 18 31 c0 41 83 e2 40 75 40 89 f0 25 00 00 41 00 3d 00 00 41 00 74 32 44 89 c2 4c 89 ce bf 9c ff ff ff b8 01 01 00 00 0f 05 <48> 3d 00 f0 ff ff 77 40 48 8b 4c 24 18 64 48 2b 0c 25 28 00 00 00
+RSP: 002b:00007ffc2cc38580 EFLAGS: 00000287 ORIG_RAX: 0000000000000101
+RAX: ffffffffffffffda RBX: 00007ffc2cc38690 RCX: 00007f00d7be3528
+RDX: 0000000000090800 RSI: 0000558c1b466c39 RDI: 00000000ffffff9c
+RBP: 0000558c1b466c39 R08: 0000000000090800 R09: 0000558c1b466c39
+R10: 0000000000000000 R11: 0000000000000287 R12: 0000558c1d43a310
+R13: 0000558c1b46f060 R14: 00007ffc2cc38680 R15: 0000558c1d43a310
+
+The buggy address belongs to the page:
+page:000000007bc4451f refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1bb27
+flags: 0x100000000000000(node=0|zone=1)
+raw: 0100000000000000 0000000000000000 ffffea00006ec988 0000000000000000
+raw: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+addr ffff88801bb27cb8 is located in stack of task modprobe/17938 at offset 0 in frame:
+ _raw_spin_lock+0x0/0xd0 -5.14/include/asm-generic/qrwlock.h:83
+
+this frame has 1 object:
+ [32, 36) 'val'
+
+Memory state around the buggy address:
+ ffff88801bb27b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88801bb27c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff88801bb27c80: 00 00 00 00 00 00 00 f1 f1 f1 f1 04 f3 f3 f3 00
+                                        ^
+ ffff88801bb27d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88801bb27d80: 00 00 00 00 00 00 00 00 00 00 f1 f1 f1 f1 00 00
+==================================================================
+----------------
+Code disassembly (best guess):
+   0:	c7 44 24 20 00 00 00 	movl   $0x0,0x20(%rsp)
+   7:	00
+   8:	e8 0a 88 be fd       	callq  0xfdbe8817
+   d:	be 04 00 00 00       	mov    $0x4,%esi
+  12:	48 8d 7c 24 20       	lea    0x20(%rsp),%rdi
+  17:	e8 fb 87 be fd       	callq  0xfdbe8817
+  1c:	ba 01 00 00 00       	mov    $0x1,%edx
+  21:	8b 44 24 20          	mov    0x20(%rsp),%eax
+  25:	f0 0f b1 55 00       	lock cmpxchg %edx,0x0(%rbp)
+* 2a:	75 29                	jne    0x55 <-- trapping instruction
+  2c:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+  33:	fc ff df
+  36:	48 c7 04 03 00 00 00 	movq   $0x0,(%rbx,%rax,1)
+  3d:	00
+  3e:	48                   	rex.W
+  3f:	8b                   	.byte 0x8b

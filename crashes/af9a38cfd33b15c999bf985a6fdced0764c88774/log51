@@ -1,0 +1,1 @@
+qemu-system-x86_64: -drive id=drive0,file=/home/hw/image/bullseye.img,if=virtio: Duplicate ID 'drive0' for drive

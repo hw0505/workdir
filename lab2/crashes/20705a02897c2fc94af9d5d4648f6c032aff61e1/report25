@@ -1,0 +1,184 @@
+flags: 0x4000000000010001(locked|head|zone=1)
+raw: 4000000000010001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000000 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 18838 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Modules linked in:
+CPU: 0 PID: 18838 Comm: syz.4.3102 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc9000f8c7ba0 EFLAGS: 00010202
+RAX: 000000000000c6b8 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: ffffc90003a9e000 RSI: ffff88800bfa0f40 RDI: 0000000000000002
+RBP: ffffc9000f8c7cc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff099be35 R12: ffffea0000a50000
+R13: ffffea0000a50040 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007f41deb76700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f748bd80920 CR3: 000000001b6ed003 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? console_unlock+0x1b4/0x240 kernel/printk/printk.c:2695
+ ? can_split_folio+0x530/0x530 arch/x86/include/asm/bitops.h:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? try_memory_failure_hugetlb+0x1bf/0xa40 mm/memory-failure.c:1943
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ split_huge_page include/linux/huge_mm.h:188 [inline]
+ try_to_split_thp_page+0x13e/0x5c0 mm/memory-failure.c:1622
+ memory_failure+0x9d8/0x2150 mm/memory-failure.c:2185
+ ? try_memory_failure_hugetlb+0xa40/0xa40 include/linux/hugetlb.h:677
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ns_capable_common+0x9d/0x140 kernel/capability.c:363
+ madvise_inject_error mm/madvise.c:1142 [inline]
+ do_madvise+0x8d9/0xf20 mm/madvise.c:1427
+ ? madvise_free_pte_range+0x1760/0x1760 arch/x86/include/asm/bitops.h:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __fget_light+0x1e8/0x6e0 fs/file.c:1019
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __do_sys_madvise mm/madvise.c:1452 [inline]
+ __se_sys_madvise mm/madvise.c:1450 [inline]
+ __x64_sys_madvise+0xb5/0x120 mm/madvise.c:1450
+ ? __syscall_exit_to_user_mode_work kernel/entry/common.c:286 [inline]
+ ? syscall_exit_to_user_mode+0x24/0x50 kernel/entry/common.c:297
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f41dddafd9d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f41deb75b88 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007f41ddfd5fa0 RCX: 00007f41dddafd9d
+RDX: 0000000000000064 RSI: 0000000000001000 RDI: 0000200000001000
+RBP: 00007f41dde350f0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f41ddfd6038 R14: 00007ffef7b63eb0 R15: 00007f41deb75d40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0x29401: recovery action for unsplit thp: Ignored
+loop3: detected capacity change from 0 to 512
+EXT4-fs (loop3): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: disabled.
+FAULT_INJECTION: forcing a failure.
+name fail_page_alloc, interval 1, probability 0, space 0, times 0
+CPU: 0 PID: 18842 Comm: syz.8.3103 Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ fail_dump lib/fault-inject.c:52 [inline]
+ should_fail_ex+0x5d2/0x770 lib/fault-inject.c:153
+ __should_fail_alloc_page mm/page_alloc.c:4038 [inline]
+ should_fail_alloc_page+0xa1/0xf0 mm/page_alloc.c:4075
+ prepare_alloc_pages mm/page_alloc.c:5485 [inline]
+ __alloc_pages+0x19a/0x680 mm/page_alloc.c:5701
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __alloc_pages+0x287/0x680 mm/page_alloc.c:5712
+ ? __kasan_slab_alloc+0x9d/0xc0 mm/kasan/common.c:328
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ __alloc_pages_node include/linux/gfp.h:237 [inline]
+ alloc_pages_node include/linux/gfp.h:260 [inline]
+ alloc_pages include/linux/gfp.h:271 [inline]
+ __pte_alloc_one include/asm-generic/pgalloc.h:63 [inline]
+ pte_alloc_one+0x7e/0x260 arch/x86/mm/pgtable.c:33
+ __do_huge_pmd_anonymous_page+0x18c/0x1130 mm/huge_memory.c:673
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? page_fixed_fake_head include/linux/page-flags.h:214 [inline]
+ ? page_is_fake_head include/linux/page-flags.h:246 [inline]
+ ? PageHead include/linux/page-flags.h:787 [inline]
+ ? set_compound_page_dtor include/linux/mm.h:1098 [inline]
+ ? prep_transhuge_page+0x214/0x470 mm/huge_memory.c:590
+ do_huge_pmd_anonymous_page+0x2c9/0xa10 mm/huge_memory.c:840
+ create_huge_pmd mm/memory.c:4782 [inline]
+ __handle_mm_fault+0x1a13/0x1d10 mm/memory.c:5035
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0010:copy_user_short_string+0xd/0x40 arch/x86/lib/copy_user_64.S:233
+Code: 74 0a 89 d1 f3 a4 89 c8 0f 01 ca c3 89 d0 0f 01 ca c3 01 ca eb e7 0f 1f 80 00 00 00 00 89 d1 83 e2 07 c1 e9 03 74 12 4c 8b 06 <4c> 89 07 48 8d 76 08 48 8d 7f 08 ff c9 75 ee 21 d2 74 10 89 d1 8a
+RSP: 0018:ffffc9000f7a7c10 EFLAGS: 00050206
+RAX: 0000000000000001 RBX: 0000000000000028 RCX: 0000000000000005
+RDX: 0000000000000000 RSI: ffff88802918e800 RDI: 0000200000000080
+RBP: ffffc9000f7a7c38 R08: 205b2d2d2d3e343c R09: 0000000000000005
+R10: ffff88802918e827 R11: ffffed1005231d04 R12: 0000200000000080
+R13: ffff88802918e800 R14: 00007fffffffefd8 R15: ffffc9000f7a7c90
+ ? copy_user_generic arch/x86/include/asm/uaccess_64.h:37 [inline]
+ ? raw_copy_to_user arch/x86/include/asm/uaccess_64.h:58 [inline]
+ ? _copy_to_user+0xd3/0x110 lib/usercopy.c:41
+ copy_to_user include/linux/uaccess.h:169 [inline]
+ syslog_print_all+0x1e4/0x510 kernel/printk/printk.c:1692
+ ? kmsg_dump_get_line+0x4a0/0x4a0 kernel/printk/printk.c:528
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? security_syslog+0xc8/0x110 security/security.c:852
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ do_syslog+0x7d8/0x910 kernel/printk/printk.c:1755
+ ? log_buf_vmcoreinfo_setup+0x5a0/0x5a0 kernel/printk/printk.c:1032
+ ? __mutex_unlock_slowpath+0x3d0/0x3d0 arch/x86/include/asm/atomic64_64.h:22
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? fput+0x161/0x230 fs/file_table.c:386
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ksys_write+0x1fc/0x340 fs/read_write.c:643
+ ? __x64_sys_read+0xc0/0xc0 fs/read_write.c:621
+ ? do_user_addr_fault+0x722/0x1dc0 arch/x86/mm/fault.c:1467
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __do_sys_syslog kernel/printk/printk.c:1833 [inline]
+ __se_sys_syslog kernel/printk/printk.c:1831 [inline]
+ __x64_sys_syslog+0x81/0xc0 kernel/printk/printk.c:1831
+ ? __syscall_exit_to_user_mode_work kernel/entry/common.c:286 [inline]
+ ? syscall_exit_to_user_mode+0x24/0x50 kernel/entry/common.c:297
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f69185afd9d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f6919387b88 EFLAGS: 00000246 ORIG_RAX: 0000000000000067
+RAX: ffffffffffffffda RBX: 00007f69187d5fa0 RCX: 00007f69185afd9d
+RDX: 00000000000000a3 RSI: 0000200000000080 RDI: 0000000000000003
+RBP: 00007f6919387c00 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000001
+R13: 00007f69187d6038 R14: 00007ffcc6986f30 R15: 00007f6919387d40
+ </TASK>
+EXT4-fs (loop3): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+----------------
+Code disassembly (best guess):
+   0:	74 0a                	je     0xc
+   2:	89 d1                	mov    %edx,%ecx
+   4:	f3 a4                	rep movsb %ds:(%rsi),%es:(%rdi)
+   6:	89 c8                	mov    %ecx,%eax
+   8:	0f 01 ca             	clac
+   b:	c3                   	retq
+   c:	89 d0                	mov    %edx,%eax
+   e:	0f 01 ca             	clac
+  11:	c3                   	retq
+  12:	01 ca                	add    %ecx,%edx
+  14:	eb e7                	jmp    0xfffffffd
+  16:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  1d:	89 d1                	mov    %edx,%ecx
+  1f:	83 e2 07             	and    $0x7,%edx
+  22:	c1 e9 03             	shr    $0x3,%ecx
+  25:	74 12                	je     0x39
+  27:	4c 8b 06             	mov    (%rsi),%r8
+* 2a:	4c 89 07             	mov    %r8,(%rdi) <-- trapping instruction
+  2d:	48 8d 76 08          	lea    0x8(%rsi),%rsi
+  31:	48 8d 7f 08          	lea    0x8(%rdi),%rdi
+  35:	ff c9                	dec    %ecx
+  37:	75 ee                	jne    0x27
+  39:	21 d2                	and    %edx,%edx
+  3b:	74 10                	je     0x4d
+  3d:	89 d1                	mov    %edx,%ecx
+  3f:	8a                   	.byte 0x8a

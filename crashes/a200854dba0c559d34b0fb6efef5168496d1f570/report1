@@ -1,0 +1,685 @@
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+rcu: INFO: rcu_sched self-detected stall on CPU
+rcu: 	0-...0: (1 GPs behind) idle=9fe/1/0x4000000000000000 softirq=580628/580629 fqs=5 
+	(t=22278 jiffies g=640993 q=89210)
+NMI backtrace for cpu 0
+CPU: 0 PID: 29763 Comm: syz.9.4192 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ nmi_cpu_backtrace.cold+0xb9/0xbe -5.14/lib/nmi_backtrace.c:105
+ nmi_trigger_cpumask_backtrace+0x1a9/0x200 -5.14/lib/nmi_backtrace.c:62
+ trigger_single_cpu_backtrace -5.14/include/linux/nmi.h:164 [inline]
+ rcu_dump_cpu_stacks+0x1b8/0x202 -5.14/kernel/rcu/tree_stall.h:342
+ print_cpu_stall -5.14/kernel/rcu/tree_stall.h:625 [inline]
+ check_cpu_stall -5.14/kernel/rcu/tree_stall.h:700 [inline]
+ rcu_pending -5.14/kernel/rcu/tree.c:3922 [inline]
+ rcu_sched_clock_irq.cold+0x1cb/0x409 -5.14/kernel/rcu/tree.c:2641
+ update_process_times+0x139/0x1b0 -5.14/kernel/time/timer.c:1785
+ tick_sched_handle.isra.0+0x137/0x180 -5.14/kernel/time/tick-sched.c:226
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:finish_task_switch+0x1be/0x660 -5.14/kernel/sched/core.c:4569
+Code: 89 fa 48 c1 ea 03 0f b6 04 02 4c 89 fa 83 e2 07 38 d0 7f 08 84 c0 0f 85 30 03 00 00 41 c6 07 00 fb 65 48 8b 1c 25 00 ed 01 00 <48> 8d bb f0 09 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
+RSP: 0018:ffff8880072d7708 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: ffff888010ab8f80 RCX: ffff888010ab8f80
+RDX: 0000000000000000 RSI: ffff888010ab8f80 RDI: ffff88806d032340
+RBP: ffff8880072d7748 R08: ffffffff9f68ec33 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff4630c9e R12: ffff88806d0322c0
+R13: ffff88800ec18f80 R14: ffff888010ab93c0 R15: ffff88806d031980
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+audit: type=1400 audit(1752757312.378:619): avc:  denied  { execmem } for  pid=30341 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+audit: type=1400 audit(1752757312.379:620): avc:  denied  { execmem } for  pid=30335 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fe361cdb72d
+Code: Unable to access opcode bytes at RIP 0x7fe361cdb703.
+RSP: 002b:00007fe36031cba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007fe361efbfa0 RCX: 00007fe361cdb72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000a40
+RBP: 00007fe361d60bc0 R08: 0000000000000008 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe361efbfac R14: 00007fe361efc038 R15: 00007fe36031cd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ synchronize_rcu_expedited+0x53b/0xa00 -5.14/kernel/rcu/tree_exp.h:853
+ namespace_unlock+0x1c8/0x4f0 -5.14/fs/namespace.c:1447
+ put_mnt_ns -5.14/fs/namespace.c:4277 [inline]
+ put_mnt_ns+0x92/0xd0 -5.14/fs/namespace.c:4273
+ free_nsproxy+0x43/0x4c0 -5.14/kernel/nsproxy.c:191
+ put_nsproxy -5.14/include/linux/nsproxy.h:105 [inline]
+ switch_task_namespaces+0xc2/0xf0 -5.14/kernel/nsproxy.c:249
+ do_exit+0xa89/0x2970 -5.14/kernel/exit.c:824

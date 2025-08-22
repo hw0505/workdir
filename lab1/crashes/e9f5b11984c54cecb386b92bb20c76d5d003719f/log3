@@ -1,0 +1,664 @@
+last executing test programs:
+
+21.223760363s ago: executing program 1 (id=555):
+getcwd(&(0x7f0000000000), 0x0)
+
+21.064576754s ago: executing program 1 (id=560):
+mount_setattr(0xffffffffffffffff, &(0x7f0000000000), 0x0, &(0x7f0000000000), 0x0)
+
+20.906118323s ago: executing program 4 (id=567):
+tkill(0x0, 0x0)
+
+20.805471763s ago: executing program 1 (id=569):
+socket$inet6_tcp(0xa, 0x1, 0x0)
+
+20.648529038s ago: executing program 1 (id=573):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/selinux/checkreqprot', 0x0, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/selinux/checkreqprot', 0x1, 0x0)
+openat(0xffffffffffffff9c, &(0x7f00000000c0)='/selinux/checkreqprot', 0x2, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000100)='/selinux/checkreqprot', 0x800, 0x0)
+
+20.383848607s ago: executing program 6 (id=580):
+socket$isdn_base(0x22, 0x3, 0x0)
+
+20.169984755s ago: executing program 6 (id=585):
+creat(&(0x7f0000000000), 0x0)
+
+20.169818389s ago: executing program 3 (id=586):
+epoll_pwait2(0xffffffffffffffff, &(0x7f0000000000), 0x0, &(0x7f0000000000), &(0x7f0000000000), 0x0)
+
+20.036037089s ago: executing program 4 (id=587):
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs', 0x1, 0x0)
+
+19.922914724s ago: executing program 6 (id=588):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/dev/infiniband/rdma_cm', 0x2, 0x0)
+
+19.857853172s ago: executing program 3 (id=589):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/dev/vcsa', 0x0, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/dev/vcsa', 0x1, 0x0)
+openat(0xffffffffffffff9c, &(0x7f00000000c0)='/dev/vcsa', 0x2, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000100)='/dev/vcsa', 0x800, 0x0)
+
+19.703629767s ago: executing program 4 (id=591):
+membarrier(0x0, 0x0)
+
+19.642579595s ago: executing program 1 (id=593):
+mlock2(0x0, 0x0, 0x0)
+
+19.642253s ago: executing program 6 (id=594):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/dev/acpi_thermal_rel', 0x0, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/dev/acpi_thermal_rel', 0x1, 0x0)
+openat(0xffffffffffffff9c, &(0x7f00000000c0)='/dev/acpi_thermal_rel', 0x2, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000100)='/dev/acpi_thermal_rel', 0x800, 0x0)
+
+19.518495607s ago: executing program 3 (id=595):
+syz_open_dev$audion(&(0x7f0000000040), 0x0, 0x0)
+syz_open_dev$audion(&(0x7f0000000080), 0x0, 0x1)
+syz_open_dev$audion(&(0x7f00000000c0), 0x0, 0x2)
+syz_open_dev$audion(&(0x7f0000000100), 0x0, 0x800)
+syz_open_dev$audion(&(0x7f0000000140), 0x1, 0x0)
+syz_open_dev$audion(&(0x7f0000000180), 0x1, 0x1)
+syz_open_dev$audion(&(0x7f00000001c0), 0x1, 0x2)
+syz_open_dev$audion(&(0x7f0000000200), 0x1, 0x800)
+syz_open_dev$audion(&(0x7f0000000240), 0x2, 0x0)
+syz_open_dev$audion(&(0x7f0000000280), 0x2, 0x1)
+syz_open_dev$audion(&(0x7f00000002c0), 0x2, 0x2)
+syz_open_dev$audion(&(0x7f0000000300), 0x2, 0x800)
+syz_open_dev$audion(&(0x7f0000000340), 0x3, 0x0)
+syz_open_dev$audion(&(0x7f0000000380), 0x3, 0x1)
+syz_open_dev$audion(&(0x7f00000003c0), 0x3, 0x2)
+syz_open_dev$audion(&(0x7f0000000400), 0x3, 0x800)
+syz_open_dev$audion(&(0x7f0000000440), 0x4, 0x0)
+syz_open_dev$audion(&(0x7f0000000480), 0x4, 0x1)
+syz_open_dev$audion(&(0x7f00000004c0), 0x4, 0x2)
+syz_open_dev$audion(&(0x7f0000000500), 0x4, 0x800)
+
+19.517636317s ago: executing program 4 (id=596):
+futimesat(0xffffffffffffffff, &(0x7f0000000000), &(0x7f0000000000))
+
+19.381299196s ago: executing program 6 (id=599):
+map_shadow_stack(0x0, 0x0, 0x0)
+
+19.259175209s ago: executing program 4 (id=603):
+madvise(0x0, 0x0, 0x0)
+
+19.258507831s ago: executing program 3 (id=604):
+epoll_wait(0xffffffffffffffff, &(0x7f0000000000), 0x0, 0x0)
+
+18.114131882s ago: executing program 5 (id=615):
+getresuid(&(0x7f0000000000), &(0x7f0000000000), &(0x7f0000000000))
+
+17.947025097s ago: executing program 6 (id=605):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+17.673716172s ago: executing program 1 (id=611):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+15.23718875s ago: executing program 8 (id=617):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+13.794161787s ago: executing program 5 (id=616):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+10.939798926s ago: executing program 8 (id=620):
+stat(&(0x7f0000000000), &(0x7f0000000000))
+
+10.893498124s ago: executing program 9 (id=618):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+10.691607944s ago: executing program 3 (id=608):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+10.517795656s ago: executing program 8 (id=626):
+io_cancel(0x0, &(0x7f0000000000), &(0x7f0000000000))
+
+7.818238051s ago: executing program 5 (id=621):
+syz_open_dev$sndctrl(&(0x7f0000000040), 0x0, 0x0)
+syz_open_dev$sndctrl(&(0x7f0000000080), 0x0, 0x1)
+syz_open_dev$sndctrl(&(0x7f00000000c0), 0x0, 0x2)
+syz_open_dev$sndctrl(&(0x7f0000000100), 0x0, 0x800)
+syz_open_dev$sndctrl(&(0x7f0000000140), 0x1, 0x0)
+syz_open_dev$sndctrl(&(0x7f0000000180), 0x1, 0x1)
+syz_open_dev$sndctrl(&(0x7f00000001c0), 0x1, 0x2)
+syz_open_dev$sndctrl(&(0x7f0000000200), 0x1, 0x800)
+syz_open_dev$sndctrl(&(0x7f0000000240), 0x2, 0x0)
+syz_open_dev$sndctrl(&(0x7f0000000280), 0x2, 0x1)
+syz_open_dev$sndctrl(&(0x7f00000002c0), 0x2, 0x2)
+syz_open_dev$sndctrl(&(0x7f0000000300), 0x2, 0x800)
+syz_open_dev$sndctrl(&(0x7f0000000340), 0x3, 0x0)
+syz_open_dev$sndctrl(&(0x7f0000000380), 0x3, 0x1)
+syz_open_dev$sndctrl(&(0x7f00000003c0), 0x3, 0x2)
+syz_open_dev$sndctrl(&(0x7f0000000400), 0x3, 0x800)
+syz_open_dev$sndctrl(&(0x7f0000000440), 0x4, 0x0)
+syz_open_dev$sndctrl(&(0x7f0000000480), 0x4, 0x1)
+syz_open_dev$sndctrl(&(0x7f00000004c0), 0x4, 0x2)
+syz_open_dev$sndctrl(&(0x7f0000000500), 0x4, 0x800)
+
+7.124462422s ago: executing program 5 (id=635):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/proc/self/net/pfkey', 0x0, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/proc/self/net/pfkey', 0x1, 0x0)
+openat(0xffffffffffffff9c, &(0x7f00000000c0)='/proc/self/net/pfkey', 0x2, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000100)='/proc/self/net/pfkey', 0x800, 0x0)
+
+7.123609328s ago: executing program 9 (id=630):
+socket$nl_sock_diag(0x10, 0x3, 0x4)
+
+6.843198458s ago: executing program 9 (id=637):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/dev/video37', 0x2, 0x0)
+
+6.65331969s ago: executing program 5 (id=639):
+openat(0xffffffffffffff9c, &(0x7f0000000040)='/dev/tlk_device', 0x0, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000080)='/dev/tlk_device', 0x1, 0x0)
+openat(0xffffffffffffff9c, &(0x7f00000000c0)='/dev/tlk_device', 0x2, 0x0)
+openat(0xffffffffffffff9c, &(0x7f0000000100)='/dev/tlk_device', 0x800, 0x0)
+
+5.941842942s ago: executing program 2 (id=631):
+socket$nl_crypto(0x10, 0x3, 0x15)
+
+5.501982539s ago: executing program 2 (id=645):
+syz_open_dev$sndmidi(&(0x7f0000000040), 0x1, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000080), 0x1, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000000c0), 0x1, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000100), 0x1, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000140), 0xb, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000180), 0xb, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000001c0), 0xb, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000200), 0xb, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000240), 0x15, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000280), 0x15, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000002c0), 0x15, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000300), 0x15, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000340), 0x1f, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000380), 0x1f, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000003c0), 0x1f, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000400), 0x1f, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000440), 0x29, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000480), 0x29, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000004c0), 0x29, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000500), 0x29, 0x800)
+
+5.347328694s ago: executing program 7 (id=646):
+syz_open_dev$usbfs(&(0x7f0000000040), 0x1, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000080), 0x1, 0x1)
+syz_open_dev$usbfs(&(0x7f00000000c0), 0x1, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000100), 0x1, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000140), 0xb, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000180), 0xb, 0x1)
+syz_open_dev$usbfs(&(0x7f00000001c0), 0xb, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000200), 0xb, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000240), 0x15, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000280), 0x15, 0x1)
+syz_open_dev$usbfs(&(0x7f00000002c0), 0x15, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000300), 0x15, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000340), 0x1f, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000380), 0x1f, 0x1)
+syz_open_dev$usbfs(&(0x7f00000003c0), 0x1f, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000400), 0x1f, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000440), 0x29, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000480), 0x29, 0x1)
+syz_open_dev$usbfs(&(0x7f00000004c0), 0x29, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000500), 0x29, 0x800)
+
+5.158224299s ago: executing program 2 (id=648):
+syz_open_dev$sndpcmp(&(0x7f0000000040), 0x1, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000080), 0x1, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000000c0), 0x1, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000100), 0x1, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000140), 0xb, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000180), 0xb, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000001c0), 0xb, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000200), 0xb, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000240), 0x15, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000280), 0x15, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000002c0), 0x15, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000300), 0x15, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000340), 0x1f, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000380), 0x1f, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000003c0), 0x1f, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000400), 0x1f, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000440), 0x29, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000480), 0x29, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000004c0), 0x29, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000500), 0x29, 0x800)
+
+5.007629986s ago: executing program 7 (id=649):
+syz_open_dev$sndhw(&(0x7f0000000040), 0x2, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000080), 0x2, 0x1)
+syz_open_dev$sndhw(&(0x7f00000000c0), 0x2, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000100), 0x2, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000140), 0xc, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000180), 0xc, 0x1)
+syz_open_dev$sndhw(&(0x7f00000001c0), 0xc, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000200), 0xc, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000240), 0x16, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000280), 0x16, 0x1)
+syz_open_dev$sndhw(&(0x7f00000002c0), 0x16, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000300), 0x16, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000340), 0x20, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000380), 0x20, 0x1)
+syz_open_dev$sndhw(&(0x7f00000003c0), 0x20, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000400), 0x20, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000440), 0x2a, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000480), 0x2a, 0x1)
+syz_open_dev$sndhw(&(0x7f00000004c0), 0x2a, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000500), 0x2a, 0x800)
+
+4.730298838s ago: executing program 7 (id=650):
+syz_open_dev$sndmidi(&(0x7f0000000040), 0x2, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000080), 0x2, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000000c0), 0x2, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000100), 0x2, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000140), 0xc, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000180), 0xc, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000001c0), 0xc, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000200), 0xc, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000240), 0x16, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000280), 0x16, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000002c0), 0x16, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000300), 0x16, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000340), 0x20, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000380), 0x20, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000003c0), 0x20, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000400), 0x20, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000440), 0x2a, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000480), 0x2a, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000004c0), 0x2a, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000500), 0x2a, 0x800)
+
+4.730128821s ago: executing program 7 (id=651):
+syz_open_dev$usbfs(&(0x7f0000000040), 0x2, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000080), 0x2, 0x1)
+syz_open_dev$usbfs(&(0x7f00000000c0), 0x2, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000100), 0x2, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000140), 0xc, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000180), 0xc, 0x1)
+syz_open_dev$usbfs(&(0x7f00000001c0), 0xc, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000200), 0xc, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000240), 0x16, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000280), 0x16, 0x1)
+syz_open_dev$usbfs(&(0x7f00000002c0), 0x16, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000300), 0x16, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000340), 0x20, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000380), 0x20, 0x1)
+syz_open_dev$usbfs(&(0x7f00000003c0), 0x20, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000400), 0x20, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000440), 0x2a, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000480), 0x2a, 0x1)
+syz_open_dev$usbfs(&(0x7f00000004c0), 0x2a, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000500), 0x2a, 0x800)
+
+4.726101359s ago: executing program 8 (id=633):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+4.653188023s ago: executing program 2 (id=653):
+syz_open_dev$sndmidi(&(0x7f0000000040), 0x3, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000080), 0x3, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000000c0), 0x3, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000100), 0x3, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000140), 0xd, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000180), 0xd, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000001c0), 0xd, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000200), 0xd, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000240), 0x17, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000280), 0x17, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000002c0), 0x17, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000300), 0x17, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000340), 0x21, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000380), 0x21, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000003c0), 0x21, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000400), 0x21, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000440), 0x2b, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000480), 0x2b, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000004c0), 0x2b, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000500), 0x2b, 0x800)
+
+4.653112225s ago: executing program 0 (id=641):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+4.653092692s ago: executing program 5 (id=643):
+expanding glob: /sys/**/*
+
+4.639070556s ago: executing program 9 (id=640):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+4.637800632s ago: executing program 2 (id=655):
+syz_open_dev$sndmidi(&(0x7f0000000040), 0x4, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000080), 0x4, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000000c0), 0x4, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000100), 0x4, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000140), 0xe, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000180), 0xe, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000001c0), 0xe, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000200), 0xe, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000240), 0x18, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000280), 0x18, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000002c0), 0x18, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000300), 0x18, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000340), 0x22, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000380), 0x22, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000003c0), 0x22, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000400), 0x22, 0x800)
+syz_open_dev$sndmidi(&(0x7f0000000440), 0x2c, 0x0)
+syz_open_dev$sndmidi(&(0x7f0000000480), 0x2c, 0x1)
+syz_open_dev$sndmidi(&(0x7f00000004c0), 0x2c, 0x2)
+syz_open_dev$sndmidi(&(0x7f0000000500), 0x2c, 0x800)
+
+4.596442825s ago: executing program 7 (id=656):
+syz_open_dev$usbfs(&(0x7f0000000040), 0x3, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000080), 0x3, 0x1)
+syz_open_dev$usbfs(&(0x7f00000000c0), 0x3, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000100), 0x3, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000140), 0xd, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000180), 0xd, 0x1)
+syz_open_dev$usbfs(&(0x7f00000001c0), 0xd, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000200), 0xd, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000240), 0x17, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000280), 0x17, 0x1)
+syz_open_dev$usbfs(&(0x7f00000002c0), 0x17, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000300), 0x17, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000340), 0x21, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000380), 0x21, 0x1)
+syz_open_dev$usbfs(&(0x7f00000003c0), 0x21, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000400), 0x21, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000440), 0x2b, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000480), 0x2b, 0x1)
+syz_open_dev$usbfs(&(0x7f00000004c0), 0x2b, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000500), 0x2b, 0x800)
+
+4.596034418s ago: executing program 3 (id=647):
+syz_open_dev$sndpcmc(&(0x7f0000000040), 0x1, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000080), 0x1, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000000c0), 0x1, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000100), 0x1, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000140), 0xb, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000180), 0xb, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000001c0), 0xb, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000200), 0xb, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000240), 0x15, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000280), 0x15, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000002c0), 0x15, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000300), 0x15, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000340), 0x1f, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000380), 0x1f, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000003c0), 0x1f, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000400), 0x1f, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000440), 0x29, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000480), 0x29, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000004c0), 0x29, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000500), 0x29, 0x800)
+
+4.595072787s ago: executing program 7 (id=657):
+syz_open_dev$usbfs(&(0x7f0000000040), 0x4, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000080), 0x4, 0x1)
+syz_open_dev$usbfs(&(0x7f00000000c0), 0x4, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000100), 0x4, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000140), 0xe, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000180), 0xe, 0x1)
+syz_open_dev$usbfs(&(0x7f00000001c0), 0xe, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000200), 0xe, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000240), 0x18, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000280), 0x18, 0x1)
+syz_open_dev$usbfs(&(0x7f00000002c0), 0x18, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000300), 0x18, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000340), 0x22, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000380), 0x22, 0x1)
+syz_open_dev$usbfs(&(0x7f00000003c0), 0x22, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000400), 0x22, 0x800)
+syz_open_dev$usbfs(&(0x7f0000000440), 0x2c, 0x0)
+syz_open_dev$usbfs(&(0x7f0000000480), 0x2c, 0x1)
+syz_open_dev$usbfs(&(0x7f00000004c0), 0x2c, 0x2)
+syz_open_dev$usbfs(&(0x7f0000000500), 0x2c, 0x800)
+
+4.514442774s ago: executing program 8 (id=652):
+syz_open_dev$sndhw(&(0x7f0000000040), 0x3, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000080), 0x3, 0x1)
+syz_open_dev$sndhw(&(0x7f00000000c0), 0x3, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000100), 0x3, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000140), 0xd, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000180), 0xd, 0x1)
+syz_open_dev$sndhw(&(0x7f00000001c0), 0xd, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000200), 0xd, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000240), 0x17, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000280), 0x17, 0x1)
+syz_open_dev$sndhw(&(0x7f00000002c0), 0x17, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000300), 0x17, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000340), 0x21, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000380), 0x21, 0x1)
+syz_open_dev$sndhw(&(0x7f00000003c0), 0x21, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000400), 0x21, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000440), 0x2b, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000480), 0x2b, 0x1)
+syz_open_dev$sndhw(&(0x7f00000004c0), 0x2b, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000500), 0x2b, 0x800)
+
+4.444720434s ago: executing program 0 (id=654):
+syz_open_dev$sndpcmp(&(0x7f0000000040), 0x2, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000080), 0x2, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000000c0), 0x2, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000100), 0x2, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000140), 0xc, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000180), 0xc, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000001c0), 0xc, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000200), 0xc, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000240), 0x16, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000280), 0x16, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000002c0), 0x16, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000300), 0x16, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000340), 0x20, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000380), 0x20, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000003c0), 0x20, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000400), 0x20, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000440), 0x2a, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000480), 0x2a, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000004c0), 0x2a, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000500), 0x2a, 0x800)
+
+4.443939643s ago: executing program 0 (id=659):
+syz_open_dev$sndhw(&(0x7f0000000040), 0x4, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000080), 0x4, 0x1)
+syz_open_dev$sndhw(&(0x7f00000000c0), 0x4, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000100), 0x4, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000140), 0xe, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000180), 0xe, 0x1)
+syz_open_dev$sndhw(&(0x7f00000001c0), 0xe, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000200), 0xe, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000240), 0x18, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000280), 0x18, 0x1)
+syz_open_dev$sndhw(&(0x7f00000002c0), 0x18, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000300), 0x18, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000340), 0x22, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000380), 0x22, 0x1)
+syz_open_dev$sndhw(&(0x7f00000003c0), 0x22, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000400), 0x22, 0x800)
+syz_open_dev$sndhw(&(0x7f0000000440), 0x2c, 0x0)
+syz_open_dev$sndhw(&(0x7f0000000480), 0x2c, 0x1)
+syz_open_dev$sndhw(&(0x7f00000004c0), 0x2c, 0x2)
+syz_open_dev$sndhw(&(0x7f0000000500), 0x2c, 0x800)
+
+4.443286317s ago: executing program 2 (id=660):
+syz_open_dev$sndpcmp(&(0x7f0000000040), 0x3, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000080), 0x3, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000000c0), 0x3, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000100), 0x3, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000140), 0xd, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000180), 0xd, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000001c0), 0xd, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000200), 0xd, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000240), 0x17, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000280), 0x17, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000002c0), 0x17, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000300), 0x17, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000340), 0x21, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000380), 0x21, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000003c0), 0x21, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000400), 0x21, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000440), 0x2b, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000480), 0x2b, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000004c0), 0x2b, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000500), 0x2b, 0x800)
+
+4.381539732s ago: executing program 9 (id=658):
+syz_open_dev$sndpcmc(&(0x7f0000000040), 0x2, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000080), 0x2, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000000c0), 0x2, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000100), 0x2, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000140), 0xc, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000180), 0xc, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000001c0), 0xc, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000200), 0xc, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000240), 0x16, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000280), 0x16, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000002c0), 0x16, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000300), 0x16, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000340), 0x20, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000380), 0x20, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000003c0), 0x20, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000400), 0x20, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000440), 0x2a, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000480), 0x2a, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000004c0), 0x2a, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000500), 0x2a, 0x800)
+
+4.380590008s ago: executing program 0 (id=661):
+syz_open_dev$sndpcmp(&(0x7f0000000040), 0x4, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000080), 0x4, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000000c0), 0x4, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000100), 0x4, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000140), 0xe, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000180), 0xe, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000001c0), 0xe, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000200), 0xe, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000240), 0x18, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000280), 0x18, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000002c0), 0x18, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000300), 0x18, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000340), 0x22, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000380), 0x22, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000003c0), 0x22, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000400), 0x22, 0x800)
+syz_open_dev$sndpcmp(&(0x7f0000000440), 0x2c, 0x0)
+syz_open_dev$sndpcmp(&(0x7f0000000480), 0x2c, 0x1)
+syz_open_dev$sndpcmp(&(0x7f00000004c0), 0x2c, 0x2)
+syz_open_dev$sndpcmp(&(0x7f0000000500), 0x2c, 0x800)
+
+59.88855ms ago: executing program 4 (id=609):
+mmap(&(0x7efffffff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0001000000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+
+59.062848ms ago: executing program 0 (id=662):
+syz_open_dev$sndpcmc(&(0x7f0000000040), 0x3, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000080), 0x3, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000000c0), 0x3, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000100), 0x3, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000140), 0xd, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000180), 0xd, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000001c0), 0xd, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000200), 0xd, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000240), 0x17, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000280), 0x17, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000002c0), 0x17, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000300), 0x17, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000340), 0x21, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000380), 0x21, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000003c0), 0x21, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000400), 0x21, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000440), 0x2b, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000480), 0x2b, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000004c0), 0x2b, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000500), 0x2b, 0x800)
+
+0s ago: executing program 0 (id=663):
+syz_open_dev$sndpcmc(&(0x7f0000000040), 0x4, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000080), 0x4, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000000c0), 0x4, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000100), 0x4, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000140), 0xe, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000180), 0xe, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000001c0), 0xe, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000200), 0xe, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000240), 0x18, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000280), 0x18, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000002c0), 0x18, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000300), 0x18, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000340), 0x22, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000380), 0x22, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000003c0), 0x22, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000400), 0x22, 0x800)
+syz_open_dev$sndpcmc(&(0x7f0000000440), 0x2c, 0x0)
+syz_open_dev$sndpcmc(&(0x7f0000000480), 0x2c, 0x1)
+syz_open_dev$sndpcmc(&(0x7f00000004c0), 0x2c, 0x2)
+syz_open_dev$sndpcmc(&(0x7f0000000500), 0x2c, 0x800)
+
+kernel console output (not intermixed with test programs):
+
+Warning: Permanently added '[localhost]:45014' (ECDSA) to the list of known hosts.
+syzkaller login: cgroup: Unknown subsys name 'net'
+cgroup: Unknown subsys name 'net_prio'
+cgroup: Unknown subsys name 'devices'
+cgroup: Unknown subsys name 'blkio'
+cgroup: Unknown subsys name 'freezer'
+cgroup: Unknown subsys name 'cpuset'
+cgroup: Unknown subsys name 'cpuacct'
+cgroup: Unknown subsys name 'hugetlb'
+cgroup: Unknown subsys name 'rlimit'
+cgroup: Unknown subsys name 'memory'
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=29344904-8a9b-4ab7-9848-8de17dbb203e
+Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=260 'syz.1.20'
+mmap: syz.3.441 (734) uses deprecated remap_file_pages() syscall. See Documentation/mm/remap_file_pages.rst.
+
+VM DIAGNOSIS:
+22:25:40  Registers:
+info registers vcpu 0
+RAX=0000000000000000 RBX=5a5a5a5a5a5a5a5a RCX=ffffffff83923f49 RDX=0000000000000000
+RSI=0000000000000008 RDI=ffff88801a9b9fc8 RBP=ffffc90000dd73a0 RSP=ffffc90000dd7310
+R8 =ffffea0000740580 R9 =0000000000000100 R10=0000000000000000 R11=ffff88800804f7c0
+R12=dffffc0000000000 R13=ffffea00006a6e00 R14=0000000000000002 R15=ffff88801a9b9e00
+RIP=ffffffff81794d51 RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=000055b7aaebc080 CR3=0000000029896003 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000000000000000000000000000 XMM01=00040000000800240000000000280030
+XMM02=00000000000000000000000000000015 XMM03=ffffeb08018003020000002400000000
+XMM04=00000000000002990000001000000000 XMM05=0000000000023f120000002c00000012
+XMM06=00120100000000180000000800040009 XMM07=0000000001021000018004040107b400
+XMM08=00100000008c90000000030000005e06 XMM09=000800040009000a0008000000000000
+XMM10=0000000000150000000000023f120000 XMM11=00140000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

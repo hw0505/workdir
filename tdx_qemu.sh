@@ -1,0 +1,25 @@
+QEMU_BIOS_IN_RAM=1 /home/hw/qemu-4.2.0/build/x86_64-softmmu/qemu-system-x86_64 \
+    -monitor telnet:127.0.0.1:9091,server,nowait \
+    -enable-kvm \
+    -machine q35,accel=kvm,kernel_irqchip,sata=false,smbus=false \
+    -s \
+    -smp "1" \
+    -snapshot \
+    -bios TDVF_sdv_1G.fd \
+    -m "1G" \
+    -cpu host,host-phys-bits,-la57 \
+    -kernel "../tdx-linux/arch/x86/boot/bzImage" \
+    -nodefaults \
+    -mon "chardev=stdio,mode=readline" \
+    -drive id=drive0,file=/home/hw/image/bullseye.img,if=virtio \
+    -device virtio-serial \
+    -device virtconsole,chardev=stdio \
+    -chardev "stdio,mux=on,id=stdio,signal=off" \
+    -device isa-serial,chardev=stdio \
+    -netdev user,id=mynet0,hostfwd=tcp::10322-:22,net=10.0.0.0/24,dhcpstart=10.0.0.50 \
+    -device virtio-net-pci,netdev=mynet0 \
+    -device isa-debug-exit,iobase=0xf4,iosize=0x04 \
+    -D qemu.log -d in_asm,int,mmu,pcall,cpu_reset,guest_errors\
+    -append "earlyprintk=ttyS0 console=hvc0 init=/sbin/init root=/dev/vda rw nokaslr \ 
+    tdx_wlist_devids=pci:0x8086:0x29c0,acpi:PNP0501 force_tdx_guest mitigations=off mce=off" \
+    -no-reboot -nographic

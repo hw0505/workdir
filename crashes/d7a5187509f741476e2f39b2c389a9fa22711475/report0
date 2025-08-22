@@ -1,0 +1,267 @@
+loop3: detected capacity change from 0 to 128
+loop7: detected capacity change from 0 to 128
+loop7: detected capacity change from 0 to 2048
+ loop7: p2 p3 p7
+loop0: detected capacity change from 0 to 128
+rcu: INFO: rcu_preempt self-detected stall on CPU
+rcu: 	0-...!: (5250 ticks this GP) idle=c244/1/0x4000000000000000 softirq=104134/104134 fqs=0
+rcu: 	(t=5250 jiffies g=144657 q=20 ncpus=1)
+rcu: rcu_preempt kthread starved for 5250 jiffies! g144657 f0x0 RCU_GP_WAIT_FQS(5) ->state=0x0 ->cpu=0
+rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+rcu: RCU grace-period kthread stack dump:
+task:rcu_preempt     state:R  running task     stack:0     pid:13    ppid:2      flags:0x00004000
+Call Trace:
+ <TASK>
+ context_switch kernel/sched/core.c:5307 [inline]
+ __schedule+0x86b/0x1a10 kernel/sched/core.c:6625
+ ? pci_mmcfg_check_reserved+0x260/0x260
+ ? add_timer_on+0x5a0/0x5a0 kernel/time/timer.c:961
+ schedule+0x168/0x300 kernel/sched/core.c:6701
+ schedule_timeout+0x166/0x3a0 kernel/time/timer.c:2167
+ ? usleep_range_state+0x170/0x170 kernel/time/timer.c:2366
+ ? rb_erase_cached include/linux/rbtree.h:126 [inline]
+ ? __dequeue_entity kernel/sched/fair.c:650 [inline]
+ ? set_next_entity+0x27c/0xa40 kernel/sched/fair.c:4991
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? timer_update_keys+0x1a0/0x1a0 include/linux/jump_label.h:319
+ ? rcu_accelerate_cbs+0xda/0x110 kernel/rcu/tree.c:1070
+ rcu_gp_fqs_loop+0x204/0x8b0 kernel/rcu/tree.c:1608
+ ? force_qs_rnp+0x5f0/0x5f0 kernel/rcu/tree.c:2235
+ ? _cond_resched include/linux/sched.h:2077 [inline]
+ ? rcu_gp_init+0x7c5/0xfc0 kernel/rcu/tree.c:1514
+ rcu_gp_kthread+0x22b/0x350 kernel/rcu/tree.c:1807
+ ? rcu_gp_cleanup+0x940/0x940 kernel/rcu/tree.c:1759
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __kthread_parkme+0x1eb/0x260 kernel/kthread.c:281
+ ? rcu_gp_cleanup+0x940/0x940 kernel/rcu/tree.c:1759
+ kthread+0x347/0x450 kernel/kthread.c:376
+ ? calculate_sigpending+0xa6/0xd0 kernel/signal.c:199
+ ? kthread_exit+0x110/0x110 kernel/kthread.c:76
+ ret_from_fork+0x1f/0x30 arch/x86/entry/entry_64.S:308
+ </TASK>
+rcu: Stack dump where RCU GP kthread last ran:
+CPU: 0 PID: 9587 Comm: syz.8.963 Not tainted 6.3.0-rc6 #2
+RIP: 0010:tcp_model_timeout net/ipv4/tcp_timer.c:194 [inline]
+RIP: 0010:retransmits_timed_out+0x17c/0x2d0 net/ipv4/tcp_timer.c:224
+Code: 00 00 44 89 f1 48 83 05 c9 10 6f 04 01 d3 e3 83 eb 01 0f af 5d d4 e8 73 1b f3 fd 89 df e8 9c e0 e7 fd 48 83 05 b4 10 6f 04 01 <89> c3 e8 5d 1b f3 fd 49 8d bc 24 08 06 00 00 48 b8 00 00 00 00 00
+RSP: 0018:ffffc90000007ce0 EFLAGS: 00000202
+RAX: 0000000000001838 RBX: 000000000000060e RCX: ffff88801100ad40
+RDX: 0000000000000100 RSI: ffff88801100ad40 RDI: 0000000000000002
+RBP: ffffc90000007d10 R08: ffffffff81327e71 R09: 0000000000000004
+R10: 0000000000000004 R11: ffffed10017844b8 R12: ffff88800bc22540
+R13: 0000000000039bc0 R14: 0000000000000004 R15: 0000000000000009
+FS:  0000000000000000(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f0437fd5f44 CR3: 000000000010e006 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <IRQ>
+ tcp_retransmit_timer+0xb77/0x18d0 net/ipv4/tcp_timer.c:586
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ tcp_write_timer_handler+0x624/0x9f0 net/ipv4/tcp_timer.c:620
+ tcp_write_timer+0x8a/0x360 net/ipv4/tcp_timer.c:637
+ ? tcp_write_timer_handler+0x9f0/0x9f0 net/ipv4/tcp_timer.c:374
+ call_timer_fn+0x63/0x360 kernel/time/timer.c:1700
+ ? tcp_write_timer_handler+0x9f0/0x9f0 net/ipv4/tcp_timer.c:374
+ expire_timers kernel/time/timer.c:1751 [inline]
+ __run_timers+0x973/0xe20 kernel/time/timer.c:2022
+ ? __next_timer_interrupt+0x360/0x360 kernel/time/timer.c:1874
+ ? tick_irq_exit kernel/softirq.c:633 [inline]
+ ? __irq_exit_rcu kernel/softirq.c:652 [inline]
+ ? irq_exit_rcu+0x73/0x1e0 kernel/softirq.c:662
+ ? asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+ run_timer_softirq+0x21/0x40 kernel/time/timer.c:2035
+ __do_softirq+0x1b3/0x6b5 kernel/softirq.c:571
+ invoke_softirq kernel/softirq.c:445 [inline]
+ __irq_exit_rcu kernel/softirq.c:650 [inline]
+ irq_exit_rcu+0x13e/0x1e0 kernel/softirq.c:662
+ sysvec_apic_timer_interrupt+0x7a/0x90 arch/x86/kernel/apic/apic.c:1107
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+RIP: 0010:finish_task_switch+0x128/0x800 kernel/sched/core.c:5186
+Code: 48 83 05 72 f0 f1 05 01 ff 0d ec 36 be 05 0f 94 c0 48 83 05 69 f0 f1 05 01 84 c0 0f 85 b0 04 00 00 fb 4c 8b 34 25 40 1c e2 86 <49> 8d be 70 08 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
+RSP: 0018:ffffc900006ef530 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 0000000000000001 RCX: 1ffffffff0ec0936
+RDX: 0000000000000000 RSI: ffff88801100ad40 RDI: 0000000000000002
+RBP: ffffc900006ef560 R08: ffffffff814fd8c4 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff0dc6df1 R12: ffff88800a0f0f40
+R13: 0000000000000000 R14: ffff88801100ad40 R15: 0000000000000000
+ ? __perf_event_task_sched_in+0x1b4/0x4d0 kernel/events/core.c:3987
+ context_switch kernel/sched/core.c:5310 [inline]
+ __schedule+0x883/0x1a10 kernel/sched/core.c:6625
+ ? pci_mmcfg_check_reserved+0x260/0x260
+ ? munlock_vma_folio mm/internal.h:558 [inline]
+ ? page_remove_rmap+0x523/0x1190 mm/rmap.c:1443
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ preempt_schedule_common+0x43/0x80 kernel/sched/core.c:6794
+ __cond_resched+0x2a/0x40 kernel/sched/core.c:8472
+ _cond_resched include/linux/sched.h:2077 [inline]
+ zap_pte_range+0x1114/0x32f0 mm/memory.c:1491
+ ? vm_normal_page+0x450/0x450 mm/memory.c:573
+ zap_pmd_range mm/memory.c:1536 [inline]
+ zap_pud_range mm/memory.c:1565 [inline]
+ zap_p4d_range mm/memory.c:1586 [inline]
+ unmap_page_range+0xcf8/0x1b30 mm/memory.c:1607
+ unmap_single_vma+0x1bd/0x370 mm/memory.c:1653
+ unmap_vmas+0x239/0x3e0 mm/memory.c:1692
+ ? unmap_single_vma+0x370/0x370 mm/memory.c:1648
+ ? __sanitizer_cov_trace_cmp1+0x40/0x40 kernel/kcov.c:267
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? instrument_atomic_read_write include/linux/instrumented.h:102 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:190 [inline]
+ ? inc_tlb_flush_pending include/linux/mm_inline.h:461 [inline]
+ ? __tlb_gather_mmu+0x25a/0x4c0 mm/mmu_gather.c:324
+ exit_mmap+0x23f/0xb10 mm/mmap.c:3031
+ ? do_vma_munmap+0xa0/0xa0 mm/mmap.c:2855
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __mmput kernel/fork.c:1207 [inline]
+ mmput+0x1de/0x520 kernel/fork.c:1229
+ exit_mm kernel/exit.c:563 [inline]
+ do_exit+0xae5/0x2240 kernel/exit.c:856
+ ? is_current_pgrp_orphaned+0x100/0x100 include/linux/sched/signal.h:697
+ ? get_current arch/x86/include/asm/current.h:41 [inline]
+ ? uprobe_deny_signal+0x1c/0x360 kernel/events/uprobes.c:1965
+ do_group_exit+0xd9/0x2e0 kernel/exit.c:1019
+ get_signal+0x24b2/0x2550 kernel/signal.c:2859
+ ? sysvec_apic_timer_interrupt+0x4e/0x90 arch/x86/kernel/apic/apic.c:1107
+ ? asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+ ? ptrace_do_notify+0x210/0x210 kernel/signal.c:2346
+ ? get_current arch/x86/include/asm/current.h:41 [inline]
+ ? finish_task_switch+0x128/0x800 kernel/sched/core.c:5186
+ arch_do_signal_or_restart+0x8c/0x390 arch/x86/kernel/signal.c:306
+ ? get_sigframe_size+0x20/0x20 arch/x86/kernel/signal.c:202
+ exit_to_user_mode_loop kernel/entry/common.c:168 [inline]
+ exit_to_user_mode_prepare+0x1ca/0x240 kernel/entry/common.c:204
+ irqentry_exit_to_user_mode+0xd/0x20 kernel/entry/common.c:310
+ irqentry_exit+0x37/0x40 kernel/entry/common.c:413
+ exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x7f1e9b0553f2
+Code: Unable to access opcode bytes at 0x7f1e9b0553c8.
+RSP: 002b:00007f1e9c056bd0 EFLAGS: 00010202
+RAX: 0000000000000006 RBX: 00007f1e9b3d5fa0 RCX: 00007f1e9b05518e
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000000
+RBP: 00007f1e9b23abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f1e9b3d5fac R14: 00007f1e9b3d6038 R15: 00007f1e9c056d40
+ </TASK>
+CPU: 0 PID: 9587 Comm: syz.8.963 Not tainted 6.3.0-rc6 #2
+RIP: 0010:tcp_model_timeout net/ipv4/tcp_timer.c:194 [inline]
+RIP: 0010:retransmits_timed_out+0x17c/0x2d0 net/ipv4/tcp_timer.c:224
+Code: 00 00 44 89 f1 48 83 05 c9 10 6f 04 01 d3 e3 83 eb 01 0f af 5d d4 e8 73 1b f3 fd 89 df e8 9c e0 e7 fd 48 83 05 b4 10 6f 04 01 <89> c3 e8 5d 1b f3 fd 49 8d bc 24 08 06 00 00 48 b8 00 00 00 00 00
+RSP: 0018:ffffc90000007ce0 EFLAGS: 00000202
+RAX: 0000000000001838 RBX: 000000000000060e RCX: ffff88801100ad40
+RDX: 0000000000000100 RSI: ffff88801100ad40 RDI: 0000000000000002
+RBP: ffffc90000007d10 R08: ffffffff81327e71 R09: 0000000000000004
+R10: 0000000000000004 R11: ffffed10017844b8 R12: ffff88800bc22540
+R13: 0000000000039bc0 R14: 0000000000000004 R15: 0000000000000009
+FS:  0000000000000000(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f0437fd5f44 CR3: 000000000010e006 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <IRQ>
+ tcp_retransmit_timer+0xb77/0x18d0 net/ipv4/tcp_timer.c:586
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ tcp_write_timer_handler+0x624/0x9f0 net/ipv4/tcp_timer.c:620
+ tcp_write_timer+0x8a/0x360 net/ipv4/tcp_timer.c:637
+ ? tcp_write_timer_handler+0x9f0/0x9f0 net/ipv4/tcp_timer.c:374
+ call_timer_fn+0x63/0x360 kernel/time/timer.c:1700
+ ? tcp_write_timer_handler+0x9f0/0x9f0 net/ipv4/tcp_timer.c:374
+ expire_timers kernel/time/timer.c:1751 [inline]
+ __run_timers+0x973/0xe20 kernel/time/timer.c:2022
+ ? __next_timer_interrupt+0x360/0x360 kernel/time/timer.c:1874
+ ? tick_irq_exit kernel/softirq.c:633 [inline]
+ ? __irq_exit_rcu kernel/softirq.c:652 [inline]
+ ? irq_exit_rcu+0x73/0x1e0 kernel/softirq.c:662
+ ? asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+ run_timer_softirq+0x21/0x40 kernel/time/timer.c:2035
+ __do_softirq+0x1b3/0x6b5 kernel/softirq.c:571
+ invoke_softirq kernel/softirq.c:445 [inline]
+ __irq_exit_rcu kernel/softirq.c:650 [inline]
+ irq_exit_rcu+0x13e/0x1e0 kernel/softirq.c:662
+ sysvec_apic_timer_interrupt+0x7a/0x90 arch/x86/kernel/apic/apic.c:1107
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+RIP: 0010:finish_task_switch+0x128/0x800 kernel/sched/core.c:5186
+Code: 48 83 05 72 f0 f1 05 01 ff 0d ec 36 be 05 0f 94 c0 48 83 05 69 f0 f1 05 01 84 c0 0f 85 b0 04 00 00 fb 4c 8b 34 25 40 1c e2 86 <49> 8d be 70 08 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
+RSP: 0018:ffffc900006ef530 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 0000000000000001 RCX: 1ffffffff0ec0936
+RDX: 0000000000000000 RSI: ffff88801100ad40 RDI: 0000000000000002
+RBP: ffffc900006ef560 R08: ffffffff814fd8c4 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff0dc6df1 R12: ffff88800a0f0f40
+R13: 0000000000000000 R14: ffff88801100ad40 R15: 0000000000000000
+ ? __perf_event_task_sched_in+0x1b4/0x4d0 kernel/events/core.c:3987
+ context_switch kernel/sched/core.c:5310 [inline]
+ __schedule+0x883/0x1a10 kernel/sched/core.c:6625
+ ? pci_mmcfg_check_reserved+0x260/0x260
+ ? munlock_vma_folio mm/internal.h:558 [inline]
+ ? page_remove_rmap+0x523/0x1190 mm/rmap.c:1443
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ preempt_schedule_common+0x43/0x80 kernel/sched/core.c:6794
+ __cond_resched+0x2a/0x40 kernel/sched/core.c:8472
+ _cond_resched include/linux/sched.h:2077 [inline]
+ zap_pte_range+0x1114/0x32f0 mm/memory.c:1491
+ ? vm_normal_page+0x450/0x450 mm/memory.c:573
+ zap_pmd_range mm/memory.c:1536 [inline]
+ zap_pud_range mm/memory.c:1565 [inline]
+ zap_p4d_range mm/memory.c:1586 [inline]
+ unmap_page_range+0xcf8/0x1b30 mm/memory.c:1607
+ unmap_single_vma+0x1bd/0x370 mm/memory.c:1653
+ unmap_vmas+0x239/0x3e0 mm/memory.c:1692
+ ? unmap_single_vma+0x370/0x370 mm/memory.c:1648
+ ? __sanitizer_cov_trace_cmp1+0x40/0x40 kernel/kcov.c:267
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? instrument_atomic_read_write include/linux/instrumented.h:102 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:190 [inline]
+ ? inc_tlb_flush_pending include/linux/mm_inline.h:461 [inline]
+ ? __tlb_gather_mmu+0x25a/0x4c0 mm/mmu_gather.c:324
+ exit_mmap+0x23f/0xb10 mm/mmap.c:3031
+ ? do_vma_munmap+0xa0/0xa0 mm/mmap.c:2855
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __mmput kernel/fork.c:1207 [inline]
+ mmput+0x1de/0x520 kernel/fork.c:1229
+ exit_mm kernel/exit.c:563 [inline]
+ do_exit+0xae5/0x2240 kernel/exit.c:856
+ ? is_current_pgrp_orphaned+0x100/0x100 include/linux/sched/signal.h:697
+ ? get_current arch/x86/include/asm/current.h:41 [inline]
+ ? uprobe_deny_signal+0x1c/0x360 kernel/events/uprobes.c:1965
+ do_group_exit+0xd9/0x2e0 kernel/exit.c:1019
+ get_signal+0x24b2/0x2550 kernel/signal.c:2859
+ ? sysvec_apic_timer_interrupt+0x4e/0x90 arch/x86/kernel/apic/apic.c:1107
+ ? asm_sysvec_apic_timer_interrupt+0x1f/0x30 arch/x86/include/asm/idtentry.h:645
+ ? ptrace_do_notify+0x210/0x210 kernel/signal.c:2346
+ ? get_current arch/x86/include/asm/current.h:41 [inline]
+ ? finish_task_switch+0x128/0x800 kernel/sched/core.c:5186
+ arch_do_signal_or_restart+0x8c/0x390 arch/x86/kernel/signal.c:306
+ ? get_sigframe_size+0x20/0x20 arch/x86/kernel/signal.c:202
+ exit_to_user_mode_loop kernel/entry/common.c:168 [inline]
+ exit_to_user_mode_prepare+0x1ca/0x240 kernel/entry/common.c:204
+ irqentry_exit_to_user_mode+0xd/0x20 kernel/entry/common.c:310
+ irqentry_exit+0x37/0x40 kernel/entry/common.c:413
+ exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x7f1e9b0553f2
+Code: Unable to access opcode bytes at 0x7f1e9b0553c8.
+RSP: 002b:00007f1e9c056bd0 EFLAGS: 00010202
+RAX: 0000000000000006 RBX: 00007f1e9b3d5fa0 RCX: 00007f1e9b05518e
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000000
+RBP: 00007f1e9b23abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f1e9b3d5fac R14: 00007f1e9b3d6038 R15: 00007f1e9c056d40
+ </TASK>
+SYZFAIL: failed to send rpc
+fd=3 want=272 sent=0 n=-1 (errno 32: Broken pipe)

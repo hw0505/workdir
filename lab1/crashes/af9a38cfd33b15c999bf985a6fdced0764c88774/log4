@@ -1,0 +1,1 @@
+qemu-system-x86_64: -device virtio-net-pci,netdev=mynet0: Property 'virtio-net-device.netdev' can't find value 'mynet0'

@@ -1,0 +1,829 @@
+flags: 0x4000000000810001(locked|head|hwpoison|zone=1)
+raw: 4000000000810001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000000 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 30450 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Modules linked in:
+CPU: 0 PID: 30450 Comm: syz.7.4014 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc9000c107ba0 EFLAGS: 00010202
+RAX: 000000000000c795 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: ffffc9000cab2000 RSI: ffff8880117e8f40 RDI: 0000000000000002
+RBP: ffffc9000c107cc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff099be35 R12: ffffea0000ac8000
+R13: ffffea0000ac8000 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007f495e4e8700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f5eee9d0080 CR3: 0000000014f75002 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? console_unlock+0x1b4/0x240 kernel/printk/printk.c:2695
+ ? can_split_folio+0x530/0x530 arch/x86/include/asm/bitops.h:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? try_memory_failure_hugetlb+0x1bf/0xa40 mm/memory-failure.c:1943
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ split_huge_page include/linux/huge_mm.h:188 [inline]
+ try_to_split_thp_page+0x13e/0x5c0 mm/memory-failure.c:1622
+ memory_failure+0x9d8/0x2150 mm/memory-failure.c:2185
+ ? try_memory_failure_hugetlb+0xa40/0xa40 include/linux/hugetlb.h:677
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ns_capable_common+0x9d/0x140 kernel/capability.c:363
+ madvise_inject_error mm/madvise.c:1142 [inline]
+ do_madvise+0x8d9/0xf20 mm/madvise.c:1427
+ ? madvise_free_pte_range+0x1760/0x1760 arch/x86/include/asm/bitops.h:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __fget_light+0x1e8/0x6e0 fs/file.c:1019
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __do_sys_madvise mm/madvise.c:1452 [inline]
+ __se_sys_madvise mm/madvise.c:1450 [inline]
+ __x64_sys_madvise+0xb5/0x120 mm/madvise.c:1450
+ ? __syscall_exit_to_user_mode_work kernel/entry/common.c:286 [inline]
+ ? syscall_exit_to_user_mode+0x24/0x50 kernel/entry/common.c:297
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f495d5b572d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f495e4e7ba8 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007f495d7d5fa0 RCX: 00007f495d5b572d
+RDX: 0000000000000064 RSI: 0000000000003000 RDI: 0000200000000000
+RBP: 00007f495d63abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f495d7d5fac R14: 00007f495d7d6038 R15: 00007f495e4e7d40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0x2b200: recovery action for unsplit thp: Ignored
+loop5: detected capacity change from 0 to 2048
+loop1: detected capacity change from 0 to 65536
+systemd-udevd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 PID: 27682 Comm: systemd-udevd Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? io_schedule+0x90/0x90
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? submit_bio_wait+0x1c0/0x1c0 block/bio.c:1383
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? __swap_read_unplug+0x280/0x280 mm/page_io.c:546
+ ? context_switch kernel/sched/core.c:5310 [inline]
+ ? __schedule+0x883/0x1a10 kernel/sched/core.c:6625
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? si_swapinfo+0x200/0x270 mm/swapfile.c:3269
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __filemap_get_folio+0x708/0xec0 mm/filemap.c:1993
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? filemap_add_folio+0x2a0/0x2a0 mm/filemap.c:957
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __swap_entry_free_locked+0x146/0x290 mm/swapfile.c:1218
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? arch_atomic_inc arch/x86/include/asm/atomic.h:95 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:191 [inline]
+ ? swap_cache_get_folio+0x291/0x570 mm/swap_state.c:367
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x55c8922ea2d9
+Code: Unable to access opcode bytes at 0x55c8922ea2af.
+RSP: 002b:00007ffe48015da0 EFLAGS: 00010206
+RAX: 2c7ec44c1c978300 RBX: 00007ffe48017f60 RCX: 000055c8923924c0
+RDX: 0000000000000000 RSI: 00007ffe48017f60 RDI: 000000000000000e
+RBP: 000055c8923924c0 R08: 00000000000001c0 R09: 00007ffe48128080
+R10: 00007ffe481280f0 R11: 0000000000035eb2 R12: 0000000000000000
+R13: 000055c8923924c0 R14: 0000000000000100 R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:0 isolated_anon:0
+ active_file:0 inactive_file:11 isolated_file:23
+ unevictable:39837 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50488 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9746 free_pcp:32 free_cma:0
+Node 0 active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:44kB unevictable:159348kB isolated(anon):0kB isolated(file):92kB mapped:201952kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? no
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35584kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:44kB unevictable:151352kB writepending:0kB present:1029408kB managed:677004kB mlocked:151352kB bounce:0kB free_pcp:128kB local_pcp:128kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 320*4kB (U) 446*8kB (UEH) 129*16kB (UM) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35584kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9573 total pagecache pages
+13 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=systemd-udevd,pid=27682,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 27682 (systemd-udevd) total-vm:20032kB, anon-rss:0kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:48kB oom_score_adj:0
+syz-executor invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 PID: 214 Comm: syz-executor Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? io_schedule+0x90/0x90
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? submit_bio_wait+0x1c0/0x1c0 block/bio.c:1383
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? __swap_read_unplug+0x280/0x280 mm/page_io.c:546
+ ? tcp_release_cb+0x2eb/0x5f0 include/linux/refcount.h:343
+ ? tcp_tsq_write+0x340/0x340 net/ipv4/tcp_output.c:57
+ ? context_switch kernel/sched/core.c:5310 [inline]
+ ? __schedule+0x883/0x1a10 kernel/sched/core.c:6625
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? si_swapinfo+0x200/0x270 mm/swapfile.c:3269
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __filemap_get_folio+0x708/0xec0 mm/filemap.c:1993
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? filemap_add_folio+0x2a0/0x2a0 mm/filemap.c:957
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __swap_entry_free_locked+0x146/0x290 mm/swapfile.c:1218
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? arch_atomic_inc arch/x86/include/asm/atomic.h:95 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:191 [inline]
+ ? swap_cache_get_folio+0x291/0x570 mm/swap_state.c:367
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x7fbf913e7aa6
+Code: ee b8 e6 00 00 00 0f 05 89 c2 83 f8 ea 75 04 84 db 75 41 89 d0 f7 d8 81 fa 00 f0 ff ff ba 00 00 00 00 0f 46 c2 48 8b 5c 24 38 <64> 48 33 1c 25 28 00 00 00 0f 85 55 01 00 00 48 83 c4 48 5b 5d 41
+RSP: 002b:00007ffc6b027430 EFLAGS: 00010207
+RAX: 0000000000000000 RBX: 8c2f9097278e1900 RCX: 00007fbf913e7a84
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffc6b1d4080
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc6b0274b0
+R13: 0000000000000000 R14: 00007ffc6b0275b0 R15: 00007ffc6b027950
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:2 isolated_anon:0
+ active_file:0 inactive_file:12 isolated_file:23
+ unevictable:39837 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50489 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9745 free_pcp:30 free_cma:0
+Node 0 active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:48kB unevictable:159348kB isolated(anon):0kB isolated(file):92kB mapped:201956kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? no
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35580kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:48kB unevictable:151352kB writepending:0kB present:1029408kB managed:677004kB mlocked:151352kB bounce:0kB free_pcp:120kB local_pcp:120kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 321*4kB (UM) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35580kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9576 total pagecache pages
+15 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=syz-executor,pid=214,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 214 (syz-executor) total-vm:196788kB, anon-rss:0kB, file-rss:1568kB, shmem-rss:0kB, UID:0 pgtables:196kB oom_score_adj:0
+syz-executor invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 PID: 5810 Comm: syz-executor Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? io_schedule+0x90/0x90
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? submit_bio_wait+0x1c0/0x1c0 block/bio.c:1383
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? __swap_read_unplug+0x280/0x280 mm/page_io.c:546
+ ? context_switch kernel/sched/core.c:5310 [inline]
+ ? __schedule+0x883/0x1a10 kernel/sched/core.c:6625
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? si_swapinfo+0x200/0x270 mm/swapfile.c:3269
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __filemap_get_folio+0x708/0xec0 mm/filemap.c:1993
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? filemap_add_folio+0x2a0/0x2a0 mm/filemap.c:957
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? arch_atomic_inc arch/x86/include/asm/atomic.h:95 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:191 [inline]
+ ? swap_cache_get_folio+0x291/0x570 mm/swap_state.c:367
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ ? hrtimer_active+0x221/0x2d0 kernel/time/hrtimer.c:1620
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? do_nanosleep+0x422/0x5a0 kernel/time/hrtimer.c:2061
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x7f090f5e7aa1
+Code: ea 4c 89 e2 89 ee b8 e6 00 00 00 0f 05 89 c2 83 f8 ea 75 04 84 db 75 41 89 d0 f7 d8 81 fa 00 f0 ff ff ba 00 00 00 00 0f 46 c2 <48> 8b 5c 24 38 64 48 33 1c 25 28 00 00 00 0f 85 55 01 00 00 48 83
+RSP: 002b:00007ffe287c41b0 EFLAGS: 00010207
+RAX: 0000000000000000 RBX: 0000000000092701 RCX: 00007f090f5e7a84
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 00000000000001c0 R09: 00007ffe287e0080
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe287c4230
+R13: 0000000000000000 R14: 0000000000000bb8 R15: 00007ffe287c4280
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:3 isolated_anon:0
+ active_file:0 inactive_file:12 isolated_file:23
+ unevictable:39837 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50489 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9745 free_pcp:29 free_cma:0
+Node 0 active_anon:0kB inactive_anon:12kB active_file:0kB inactive_file:48kB unevictable:159348kB isolated(anon):0kB isolated(file):92kB mapped:201956kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? no
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35580kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:12kB active_file:0kB inactive_file:48kB unevictable:151352kB writepending:0kB present:1029408kB managed:677004kB mlocked:151352kB bounce:0kB free_pcp:116kB local_pcp:116kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 321*4kB (UM) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35580kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9577 total pagecache pages
+16 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=syz-executor,pid=5810,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 5810 (syz-executor) total-vm:89792kB, anon-rss:52kB, file-rss:21304kB, shmem-rss:0kB, UID:0 pgtables:88kB oom_score_adj:0
+systemd-udevd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 PID: 27759 Comm: systemd-udevd Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? __blk_mq_sched_dispatch_requests+0x312/0x610 block/blk-mq-sched.c:321
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? __folio_put_large+0x70/0x70 mm/swap.c:118
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? trace_raw_output_mm_lru_insertion+0x380/0x380 include/trace/events/pagemap.h:28
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __swap_entry_free_locked+0x146/0x290 mm/swapfile.c:1218
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ ? _static_cpu_has arch/x86/include/asm/cpufeature.h:176 [inline]
+ ? read_pkru arch/x86/include/asm/pkru.h:37 [inline]
+ ? __pkru_allows_pkey arch/x86/include/asm/pgtable.h:1395 [inline]
+ ? arch_vma_access_permitted arch/x86/include/asm/mmu_context.h:217 [inline]
+ ? handle_mm_fault+0x619/0x910 mm/memory.c:5194
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x55c89228a9e5
+Code: Unable to access opcode bytes at 0x55c89228a9bb.
+RSP: 002b:00007ffe480137c0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: 000055c8923612b0 RCX: 000000000aba9500
+RDX: 000055c892467e80 RSI: 000055c8923cc120 RDI: 000055c8923612b0
+RBP: 0000000000000009 R08: 0000000000000009 R09: 0000000000000000
+R10: 000055c892467e80 R11: 0000000000000000 R12: 000055c8923cc120
+R13: 0000000000000000 R14: 0000000000000002 R15: 000055c892467e80
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:2 isolated_anon:1
+ active_file:0 inactive_file:16 isolated_file:19
+ unevictable:39837 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50488 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9744 free_pcp:30 free_cma:0
+Node 0 active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:64kB unevictable:159348kB isolated(anon):4kB isolated(file):76kB mapped:201952kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? yes
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35576kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:64kB unevictable:151352kB writepending:0kB present:1029408kB managed:677004kB mlocked:151352kB bounce:0kB free_pcp:120kB local_pcp:120kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 320*4kB (U) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9577 total pagecache pages
+16 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=systemd-udevd,pid=27759,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 27759 (systemd-udevd) total-vm:20032kB, anon-rss:0kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:48kB oom_score_adj:0
+syz.9.4002 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=1000
+CPU: 0 PID: 30397 Comm: syz.9.4002 Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? free_unref_page_prepare+0x26/0x240 mm/page_alloc.c:3499
+ ? free_unref_page+0x186/0x3d0 mm/page_alloc.c:3617
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ do_anonymous_page+0x2cc/0x1150 mm/memory.c:4066
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4921 [inline]
+ __handle_mm_fault+0x1a51/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mark_page_accessed+0xba/0x1f0 mm/folio-compat.c:45
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? follow_pmd_mask+0x220/0x1080 mm/gup.c:673
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ faultin_page mm/gup.c:925 [inline]
+ __get_user_pages+0x683/0xf80 mm/gup.c:1147
+ ? follow_page_mask+0xc80/0xc80 include/linux/mm.h:700
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ populate_vma_page_range+0x30c/0x4b0 mm/gup.c:1543
+ ? follow_page+0x340/0x340 include/linux/percpu-refcount.h:334
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? apply_mlockall_flags+0x35d/0x4d0 mm/mlock.c:693
+ ? kasan_slab_free include/linux/kasan.h:162 [inline]
+ ? slab_free_hook mm/slub.c:1781 [inline]
+ ? slab_free_freelist_hook mm/slub.c:1807 [inline]
+ ? slab_free mm/slub.c:3787 [inline]
+ ? kmem_cache_free+0x141/0x630 mm/slub.c:3809
+ __mm_populate+0x226/0x590 mm/gup.c:1652
+ ? faultin_vma_page_range+0x330/0x330 mm/gup.c:1570
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ mm_populate include/linux/mm.h:3026 [inline]
+ __do_sys_mlockall+0x49b/0x680 mm/mlock.c:720
+ __se_sys_mlockall mm/mlock.c:696 [inline]
+ __x64_sys_mlockall+0x3d/0x50 mm/mlock.c:696
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f090f5b572d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f0910465ba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000097
+RAX: ffffffffffffffda RBX: 00007f090f7d5fa0 RCX: 00007f090f5b572d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f090f63abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f090f7d5fac R14: 00007f090f7d6038 R15: 00007f0910465d40
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:2 isolated_anon:1
+ active_file:0 inactive_file:16 isolated_file:19
+ unevictable:39837 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50488 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9744 free_pcp:29 free_cma:0
+Node 0 active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:64kB unevictable:159348kB isolated(anon):4kB isolated(file):76kB mapped:201952kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? yes
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35576kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:8kB active_file:0kB inactive_file:64kB unevictable:151352kB writepending:0kB present:1029408kB managed:677004kB mlocked:151352kB bounce:0kB free_pcp:116kB local_pcp:116kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 320*4kB (U) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9578 total pagecache pages
+17 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=syz.9.4002,pid=30397,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 30393 (syz.9.4002) total-vm:229064kB, anon-rss:121244kB, file-rss:58588kB, shmem-rss:0kB, UID:0 pgtables:428kB oom_score_adj:1000
+modprobe invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 PID: 30502 Comm: modprobe Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? si_swapinfo+0x200/0x270 mm/swapfile.c:3269
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __filemap_get_folio+0x708/0xec0 mm/filemap.c:1993
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? filemap_add_folio+0x2a0/0x2a0 mm/filemap.c:957
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? rcu_read_unlock include/linux/rcupdate.h:805 [inline]
+ ? filemap_map_pages+0x43c/0x1af0 mm/filemap.c:3557
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? arch_atomic_inc arch/x86/include/asm/atomic.h:95 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:191 [inline]
+ ? swap_cache_get_folio+0x291/0x570 mm/swap_state.c:367
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? __do_fault+0x428/0xf70 mm/memory.c:4180
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0033:0x7f0bbaa00116
+Code: Unable to access opcode bytes at 0x7f0bbaa000ec.
+RSP: 002b:00007ffebc0c19e0 EFLAGS: 00010246
+RAX: 0000000000000000 RBX: 00007f0bbaa22180 RCX: 00007f0bba60f7b0
+RDX: 00007ffebc0c1b10 RSI: 00000000001aa80b RDI: 00007f0bba6380b8
+RBP: 0000000000000000 R08: 00007ffebc0c1b20 R09: 00007f0bbaa22440
+R10: 00007f0bba7882f0 R11: 0000000000000007 R12: 0000000000000007
+R13: 00007f0bba9f1a90 R14: 0000000000000001 R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:3 isolated_anon:1
+ active_file:0 inactive_file:9 isolated_file:26
+ unevictable:39838 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50488 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9744 free_pcp:28 free_cma:0
+Node 0 active_anon:0kB inactive_anon:12kB active_file:0kB inactive_file:36kB unevictable:159352kB isolated(anon):4kB isolated(file):104kB mapped:201952kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? yes
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35576kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:12kB active_file:0kB inactive_file:36kB unevictable:151356kB writepending:0kB present:1029408kB managed:677004kB mlocked:151356kB bounce:0kB free_pcp:112kB local_pcp:112kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 320*4kB (U) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9578 total pagecache pages
+17 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=modprobe,pid=30502,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 30502 (modprobe) total-vm:5752kB, anon-rss:0kB, file-rss:8kB, shmem-rss:0kB, UID:0 pgtables:48kB oom_score_adj:0
+systemd-journal invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-250
+CPU: 0 PID: 65 Comm: systemd-journal Tainted: G        W           6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x50/0x90 lib/dump_stack.c:106
+ dump_stack+0x21/0x30 lib/dump_stack.c:113
+ dump_header+0x11b/0xd60 mm/oom_kill.c:460
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ___ratelimit+0x224/0x500 lib/ratelimit.c:72
+ oom_kill_process+0x110/0x2e0 mm/oom_kill.c:1036
+ out_of_memory+0xdf3/0x1730 mm/oom_kill.c:1156
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ ? oom_killer_disable+0x380/0x380 mm/oom_kill.c:839
+ __alloc_pages_may_oom mm/page_alloc.c:4613 [inline]
+ __alloc_pages_slowpath+0x1160/0x20f0 mm/page_alloc.c:5388
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? warn_alloc+0x3d0/0x3d0 mm/page_alloc.c:4490
+ ? get_page_from_freelist+0x404/0x9e0 mm/page_alloc.c:4399
+ __alloc_pages+0x534/0x680 mm/page_alloc.c:5725
+ ? __alloc_pages_slowpath+0x20f0/0x20f0 mm/page_alloc.c:5261
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __folio_alloc+0x22/0x70 mm/page_alloc.c:5744
+ __folio_alloc_node include/linux/gfp.h:246 [inline]
+ folio_alloc include/linux/gfp.h:275 [inline]
+ __read_swap_cache_async+0x2ed/0xa60 mm/swap_state.c:453
+ ? filemap_get_incore_folio+0x330/0x330 include/linux/percpu-refcount.h:334
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __module_address+0x281/0x2f0 kernel/module/main.c:3072
+ read_swap_cache_async+0xa8/0x130 mm/swap_state.c:521
+ ? __read_swap_cache_async+0xa60/0xa60 include/linux/mm.h:1844
+ ? si_swapinfo+0x200/0x270 mm/swapfile.c:3269
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __filemap_get_folio+0x708/0xec0 mm/filemap.c:1993
+ swap_cluster_readahead+0x818/0xbd0 mm/swap_state.c:660
+ ? filemap_add_folio+0x2a0/0x2a0 mm/filemap.c:957
+ ? swap_vma_readahead+0x1080/0x1080 mm/swap_state.c:733
+ ? stack_trace_snprint+0x120/0x120 kernel/stacktrace.c:57
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? arch_atomic_inc arch/x86/include/asm/atomic.h:95 [inline]
+ ? atomic_inc include/linux/atomic/atomic-instrumented.h:191 [inline]
+ ? swap_cache_get_folio+0x291/0x570 mm/swap_state.c:367
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? get_swap_device+0x1e1/0x610 mm/swapfile.c:1271
+ ? free_pages_and_swap_cache+0xd0/0xd0 mm/swap_state.c:316
+ swapin_readahead+0x4c/0x120 mm/swap_state.c:845
+ do_swap_page+0x63d/0x3150 mm/memory.c:3778
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ handle_pte_fault mm/memory.c:4927 [inline]
+ __handle_mm_fault+0x19a4/0x1d10 mm/memory.c:5065
+ ? do_raw_write_seqcount_end include/linux/seqlock.h:490 [inline]
+ ? copy_page_range+0xa60/0xa60 mm/memory.c:1299
+ ? mt_prev+0x130/0x130 lib/maple_tree.c:6054
+ handle_mm_fault+0x2ed/0x910 mm/memory.c:5211
+ do_user_addr_fault+0x63b/0x1dc0 arch/x86/mm/fault.c:1407
+ handle_page_fault arch/x86/mm/fault.c:1498 [inline]
+ exc_page_fault+0xc1/0x1a0 arch/x86/mm/fault.c:1554
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:570
+RIP: 0010:__put_user_nocheck_4+0xb/0x20 arch/x86/lib/putuser.S:105
+Code: 0f 1e fa 48 bb fd ef ff ff ff 7f 00 00 48 39 d9 73 70 0f 01 cb 89 01 31 c9 0f 01 ca c3 66 90 f3 0f 1e fa f3 0f 1e fa 0f 01 cb <89> 01 31 c9 0f 01 ca c3 66 66 2e 0f 1f 84 00 00 00 00 00 66 90 f3
+RSP: 0000:ffffc9000048fc88 EFLAGS: 00050246
+RAX: 0000000000000001 RBX: 0000000000000001 RCX: 000055b75f288f10
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffff88800cce46ec
+RBP: ffffc9000048fe58 R08: ffffffff81988ffc R09: 0000000000000000
+R10: 0000000000000005 R11: ffffed100155b200 R12: ffff88800cce4680
+R13: ffff88800cce4698 R14: 000055b75f281e30 R15: dffffc0000000000
+ ? list_add_tail include/linux/list.h:102 [inline]
+ ? ep_send_events fs/eventpoll.c:1721 [inline]
+ ? ep_poll+0x49c/0x15b0 fs/eventpoll.c:1823
+ ? epoll_put_uevent include/linux/eventpoll.h:81 [inline]
+ ? ep_send_events fs/eventpoll.c:1698 [inline]
+ ? ep_poll+0x509/0x15b0 fs/eventpoll.c:1823
+ ? ep_busy_loop_end+0x1c0/0x1c0 include/net/busy_poll.h:76
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? ep_timeout_to_timespec+0x270/0x270 fs/eventpoll.c:1744
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? seccomp_notify_release+0x70/0x70 kernel/seccomp.c:1430
+ do_epoll_wait+0x1b8/0x210 fs/eventpoll.c:2258
+ __do_sys_epoll_wait fs/eventpoll.c:2270 [inline]
+ __se_sys_epoll_wait fs/eventpoll.c:2265 [inline]
+ __x64_sys_epoll_wait+0x110/0x1a0 fs/eventpoll.c:2265
+ ? __ia32_sys_epoll_wait+0x1a0/0x1a0 fs/eventpoll.c:2265
+ ? __secure_computing+0x1a9/0x330 kernel/seccomp.c:1349
+ ? syscall_trace_enter+0xc3/0x2c0 kernel/entry/common.c:72
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7fd34f327df6
+Code: Unable to access opcode bytes at 0x7fd34f327dcc.
+RSP: 002b:00007fff7e6eead0 EFLAGS: 00000293 ORIG_RAX: 00000000000000e8
+RAX: ffffffffffffffda RBX: 000055b75f281840 RCX: 00007fd34f327df6
+RDX: 0000000000000013 RSI: 000055b75f288f10 RDI: 0000000000000007
+RBP: ffffffffffffffff R08: 0000000000000000 R09: 00007fff7e750080
+R10: 00000000ffffffff R11: 0000000000000293 R12: 0000000000000001
+R13: 0000000000000013 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:0 inactive_anon:5 isolated_anon:0
+ active_file:0 inactive_file:9 isolated_file:26
+ unevictable:39838 dirty:0 writeback:0
+ slab_reclaimable:4641 slab_unreclaimable:18699
+ mapped:50488 shmem:0 pagetables:1757
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:9744 free_pcp:27 free_cma:0
+Node 0 active_anon:0kB inactive_anon:20kB active_file:0kB inactive_file:36kB unevictable:159352kB isolated(anon):0kB isolated(file):104kB mapped:201952kB dirty:0kB writeback:0kB shmem:0kB shmem_thp: 0kB shmem_pmdmapped: 0kB anon_thp: 6144kB writeback_tmp:0kB kernel_stack:4992kB pagetables:7028kB sec_pagetables:0kB all_unreclaimable? yes
+DMA free:3400kB boost:0kB min:756kB low:944kB high:1132kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:7996kB writepending:0kB present:15892kB managed:15256kB mlocked:7996kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+lowmem_reserve[]: 0 661 661 661
+DMA32 free:35576kB boost:0kB min:33604kB low:42004kB high:50404kB reserved_highatomic:2048KB active_anon:0kB inactive_anon:20kB active_file:0kB inactive_file:36kB unevictable:151356kB writepending:0kB present:1029408kB managed:677004kB mlocked:151356kB bounce:0kB free_pcp:108kB local_pcp:108kB free_cma:0kB
+lowmem_reserve[]: 0 0 0 0
+DMA: 10*4kB (UM) 6*8kB (UM) 11*16kB (UM) 0*32kB 7*64kB (UM) 3*128kB (U) 1*256kB (U) 2*512kB (U) 1*1024kB (U) 0*2048kB 0*4096kB = 3400kB
+DMA32: 320*4kB (U) 447*8kB (UMEH) 128*16kB (U) 52*32kB (UME) 62*64kB (UE) 42*128kB (UME) 19*256kB (UME) 23*512kB (UE) 1*1024kB (E) 0*2048kB 0*4096kB = 35576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+9579 total pagecache pages
+18 pages in swap cache
+Free swap  = 76524kB
+Total swap = 124996kB
+261325 pages RAM
+0 pages HighMem/MovableOnly
+88260 pages reserved
+32 pages hwpoisoned
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=systemd-journal,pid=65,uid=0
+Out of memory (oom_kill_allocating_task): Killed process 65 (systemd-journal) total-vm:48392kB, anon-rss:0kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:84kB oom_score_adj:-250
+systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+systemd[1]: Stopping Flush Journal to Persistent Storage...
+systemd[1]: systemd-journal-flush.service: Succeeded.
+systemd[1]: Stopped Flush Journal to Persistent Storage.
+systemd[1]: Stopped Journal Service.
+systemd[1]: systemd-journald.service: Consumed 1.942s CPU time.
+systemd[1]: Condition check resulted in Journal Audit Socket being skipped.
+systemd[1]: Starting Journal Service...
+systemd-journald[30520]: File /var/log/journal/7a1ed29a2af84379bf282156b759b6b5/system.journal corrupted or uncleanly shut down, renaming and replacing.
+systemd[1]: Started Journal Service.
+systemd-journald[30520]: Received client request to flush runtime journal.
+----------------
+Code disassembly (best guess):
+   0:	0f 1e fa             	nop    %edx
+   3:	48 bb fd ef ff ff ff 	movabs $0x7fffffffeffd,%rbx
+   a:	7f 00 00
+   d:	48 39 d9             	cmp    %rbx,%rcx
+  10:	73 70                	jae    0x82
+  12:	0f 01 cb             	stac
+  15:	89 01                	mov    %eax,(%rcx)
+  17:	31 c9                	xor    %ecx,%ecx
+  19:	0f 01 ca             	clac
+  1c:	c3                   	retq
+  1d:	66 90                	xchg   %ax,%ax
+  1f:	f3 0f 1e fa          	endbr64
+  23:	f3 0f 1e fa          	endbr64
+  27:	0f 01 cb             	stac
+* 2a:	89 01                	mov    %eax,(%rcx) <-- trapping instruction
+  2c:	31 c9                	xor    %ecx,%ecx
+  2e:	0f 01 ca             	clac
+  31:	c3                   	retq
+  32:	66 66 2e 0f 1f 84 00 	data16 nopw %cs:0x0(%rax,%rax,1)
+  39:	00 00 00 00
+  3d:	66 90                	xchg   %ax,%ax
+  3f:	f3                   	repz

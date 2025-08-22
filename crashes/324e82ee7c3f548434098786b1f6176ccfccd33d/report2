@@ -1,0 +1,103 @@
+EXT4-fs (loop2): mounted filesystem without journal. Opts: quota,discard,noblock_validity,delalloc,barrier,i_version,bsddf,,errors=continue. Quota mode: writeback.
+IPv6: syztnl1: Disabled Multicast RS
+kernel profiling enabled (shift: 0)
+==================================================================
+BUG: KASAN: stack-out-of-bounds in profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+Read of size 8 at addr ffff88801846fad8 by task syz.0.3026/21744
+
+CPU: 0 PID: 21744 Comm: syz.0.3026 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ print_address_description.constprop.0+0x21/0x140 -5.14/mm/kasan/report.c:233
+ __kasan_report -5.14/mm/kasan/report.c:419 [inline]
+ kasan_report.cold+0x7f/0x11b -5.14/mm/kasan/report.c:436
+ profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+ profile_tick+0xa4/0xf0 -5.14/kernel/profile.c:408
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:_raw_spin_lock+0x85/0xd0 -5.14/kernel/locking/spinlock.c:150
+Code: 24 20 00 00 00 00 e8 0a 88 be fd be 04 00 00 00 48 8d 7c 24 20 e8 fb 87 be fd ba 01 00 00 00 8b 44 24 20 f0 0f b1 55 00 75 29 <48> b8 00 00 00 00 00 fc ff df 48 c7 04 03 00 00 00 00 48 8b 44 24
+RSP: 0018:ffff88801846fad8 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 1ffff1100308df5b RCX: ffffffff904561f5
+RDX: 0000000000000001 RSI: 0000000000000004 RDI: ffff88801846faf8
+RBP: ffffea00006136a8 R08: 0000000000000001 R09: ffffed100308df60
+R10: 0000000000000003 R11: ffffed100308df5f R12: 00000000184da000
+R13: ffff8880288f8900 R14: ffffea0000fe3cc0 R15: ffff888000000750
+ spin_lock -5.14/include/linux/spinlock.h:354 [inline]
+ do_anonymous_page -5.14/mm/memory.c:3787 [inline]
+ handle_pte_fault -5.14/mm/memory.c:4556 [inline]
+ __handle_mm_fault+0x1860/0x24a0 -5.14/mm/memory.c:4693
+ handle_mm_fault+0x13f/0x4f0 -5.14/mm/memory.c:4791
+ faultin_page -5.14/mm/gup.c:951 [inline]
+ __get_user_pages+0x50e/0x1270 -5.14/mm/gup.c:1173
+ populate_vma_page_range+0xff/0x130 -5.14/mm/gup.c:1506
+ __mm_populate+0x1ea/0x3d0 -5.14/mm/gup.c:1615
+ mm_populate -5.14/include/linux/mm.h:2623 [inline]
+ __do_sys_mlockall -5.14/mm/mlock.c:799 [inline]
+ __se_sys_mlockall -5.14/mm/mlock.c:775 [inline]
+ __x64_sys_mlockall+0x439/0x4d0 -5.14/mm/mlock.c:775
+ do_syscall_x64 -5.14/arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x38/0x90 -5.14/arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f219d21872d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f219b859ba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000097
+RAX: ffffffffffffffda RBX: 00007f219d438fa0 RCX: 00007f219d21872d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000001
+RBP: 00007f219d29dbc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f219d438fac R14: 00007f219d439038 R15: 00007f219b859d40
+
+The buggy address belongs to the page:
+page:0000000096df3949 refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1846f
+flags: 0x100000000000000(node=0|zone=1)
+raw: 0100000000000000 0000000000000000 ffffea0000611b88 0000000000000000
+raw: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+addr ffff88801846fad8 is located in stack of task syz.0.3026/21744 at offset 0 in frame:
+ _raw_spin_lock+0x0/0xd0 -5.14/include/asm-generic/qrwlock.h:83
+
+this frame has 1 object:
+ [32, 36) 'val'
+
+Memory state around the buggy address:
+ ffff88801846f980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88801846fa00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff88801846fa80: 00 00 00 00 00 00 00 00 00 00 00 f1 f1 f1 f1 04
+                                                    ^
+ ffff88801846fb00: f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00 f1
+ ffff88801846fb80: f1 f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00
+==================================================================
+audit: type=1326 audit(302.640:94): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=21779 comm="syz.4.3030" exe="/syz-executor" sig=9 arch=c000003e syscall=231 compat=0 ip=0x7fefbc8b572d code=0x0
+----------------
+Code disassembly (best guess):
+   0:	24 20                	and    $0x20,%al
+   2:	00 00                	add    %al,(%rax)
+   4:	00 00                	add    %al,(%rax)
+   6:	e8 0a 88 be fd       	callq  0xfdbe8815
+   b:	be 04 00 00 00       	mov    $0x4,%esi
+  10:	48 8d 7c 24 20       	lea    0x20(%rsp),%rdi
+  15:	e8 fb 87 be fd       	callq  0xfdbe8815
+  1a:	ba 01 00 00 00       	mov    $0x1,%edx
+  1f:	8b 44 24 20          	mov    0x20(%rsp),%eax
+  23:	f0 0f b1 55 00       	lock cmpxchg %edx,0x0(%rbp)
+  28:	75 29                	jne    0x53
+* 2a:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax <-- trapping instruction
+  31:	fc ff df
+  34:	48 c7 04 03 00 00 00 	movq   $0x0,(%rbx,%rax,1)
+  3b:	00
+  3c:	48                   	rex.W
+  3d:	8b                   	.byte 0x8b
+  3e:	44                   	rex.R
+  3f:	24                   	.byte 0x24

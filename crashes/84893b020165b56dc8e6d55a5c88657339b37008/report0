@@ -1,0 +1,40 @@
+loop4: detected capacity change from 0 to 1024
+EXT4-fs (loop4): mounted filesystem without journal. Opts: ,errors=continue. Quota mode: writeback.
+------------[ cut here ]------------
+Trying to write to read-only block-device loop0 (partno 0)
+WARNING: CPU: 0 PID: 76241 at block/blk-core.c:700 bio_check_ro -5.14/block/blk-core.c:700 [inline]
+WARNING: CPU: 0 PID: 76241 at block/blk-core.c:700 submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Modules linked in:
+CPU: 0 PID: 76241 Comm: kworker/u4:11 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Workqueue: writeback wb_workfn (flush-7:0)
+RIP: 0010:bio_check_ro -5.14/block/blk-core.c:700 [inline]
+RIP: 0010:submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Code: 00 00 45 0f b6 a4 24 38 03 00 00 48 89 ef 48 8d 74 24 50 e8 2c a0 fe ff 48 c7 c7 c0 07 97 88 48 89 c6 44 89 e2 e8 f3 31 c0 01 <0f> 0b e9 52 f9 ff ff e8 fe 63 63 ff 4c 89 e2 48 b8 00 00 00 00 00
+RSP: 0018:ffff888017fff3e8 EFLAGS: 00010282
+RAX: 0000000000000000 RBX: 1ffff11002fffe83 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffff888016350f80 RDI: ffffed1002fffe6f
+RBP: ffff88801e3fe400 R08: ffffffff85a5ed23 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed100da05cca R12: 0000000000000000
+R13: ffff88801e3fe410 R14: ffff888003d244c0 R15: ffff888004a00fe0
+FS:  0000000000000000(0000) GS:ffff88806d000000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000555f93e72080 CR3: 0000000008020000 CR4: 0000000000750ef0
+PKRU: 55555554
+Call Trace:
+ submit_bio_noacct+0x7e/0xeb0 -5.14/block/blk-core.c:1028
+ submit_bio+0x17e/0x340 -5.14/block/blk-core.c:1105
+ ext4_io_submit+0x181/0x210 -5.14/fs/ext4/page-io.c:379
+ ext4_writepages+0x103a/0x2c00 -5.14/fs/ext4/inode.c:2820
+ do_writepages+0xf4/0x290 -5.14/mm/page-writeback.c:2355
+ __writeback_single_inode+0xc7/0x8e0 -5.14/fs/fs-writeback.c:1613
+ writeback_sb_inodes+0x594/0xd50 -5.14/fs/fs-writeback.c:1878
+ wb_writeback+0x250/0x840 -5.14/fs/fs-writeback.c:2051
+ wb_do_writeback -5.14/fs/fs-writeback.c:2196 [inline]
+ wb_workfn+0x24e/0xc50 -5.14/fs/fs-writeback.c:2237
+ process_one_work+0x8c2/0x1280 -5.14/kernel/workqueue.c:2276
+ worker_thread+0xa1/0x1130 -5.14/kernel/workqueue.c:2422
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+---[ end trace 33ff4ecb09d52bab ]---
+EXT4-fs (loop0): discard request in group:0 block:13 count:16 failed with -1

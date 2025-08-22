@@ -1,0 +1,70 @@
+EXT4-fs (loop1): Unrecognized mount option "dont_appraise" or missing value
+loop1: detected capacity change from 0 to 8192
+ loop1: p1 p2 p3
+capability: warning: `syz.0.10' uses 32-bit capabilities (legacy support in use)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 3913 at mm/vmalloc.c:2923 __vmalloc_node_range+0x69c/0x810 -5.14/mm/vmalloc.c:2923
+Modules linked in:
+CPU: 0 PID: 3913 Comm: syz.0.14 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:__vmalloc_node_range+0x69c/0x810 -5.14/mm/vmalloc.c:2923
+Code: ff e8 c8 84 dd ff 48 8b 4c 24 10 8b 7c 24 04 31 f6 48 c7 c2 c0 64 ab b0 45 31 e4 e8 8e 13 01 00 e9 d0 fe ff ff e8 a4 84 dd ff <0f> 0b 45 31 e4 e9 c1 fe ff ff e8 95 84 dd ff 48 8b 4c 24 10 8b 7c
+RSP: 0018:ffff88801f1ffb38 EFLAGS: 00010286
+RAX: 0000000000000052 RBX: ffffe8ffffffffff RCX: 0000000000080000
+RDX: ffffc90000d8b000 RSI: ffff88801153cd80 RDI: 0000000000000002
+RBP: 0000000000000001 R08: ffffffff815d05ac R09: 0000000000000000
+R10: 0000000000000007 R11: ffffed1003e3ff74 R12: ffffc90000000000
+R13: dffffc0000000000 R14: 0000000000000000 R15: 00000000ffffffff
+FS:  00007f0e3bda1700(0000) GS:ffff888068000000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000001b3261fffc CR3: 000000000eaec000 CR4: 0000000000750ef0
+PKRU: 80000000
+Call Trace:
+ __vmalloc_node+0xb5/0x100 -5.14/mm/vmalloc.c:3015
+ sel_write_load+0x290/0x1a00 -5.14/security/selinux/selinuxfs.c:636
+ vfs_write -5.14/fs/read_write.c:603 [inline]
+ vfs_write+0x1f9/0x7f0 -5.14/fs/read_write.c:585
+ ksys_write+0x121/0x240 -5.14/fs/read_write.c:658
+ do_syscall_x64 -5.14/arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x38/0x90 -5.14/arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f0e3d75f72d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f0e3bda0ba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007f0e3d97ffa0 RCX: 00007f0e3d75f72d
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f0e3d7e4bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f0e3d97ffac R14: 00007f0e3d980038 R15: 00007f0e3bda0d40
+---[ end trace f3312e3928411d4c ]---
+loop2: detected capacity change from 0 to 2048
+EXT4-fs (loop2): inline encryption not supported
+EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+EXT4-fs (loop2): can't mount with data=, fs mounted w/o journal
+loop7: detected capacity change from 0 to 1156
+======================================================
+WARNING: the mand mount option is being deprecated and
+         will be removed in v5.15!
+======================================================
+loop6: detected capacity change from 0 to 128
+loop3: detected capacity change from 0 to 2364
+loop0: detected capacity change from 0 to 128
+EXT4-fs (loop0): VFS: Found ext4 filesystem with invalid superblock checksum.  Run e2fsck?
+loop1: detected capacity change from 0 to 2048
+loop2: detected capacity change from 0 to 512
+audit: type=1400 audit(1752755936.496:7): avc:  denied  { watch_reads } for  pid=3945 comm="syz.0.22" path="/4/file0" dev="tmpfs" ino=39 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:tmpfs_t:s0 tclass=dir permissive=1
+EXT4-fs (loop1): mounted filesystem without journal. Opts: ,errors=continue. Quota mode: none.
+ext4 filesystem being mounted at /1/file0 supports timestamps until 2038 (0x7fffffff)
+loop7: detected capacity change from 0 to 2048
+EXT4-fs (loop2): mounted filesystem without journal. Opts: ,errors=continue. Quota mode: writeback.
+ext4 filesystem being mounted at /1/file0 supports timestamps until 2038 (0x7fffffff)
+[EXT4 FS bs=4096, gc=1, bpg=524288, ipg=32, mo=a84ee018, mo2=0003]
+System zones: 0-4
+tmpfs: Bad value for 'mpol'
+EXT4-fs (loop7): mounted filesystem without journal. Opts: quota,debug,nouid32,delalloc,nojournal_checksum,i_version,bsddf,,errors=continue. Quota mode: writeback.
+ext4 filesystem being mounted at /5/file0 supports timestamps until 2038 (0x7fffffff)
+EXT4-fs error (device loop2): ext4_lookup:1784: inode #12: comm syz.2.21: iget: bad extended attribute block 150994944
+EXT4-fs error (device loop2): ext4_lookup:1784: inode #12: comm syz.2.21: iget: bad extended attribute block 150994944
+loop0: detected capacity change from 0 to 128
+FAT-fs (loop0): Unrecognized mount option "ÿÿ" or missing value
+loop3: detected capacity change from 0 to 65536

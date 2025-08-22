@@ -1,0 +1,114 @@
+SELinux: security_context_str_to_sid (staff_u) failed with errno=-22
+sg_write: data in/out 65500/2905 bytes for SCSI command 0x0-- guessing data in;
+   program syz.2.53 not setting count and/or reply_len properly
+------------[ cut here ]------------
+WARNING: CPU: 1 PID: 5829 at lib/iov_iter.c:623 _copy_from_iter+0x301/0x1060
+Modules linked in:
+CPU: 1 PID: 5829 Comm: syz.2.53 Not tainted 6.3.0-rc6 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:_copy_from_iter+0x301/0x1060
+Code: 4d 8b 6f 08 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 49 0b 00 00 49 8b 6f 10 e9 91 fe ff ff e8 4f 35 47 ff <0f> 0b 45 31 e4 e9 e1 fe ff ff e8 40 35 47 ff 31 ff 89 de e8 07 37
+RSP: 0018:ffff88801ed17618 EFLAGS: 00010282
+RAX: 0000000000000eb5 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: ffffc900049a2000 RSI: ffff888004d98000 RDI: 0000000000000002
+RBP: 0000000000001000 R08: ffff88801ed17a98 R09: 0000000000000100
+R10: ffff888007272467 R11: ffffed1000e4e48c R12: 0000000000001000
+R13: ffffea00007b5600 R14: 0000000000000000 R15: ffff88801ed17838
+FS:  00007f836d0c2700(0000) GS:ffff88806d300000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa0c31ffbd0 CR3: 0000000025be0000 CR4: 0000000000750ee0
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ copy_page_from_iter+0x25f/0x430
+ blk_rq_map_user_iov+0xb3a/0x15f0
+ blk_rq_map_user+0xfa/0x160
+ blk_rq_map_user_io+0xcf/0xe0
+loop7: detected capacity change from 0 to 2048
+ sg_common_write.isra.0+0xd4b/0x1580
+EXT4-fs: dax option not supported
+ sg_write+0x6ce/0xb30
+ vfs_write+0x255/0xba0
+ ksys_write+0x125/0x250
+ do_syscall_64+0x3c/0x90
+ entry_SYSCALL_64_after_hwframe+0x72/0xdc
+RIP: 0033:0x7f836ea8072d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f836d0c1ba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007f836eca0fa0 RCX: 00007f836ea8072d
+RDX: 0000000000000b83 RSI: 0000200000000100 RDI: 0000000000000005
+RBP: 00007f836eb05bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f836eca0fac R14: 00007f836eca1038 R15: 00007f836d0c1d40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+loop7: detected capacity change from 0 to 128
+EXT4-fs (loop7): mounted filesystem 76b65be2-f6da-4727-8c75-0525a5b65a09 without journal. Quota mode: none.
+ext4 filesystem being mounted at /1/mnt supports timestamps until 2038 (0x7fffffff)
+unchecked MSR access error: WRMSR to 0x38f (tried to write 0x0001000f0000003f) at rIP: 0xffffffffb2f21688 (native_write_msr+0x8/0x30)
+Call Trace:
+ <IRQ>
+ __intel_pmu_enable_all.constprop.0+0x108/0x330
+ x86_pmu_enable+0x3ec/0xc20
+ perf_ctx_enable+0xc7/0x140
+ ctx_resched+0xac/0x100
+ __perf_install_in_context+0x322/0x870
+ remote_function+0x127/0x1b0
+ __flush_smp_call_function_queue+0x15d/0x610
+ __sysvec_call_function_single+0x63/0x200
+ sysvec_call_function_single+0x69/0x90
+ </IRQ>
+ <TASK>
+ asm_sysvec_call_function_single+0x1a/0x20
+RIP: 0010:release_pages+0x146/0xbe0
+Code: 02 e8 be ce e8 ff 48 89 ef e8 d6 fd ff ff 48 c7 04 24 00 00 00 00 e8 a9 ce e8 ff 8b 6c 24 48 41 83 c6 01 48 83 c3 08 44 89 f6 <89> ef e8 03 d0 e8 ff 44 39 f5 0f 84 d0 02 00 00 e8 85 ce e8 ff 48
+RSP: 0018:ffff88800be07858 EFLAGS: 00000292
+RAX: 0000000000000000 RBX: ffff8880249d5420 RCX: ffffffffb33a6021
+RDX: 0000000000000000 RSI: 0000000000000082 RDI: 0000000000000002
+RBP: 00000000000001fe R08: 0000000000000001 R09: fffff9400008906f
+R10: ffffea0000448377 R11: fffff9400008906e R12: ffffea0000448300
+R13: 0000000000000000 R14: 0000000000000082 R15: dffffc0000000000
+ tlb_flush_mmu+0xf4/0x680
+ tlb_finish_mmu+0x97/0x3f0
+ exit_mmap+0x26d/0x680
+ mmput+0x70/0x2b0
+ do_exit+0x89a/0x29d0
+ do_group_exit+0xc8/0x280
+ get_signal+0x1ebe/0x1fb0
+ arch_do_signal_or_restart+0x7c/0x6a0
+ exit_to_user_mode_prepare+0xd0/0x120
+ syscall_exit_to_user_mode+0x21/0x50
+ do_syscall_64+0x4c/0x90
+ entry_SYSCALL_64_after_hwframe+0x72/0xdc
+RIP: 0033:0x7fb0fc0c424a
+Code: Unable to access opcode bytes at 0x7fb0fc0c4220.
+RSP: 002b:00007ffca718dd08 EFLAGS: 00000246 ORIG_RAX: 000000000000003d
+RAX: fffffffffffffe00 RBX: 00000000000007fd RCX: 00007fb0fc0c424a
+RDX: 0000000040000000 RSI: 00007ffca718dd14 RDI: 00000000ffffffff
+RBP: 00007ffca718dd14 R08: 0000000000000000 R09: 0000555555f2ea00
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000008
+R13: 0000000000000003 R14: 0000000000000002 R15: 00007ffca718dd9c
+ </TASK>
+audit: type=1400 audit(1753341943.685:7): avc:  denied  { open } for  pid=5847 comm="syz.3.59" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+audit: type=1400 audit(1753341943.685:8): avc:  denied  { kernel } for  pid=5847 comm="syz.3.59" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+EXT4-fs (loop7): unmounting filesystem 76b65be2-f6da-4727-8c75-0525a5b65a09.
+EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+----------------
+Code disassembly (best guess):
+   0:	02 e8                	add    %al,%ch
+   2:	be ce e8 ff 48       	mov    $0x48ffe8ce,%esi
+   7:	89 ef                	mov    %ebp,%edi
+   9:	e8 d6 fd ff ff       	callq  0xfffffde4
+   e:	48 c7 04 24 00 00 00 	movq   $0x0,(%rsp)
+  15:	00
+  16:	e8 a9 ce e8 ff       	callq  0xffe8cec4
+  1b:	8b 6c 24 48          	mov    0x48(%rsp),%ebp
+  1f:	41 83 c6 01          	add    $0x1,%r14d
+  23:	48 83 c3 08          	add    $0x8,%rbx
+  27:	44 89 f6             	mov    %r14d,%esi
+* 2a:	89 ef                	mov    %ebp,%edi <-- trapping instruction
+  2c:	e8 03 d0 e8 ff       	callq  0xffe8d034
+  31:	44 39 f5             	cmp    %r14d,%ebp
+  34:	0f 84 d0 02 00 00    	je     0x30a
+  3a:	e8 85 ce e8 ff       	callq  0xffe8cec4
+  3f:	48                   	rex.W

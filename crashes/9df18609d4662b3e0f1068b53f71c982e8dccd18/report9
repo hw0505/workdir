@@ -1,0 +1,68 @@
+audit: type=1326 audit(1000.287:913): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=49345 comm="syz.2.6303" exe="/syz-executor" sig=9 arch=c000003e syscall=231 compat=0 ip=0x7f2147b5672d code=0x0
+loop3: detected capacity change from 0 to 1764
+general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+CPU: 1 PID: 53 Comm: kworker/1:1H Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Workqueue: kblockd blk_mq_run_work_fn
+RIP: 0010:scsi_command_size -5.14/include/scsi/scsi_common.h:24 [inline]
+RIP: 0010:scsi_setup_scsi_cmnd -5.14/drivers/scsi/scsi_lib.c:1171 [inline]
+RIP: 0010:scsi_prepare_cmd -5.14/drivers/scsi/scsi_lib.c:1559 [inline]
+RIP: 0010:scsi_queue_rq+0x2071/0x2c50 -5.14/drivers/scsi/scsi_lib.c:1665
+Code: 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 f5 0a 00 00 48 8b 83 f0 01 00 00 48 ba 00 00 00 00 00 fc ff df 48 89 c1 48 c1 e9 03 <0f> b6 14 11 48 89 c1 83 e1 07 38 ca 7f 08 84 d2 0f 85 3e 0b 00 00
+RSP: 0018:ffff888004067ac0 EFLAGS: 00010246
+RAX: 0000000000000000 RBX: ffff888005be3300 RCX: 0000000000000000
+RDX: dffffc0000000000 RSI: ffff8880021f0f80 RDI: 0000000000000002
+RBP: ffff88800224c000 R08: ffffffff82c4797a R09: 0000000000000000
+R10: 0000000000000003 R11: ffffed1000b7c6a1 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: ffff888003b82000
+FS:  0000000000000000(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f57fb294560 CR3: 000000000bb5e000 CR4: 0000000000750ee0
+PKRU: 55555554
+Call Trace:
+ blk_mq_dispatch_rq_list+0x3e8/0x2040 -5.14/block/blk-mq.c:1360
+ __blk_mq_sched_dispatch_requests+0x29a/0x520 -5.14/block/blk-mq-sched.c:327
+ blk_mq_sched_dispatch_requests+0xfb/0x180 -5.14/block/blk-mq-sched.c:360
+ __blk_mq_run_hw_queue+0x7f/0x110 -5.14/block/blk-mq.c:1480
+ blk_mq_run_work_fn+0x55/0x70 -5.14/block/blk-mq.c:1812
+ process_one_work+0x8c2/0x1280 -5.14/kernel/workqueue.c:2276
+ worker_thread+0xa1/0x1130 -5.14/kernel/workqueue.c:2422
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+Modules linked in:
+---[ end trace 4d15b7ca117c31e4 ]---
+RIP: 0010:scsi_command_size -5.14/include/scsi/scsi_common.h:24 [inline]
+RIP: 0010:scsi_setup_scsi_cmnd -5.14/drivers/scsi/scsi_lib.c:1171 [inline]
+RIP: 0010:scsi_prepare_cmd -5.14/drivers/scsi/scsi_lib.c:1559 [inline]
+RIP: 0010:scsi_queue_rq+0x2071/0x2c50 -5.14/drivers/scsi/scsi_lib.c:1665
+Code: 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 f5 0a 00 00 48 8b 83 f0 01 00 00 48 ba 00 00 00 00 00 fc ff df 48 89 c1 48 c1 e9 03 <0f> b6 14 11 48 89 c1 83 e1 07 38 ca 7f 08 84 d2 0f 85 3e 0b 00 00
+RSP: 0018:ffff888004067ac0 EFLAGS: 00010246
+RAX: 0000000000000000 RBX: ffff888005be3300 RCX: 0000000000000000
+RDX: dffffc0000000000 RSI: ffff8880021f0f80 RDI: 0000000000000002
+RBP: ffff88800224c000 R08: ffffffff82c4797a R09: 0000000000000000
+R10: 0000000000000003 R11: ffffed1000b7c6a1 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: ffff888003b82000
+FS:  0000000000000000(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f57fb294560 CR3: 000000000bb5e000 CR4: 0000000000750ee0
+PKRU: 55555554
+loop3: detected capacity change from 0 to 8192
+program syz.8.6311 is using a deprecated SCSI ioctl, please convert it to SG_IO
+----------------
+Code disassembly (best guess), 4 bytes skipped:
+   0:	48 c1 ea 03          	shr    $0x3,%rdx
+   4:	80 3c 02 00          	cmpb   $0x0,(%rdx,%rax,1)
+   8:	0f 85 f5 0a 00 00    	jne    0xb03
+   e:	48 8b 83 f0 01 00 00 	mov    0x1f0(%rbx),%rax
+  15:	48 ba 00 00 00 00 00 	movabs $0xdffffc0000000000,%rdx
+  1c:	fc ff df
+  1f:	48 89 c1             	mov    %rax,%rcx
+  22:	48 c1 e9 03          	shr    $0x3,%rcx
+* 26:	0f b6 14 11          	movzbl (%rcx,%rdx,1),%edx <-- trapping instruction
+  2a:	48 89 c1             	mov    %rax,%rcx
+  2d:	83 e1 07             	and    $0x7,%ecx
+  30:	38 ca                	cmp    %cl,%dl
+  32:	7f 08                	jg     0x3c
+  34:	84 d2                	test   %dl,%dl
+  36:	0f 85 3e 0b 00 00    	jne    0xb7a

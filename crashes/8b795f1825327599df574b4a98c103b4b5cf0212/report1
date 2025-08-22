@@ -1,0 +1,306 @@
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000040
+RBP: 00007f500f8a1bc0 R08: 0000000000000001 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f500fa3cfac R14: 00007f500fa3d038 R15: 00007f500de5dd40
+rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+Call Trace:
+rcu: 	1-...!: (0 ticks this GP) idle=30a/1/0x4000000000000000 softirq=282871/282871 fqs=22 
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+	(detected by 0, t=22663 jiffies, g=280325, q=665)
+Sending NMI from CPU 0 to CPUs 1:
+Call Trace:
+ <NMI>
+ intel_pmu_handle_irq+0x501/0xd40 -5.14/arch/x86/events/intel/core.c:2970
+ perf_event_nmi_handler -5.14/arch/x86/events/core.c:1746 [inline]
+ perf_event_nmi_handler+0x48/0x70 -5.14/arch/x86/events/core.c:1732
+ nmi_handle+0x9b/0x200 -5.14/arch/x86/kernel/nmi.c:140
+ default_do_nmi+0x3e/0xe0 -5.14/arch/x86/kernel/nmi.c:334
+ exc_nmi+0xf9/0x120 -5.14/arch/x86/kernel/nmi.c:510
+ end_repeat_nmi+0x16/0x55
+RIP: 0010:console_trylock_spinning -5.14/kernel/printk/printk.c:1883 [inline]
+RIP: 0010:vprintk_emit+0x1c8/0x280 -5.14/kernel/printk/printk.c:2173
+Code: 65 48 8b 04 25 00 ed 01 00 49 39 c5 74 5e e8 7f aa 14 00 c6 05 48 38 6b 04 01 c6 05 c1 38 6b 04 00 eb 07 e8 6a aa 14 00 f3 90 <0f> b6 1d 31 38 6b 04 31 ff 89 de e8 88 ab 14 00 84 db 75 e5 e8 4f
+RSP: 0000:ffff88801549f080 EFLAGS: 00000046
+RAX: 0000000040000000 RBX: 0000000000000001 RCX: ffff88801df56c80
+RDX: 0000000000000000 RSI: ffff88801df56c80 RDI: 0000000000000002
+RBP: 0000000000000046 R08: ffffffffa905dfe6 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed1002a93e05 R12: 000000000000001b
+R13: ffff888007a31f00 R14: ffffffffac3e0bc8 R15: 0000000000000000
+ </NMI>
+ vprintk+0x8b/0x140 -5.14/kernel/printk/printk_safe.c:392
+ printk+0xba/0xed -5.14/kernel/printk/printk.c:2216
+ printk_stack_address -5.14/arch/x86/kernel/dumpstack.c:72 [inline]
+ show_trace_log_lvl+0x266/0x2cd -5.14/arch/x86/kernel/dumpstack.c:282
+ ex_handler_wrmsr_unsafe+0x47/0xc0 -5.14/arch/x86/mm/extable.c:121
+ fixup_exception+0x9a/0xd0 -5.14/arch/x86/mm/extable.c:183
+ __exc_general_protection -5.14/arch/x86/kernel/traps.c:567 [inline]
+ exc_general_protection+0xed/0x2c0 -5.14/arch/x86/kernel/traps.c:531
+ asm_exc_general_protection+0x1e/0x30 -5.14/arch/x86/include/asm/idtentry.h:562
+RIP: 0010:__wrmsr -5.14/arch/x86/include/asm/msr.h:103 [inline]
+RIP: 0010:native_write_msr -5.14/arch/x86/include/asm/msr.h:160 [inline]
+RIP: 0010:wrmsrl -5.14/arch/x86/include/asm/msr.h:281 [inline]
+RIP: 0010:__intel_pmu_enable_all.constprop.0+0x98/0x280 -5.14/arch/x86/events/intel/core.c:2169
+Code: 48 c1 ea 03 80 3c 02 00 0f 85 d2 01 00 00 4c 8b a3 c0 0c 00 00 b9 8f 03 00 00 49 f7 d4 4d 21 ec 4c 89 e2 44 89 e0 48 c1 ea 20 <0f> 30 0f 1f 44 00 00 e8 3c 45 38 00 e8 37 45 38 00 48 8d ab 00 02
+RSP: 0000:ffff88801549f450 EFLAGS: 00010006
+RAX: 000000000000003f RBX: ffff88806d1197e0 RCX: 000000000000038f
+RDX: 000000000001000f RSI: ffff88801df56c80 RDI: ffff88806d11a4a0
+RBP: 0000000000000000 R08: ffffffffa8e244ca R09: 0000000000000000
+R10: 0000000000000005 R11: ffffed1002ae61e1 R12: 0001000f0000003f
+R13: 0001000f0000003f R14: dffffc0000000000 R15: ffff88806d1197e0
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ _cond_resched -5.14/include/linux/sched.h:1922 [inline]
+ zap_pte_range -5.14/mm/memory.c:1436 [inline]
+ zap_pmd_range -5.14/mm/memory.c:1481 [inline]
+ zap_pud_range -5.14/mm/memory.c:1510 [inline]
+ zap_p4d_range -5.14/mm/memory.c:1531 [inline]
+ unmap_page_range+0x10e6/0x1cf0 -5.14/mm/memory.c:1552
+ unmap_single_vma+0x198/0x300 -5.14/mm/memory.c:1597
+ unmap_vmas+0x121/0x290 -5.14/mm/memory.c:1629
+ exit_mmap+0x19f/0x5f0 -5.14/mm/mmap.c:3201
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f500f81c72d
+Code: Unable to access opcode bytes at RIP 0x7f500f81c703.
+RSP: 002b:00007f500de5dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007f500fa3cfa0 RCX: 00007f500f81c72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000040
+RBP: 00007f500f8a1bc0 R08: 0000000000000001 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f500fa3cfac R14: 00007f500fa3d038 R15: 00007f500de5dd40
+NMI backtrace for cpu 1
+CPU: 1 PID: 18024 Comm: syz.9.1647 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:console_trylock_spinning -5.14/kernel/printk/printk.c:1883 [inline]
+RIP: 0010:vprintk_emit+0x1c8/0x280 -5.14/kernel/printk/printk.c:2173
+Code: 65 48 8b 04 25 00 ed 01 00 49 39 c5 74 5e e8 7f aa 14 00 c6 05 48 38 6b 04 01 c6 05 c1 38 6b 04 00 eb 07 e8 6a aa 14 00 f3 90 <0f> b6 1d 31 38 6b 04 31 ff 89 de e8 88 ab 14 00 84 db 75 e5 e8 4f
+RSP: 0000:ffff88801549f080 EFLAGS: 00000046
+RAX: 0000000040000000 RBX: 0000000000000001 RCX: ffff88801df56c80
+RDX: 0000000000000000 RSI: ffff88801df56c80 RDI: 0000000000000002
+RBP: 0000000000000046 R08: ffffffffa905dfe6 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed1002a93e05 R12: 000000000000001b
+R13: ffff888007a31f00 R14: ffffffffac3e0bc8 R15: 0000000000000000
+FS:  0000000000000000(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f865fa8f6f4 CR3: 000000003b9fc000 CR4: 0000000000750ee0
+PKRU: 80000000
+Call Trace:
+ vprintk+0x8b/0x140 -5.14/kernel/printk/printk_safe.c:392
+ printk+0xba/0xed -5.14/kernel/printk/printk.c:2216
+ printk_stack_address -5.14/arch/x86/kernel/dumpstack.c:72 [inline]
+ show_trace_log_lvl+0x266/0x2cd -5.14/arch/x86/kernel/dumpstack.c:282
+ ex_handler_wrmsr_unsafe+0x47/0xc0 -5.14/arch/x86/mm/extable.c:121
+ fixup_exception+0x9a/0xd0 -5.14/arch/x86/mm/extable.c:183
+ __exc_general_protection -5.14/arch/x86/kernel/traps.c:567 [inline]
+ exc_general_protection+0xed/0x2c0 -5.14/arch/x86/kernel/traps.c:531
+ asm_exc_general_protection+0x1e/0x30 -5.14/arch/x86/include/asm/idtentry.h:562
+RIP: 0010:__wrmsr -5.14/arch/x86/include/asm/msr.h:103 [inline]
+RIP: 0010:native_write_msr -5.14/arch/x86/include/asm/msr.h:160 [inline]
+RIP: 0010:wrmsrl -5.14/arch/x86/include/asm/msr.h:281 [inline]
+RIP: 0010:__intel_pmu_enable_all.constprop.0+0x98/0x280 -5.14/arch/x86/events/intel/core.c:2169
+Code: 48 c1 ea 03 80 3c 02 00 0f 85 d2 01 00 00 4c 8b a3 c0 0c 00 00 b9 8f 03 00 00 49 f7 d4 4d 21 ec 4c 89 e2 44 89 e0 48 c1 ea 20 <0f> 30 0f 1f 44 00 00 e8 3c 45 38 00 e8 37 45 38 00 48 8d ab 00 02
+RSP: 0000:ffff88801549f450 EFLAGS: 00010006
+RAX: 000000000000003f RBX: ffff88806d1197e0 RCX: 000000000000038f
+RDX: 000000000001000f RSI: ffff88801df56c80 RDI: ffff88806d11a4a0
+RBP: 0000000000000000 R08: ffffffffa8e244ca R09: 0000000000000000
+R10: 0000000000000005 R11: ffffed1002ae61e1 R12: 0001000f0000003f
+R13: 0001000f0000003f R14: dffffc0000000000 R15: ffff88806d1197e0
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ _cond_resched -5.14/include/linux/sched.h:1922 [inline]
+ zap_pte_range -5.14/mm/memory.c:1436 [inline]
+ zap_pmd_range -5.14/mm/memory.c:1481 [inline]
+ zap_pud_range -5.14/mm/memory.c:1510 [inline]
+ zap_p4d_range -5.14/mm/memory.c:1531 [inline]
+ unmap_page_range+0x10e6/0x1cf0 -5.14/mm/memory.c:1552
+ unmap_single_vma+0x198/0x300 -5.14/mm/memory.c:1597
+ unmap_vmas+0x121/0x290 -5.14/mm/memory.c:1629
+ exit_mmap+0x19f/0x5f0 -5.14/mm/mmap.c:3201
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f500f81c72d
+Code: Unable to access opcode bytes at RIP 0x7f500f81c703.
+RSP: 002b:00007f500de5dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007f500fa3cfa0 RCX: 00007f500f81c72d
+RDX: 0000000000000001 RSI: 000000
+Lost 3 message(s)!
+rcu: rcu_sched kthread starved for 22551 jiffies! g280325 f0x0 RCU_GP_WAIT_FQS(5) ->state=0x0 ->cpu=0
+rcu: 	Unless rcu_sched kthread gets sufficient CPU time, OOM is now expected behavior.
+rcu: RCU grace-period kthread stack dump:
+task:rcu_sched       state:R
+  running task     stack:29952 pid:   10 ppid:     2 flags:0x00004000
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+Call Trace:
+ context_switch -5.14/kernel/sched/core.c:4695 [inline]
+ __schedule+0x8a6/0x1900 -5.14/kernel/sched/core.c:6026
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ schedule+0xc8/0x250 -5.14/kernel/sched/core.c:6105
+ schedule_timeout+0x487/0x740 -5.14/kernel/time/timer.c:1881
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ _cond_resched -5.14/include/linux/sched.h:1922 [inline]
+ zap_pte_range -5.14/mm/memory.c:1436 [inline]
+ zap_pmd_range -5.14/mm/memory.c:1481 [inline]
+ zap_pud_range -5.14/mm/memory.c:1510 [inline]
+ zap_p4d_range -5.14/mm/memory.c:1531 [inline]
+ unmap_page_range+0x10e6/0x1cf0 -5.14/mm/memory.c:1552
+ rcu_gp_fqs_loop -5.14/kernel/rcu/tree.c:1996 [inline]
+ rcu_gp_kthread+0xa5c/0x1650 -5.14/kernel/rcu/tree.c:2169
+ unmap_single_vma+0x198/0x300 -5.14/mm/memory.c:1597
+ unmap_vmas+0x121/0x290 -5.14/mm/memory.c:1629
+ exit_mmap+0x19f/0x5f0 -5.14/mm/mmap.c:3201
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+rcu: Stack dump where RCU GP kthread last ran:
+NMI backtrace for cpu 0
+CPU: 0 PID: 18411 Comm: modprobe Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ nmi_cpu_backtrace.cold+0xb9/0xbe -5.14/lib/nmi_backtrace.c:105
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ nmi_trigger_cpumask_backtrace+0x1a9/0x200 -5.14/lib/nmi_backtrace.c:62
+ trigger_single_cpu_backtrace -5.14/include/linux/nmi.h:164 [inline]
+ rcu_check_gp_kthread_starvation+0x1a3/0x1c0 -5.14/kernel/rcu/tree_stall.h:479
+ print_other_cpu_stall -5.14/kernel/rcu/tree_stall.h:584 [inline]
+ check_cpu_stall -5.14/kernel/rcu/tree_stall.h:709 [inline]
+ rcu_pending -5.14/kernel/rcu/tree.c:3922 [inline]
+ rcu_sched_clock_irq.cold+0x14e/0x409 -5.14/kernel/rcu/tree.c:2641
+ update_process_times+0x139/0x1b0 -5.14/kernel/time/timer.c:1785
+ tick_sched_handle.isra.0+0x137/0x180 -5.14/kernel/time/tick-sched.c:226
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f500f81c72d
+Code: Unable to access opcode bytes at RIP 0x7f500f81c703.
+RSP: 002b:00007f500de5dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000004 RBX: 00007f500fa3cfa0 RCX: 00007f500f81c72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000040
+RBP: 00007f500f8a1bc0 R08: 0000000000000001 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f500fa3cfac R14: 00007f500fa3d038 R15: 00007f500de5dd40
+perf: interrupt took too long (37721 > 2500), lowering kernel.perf_event_max_sample_rate to 5000
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:load_balance+0xb98/0x21a0 -5.14/kernel/sched/fair.c:9803
+Code: ff ff ff 48 8b bc 24 18 01 00 00 e8 d2 16 fd ff 8b 34 24 01 74 24 48 48 f7 44 24 08 00 02 00 00 74 01 fb 8b 84 24 40 01 00 00 <a8> 02 0f 85 06 03 00 00 a8 04 0f 84 8b 04 00 00 48 83 bc 24 30 01
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+RSP: 0000:ffff88803d50fbe0 EFLAGS: 00000206
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+
+RAX: 0000000000000000 RBX: dffffc0000000000 RCX: 1ffff11002e2a01d
+ _cond_resched -5.14/include/linux/sched.h:1922 [inline]
+ zap_pte_range -5.14/mm/memory.c:1436 [inline]
+ zap_pmd_range -5.14/mm/memory.c:1481 [inline]
+ zap_pud_range -5.14/mm/memory.c:1510 [inline]
+ zap_p4d_range -5.14/mm/memory.c:1531 [inline]
+ unmap_page_range+0x10e6/0x1cf0 -5.14/mm/memory.c:1552
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff88806d131980
+RBP: ffff8880171500e8 R08: 0000000000000001 R09: ffff88801df56d70
+R10: ffff88801df57037 R11: ffffed1003beae06 R12: ffff888017150000
+ unmap_single_vma+0x198/0x300 -5.14/mm/memory.c:1597
+R13: ffff88806d131980 R14: ffff88806d132398 R15: ffff88806d131980
+ unmap_vmas+0x121/0x290 -5.14/mm/memory.c:1629
+ rebalance_domains+0x577/0xc40 -5.14/kernel/sched/fair.c:10162
+ __do_softirq+0x17f/0x52f -5.14/kernel/softirq.c:558
+ exit_mmap+0x19f/0x5f0 -5.14/mm/mmap.c:3201
+ invoke_softirq -5.14/kernel/softirq.c:432 [inline]
+ __irq_exit_rcu -5.14/kernel/softirq.c:636 [inline]
+ irq_exit_rcu+0xd0/0x100 -5.14/kernel/softirq.c:648
+ sysvec_apic_timer_interrupt+0x34/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0033:0x7fd078ccd780
+Code: e8 02 00 00 4c 89 75 88 49 83 fc 08 0f 84 48 08 00 00 49 83 fc 26 0f 84 5e 08 00 00 4d 85 e4 0f 84 25 01 00 00 41 0f b6 56 04 <89> d0 c0 e8 04 0f 84 25 06 00 00 41 0f b6 46 05 83 e0 03 83 e8 01
+RSP: 002b:00007ffd21f24a90 EFLAGS: 00000202
+
+RAX: 0000000000000e3d RBX: 00007fd078a21b20 RCX: 00007fd0789a8738
+RDX: 0000000000000012 RSI: 0000000000000002 RDI: 00007fd0787a1000
+RBP: 00007ffd21f24b90 R08: 0000000000000000 R09: 00007fd0789b82c0
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+R10: 00007fd078bad6b0 R11: 00007fd078cbb510 R12: 0000000000000007
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+R13: 000004bf00000007 R14: 00007fd0789af920 R15: 00007fd078cbb510
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86

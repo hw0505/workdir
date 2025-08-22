@@ -1,0 +1,353 @@
+last executing test programs:
+
+1.75689992s ago: executing program 5 (id=6):
+pselect6(0x40, &(0x7f0000000000)={0x9, 0x7, 0xfffffffffffffffa, 0x1, 0x9, 0x10, 0x18000000, 0x9}, 0x0, 0x0, 0x0, 0x0)
+
+1.584992862s ago: executing program 5 (id=8):
+r0 = socket$inet6_icmp_raw(0xa, 0x3, 0x3a)
+setsockopt$sock_int(r0, 0x1, 0x2e, &(0x7f0000000000)=0x4, 0x4)
+r1 = syz_open_dev$tty1(0xc, 0x4, 0x2)
+fcntl$getflags(r1, 0x40a)
+pselect6(0x40, &(0x7f0000000200)={0x6, 0x5, 0x7, 0x2, 0x80000000, 0x8, 0x7, 0x6d80c6a7}, &(0x7f0000000380)={0x10000000008, 0x8, 0xa9d, 0xe, 0x5, 0x3, 0x9161, 0x5}, 0x0, 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000080)='./file1\x00', 0x1c0)
+mount$9p_unix(0x0, &(0x7f0000000040)='./file1\x00', &(0x7f00000000c0), 0x110005, &(0x7f0000000000)=ANY=[@ANYBLOB="7470c24a14fa91e15db588d072616e733d756e69782c6d6d6170830000009a13bf621bcde0106e3d39"])
+memfd_create(&(0x7f0000000740)='\xbb\xbb\xbb\xbb\xbb\xbb', 0x2)
+setsockopt$inet6_int(r0, 0x29, 0x10, &(0x7f0000000100)=0x2, 0x4)
+
+1.405619689s ago: executing program 5 (id=9):
+syz_mount_image$ext4(&(0x7f0000000400)='ext4\x00', &(0x7f0000000440)='./file0\x00', 0x40, &(0x7f0000000300)={[{@grpjquota}, {@commit={'commit', 0x3d, 0x1}}, {@sb={'sb', 0x3d, 0x100}}, {@user_xattr}, {@noacl}, {@dax_never}, {@journal_async_commit}, {@nobarrier}]}, 0x0, 0x3e8, &(0x7f00000008c0)="$eJzs3MtrXNUfAPDvvXn1+UvyMz5qXURcGBCTJo21gojZiIiu7NKFMY9aOmkkGcGGgIrirju3LhQX/g2uFPwPBHHlWgpB0oIuR+7MvemYzKSdTsaLmc8HTjnnnhnOuffbc0977j0TQN+ajIhPImI4IlYjYjQ/nuQpXm2k7HN3d7eXspRErfb2H0m9/s7u9lI0fSdzOvsjjZhKI9LPI863aHfz5tb1xUplZSMvz1TXPpjZvLn1/LW1xasrV1duzF18cXb+0tyl2ReO7Fxvnb/80tPzb/x667Vvln658t17WX/P5HXN53FUJmNy75rsd+GoGyvZmbI7wENJI2IgIgbr4380Buq5htH4+J1SOwcA9EStVhvYVwYAjr3EnA8Afab4f/+d3e2lIpWyEEEpdhYi4kQj/sXz3UbN4N6ToKEePt+bjIj30+8nshQ9eg4LAAAA0M9+WIiIy63W/9J4qulzZyPif/n+gLGIGI+I/0fEI122P7mvfHD9J73dZRMcYmch4uWmvR13m+KfGxvIS2frsR9KVq9VVi7kfx+mYmgkK88e0safW9e/aFfXvP6Xpaz9Yi0w78ftwZF/fmd5sbrYzTlzz86nEU8Otop/srf+m0TERBdt/Di+9lW7uvvHn16qfR3xbMvxf2/nUnL4/qyZ+v1gprgrHPTWT5+926598S9XNv5PHR7/saR5v95m5208fu63jXZ1D3v/H06u1Ds4nB/7aLFa3ZiNGE7ePHh8rvM+H1fF9SiuVxb/qWdaz/9FELIL+mhEPJbFMiKeiIhzHbT57fhfJ9vVGf/lyuK/3NH47zzzysTrP7dr/8HG/3y9M1P5Ef/+u78HDVDZ/QQAAAAAAADgaKT1vd1JOr2XT9Pp6cZveE/EqbSyvll9bnX9wxvLjT3gYzGUFm96jTa9DzqbvxdclOf2lS/m7wx/OXKyXp5eWq8sl33yANCnTreZ/zO/j5TdOwCgZ06U3QEA4F9n/geA/mP+B4D+Y/4HgP5j/geA/mP+B4C+0s3v+svIyBzXTNl3JgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP+2vwMAAP//xC/MZQ==")
+socket$nl_generic(0x10, 0x3, 0x10)
+r0 = socket$nl_generic(0x10, 0x3, 0x10)
+ioprio_set$pid(0x2, 0x0, 0x4007)
+r1 = syz_genetlink_get_family_id$ethtool(&(0x7f0000000140), 0xffffffffffffffff)
+r2 = accept4$inet(0xffffffffffffffff, &(0x7f00000006c0)={0x2, 0x0, @multicast2}, &(0x7f0000000700)=0x10, 0x80000)
+getsockopt$IPT_SO_GET_INFO(r2, 0x0, 0x40, &(0x7f0000000740)={'filter\x00', 0x0, [0x1000, 0x65b, 0x0, 0x1, 0x2]}, &(0x7f00000007c0)=0x54)
+sendmsg$ETHTOOL_MSG_CHANNELS_SET(r0, &(0x7f0000000200)={0x0, 0x0, &(0x7f00000001c0)={&(0x7f0000000180)=ANY=[@ANYBLOB="13000000", @ANYRES16=r1, @ANYBLOB="010029bd7000fcdbdf2512000000"], 0x14}}, 0x2000)
+ioctl$ifreq_SIOCGIFINDEX_batadv_mesh(0xffffffffffffffff, 0x8933, &(0x7f0000000040))
+mmap(&(0x7f0000000000/0x1000)=nil, 0x1000, 0x1000000, 0x32, 0xffffffffffffffff, 0x0)
+r3 = socket$inet_tcp(0x2, 0x1, 0x0)
+setsockopt$inet_tcp_TCP_CONGESTION(r3, 0x6, 0xd, &(0x7f0000000200)='yeah\x00', 0x5)
+ioctl$sock_ipv6_tunnel_SIOCDELTUNNEL(0xffffffffffffffff, 0x89f2, &(0x7f0000000100)={'syztnl2\x00', &(0x7f0000000080)={'ip6_vti0\x00', 0x0, 0x29, 0x0, 0x6, 0x81, 0x25, @mcast2, @initdev={0xfe, 0x88, '\x00', 0x0, 0x0}, 0x700, 0x8, 0x7, 0xdcd5}})
+r4 = socket$inet_udp(0x2, 0x2, 0x0)
+r5 = socket$inet_icmp_raw(0x2, 0x3, 0x1)
+r6 = timerfd_create(0x8, 0x0)
+read(r6, 0x0, 0x0)
+r7 = accept4$packet(r4, &(0x7f0000000140), &(0x7f0000000180)=0x14, 0x80800)
+getsockname$packet(r7, &(0x7f0000000040)={0x11, 0x0, <r8=>0x0, 0x1, 0x0, 0x6, @broadcast}, 0x0)
+prlimit64(0x0, 0xd, &(0x7f0000000040)={0x4, 0x7}, &(0x7f0000000080))
+setsockopt$inet_pktinfo(r5, 0x0, 0x8, &(0x7f0000000100)={r8, @rand_addr=0x64010100, @initdev={0xac, 0x1e, 0x0, 0x0}}, 0xc)
+getsockopt$inet_pktinfo(0xffffffffffffffff, 0x0, 0x8, &(0x7f0000000140)={0x0, @private, @remote}, &(0x7f0000000180)=0xc)
+r9 = socket$inet_udp(0x2, 0x2, 0x0)
+r10 = socket$inet_icmp_raw(0x2, 0x3, 0x1)
+r11 = accept4$packet(r9, &(0x7f0000000140), &(0x7f0000000180)=0x14, 0x80800)
+getsockname$packet(r11, &(0x7f0000000040)={0x11, 0x0, <r12=>0x0, 0x1, 0x0, 0x6, @broadcast}, 0x0)
+setsockopt$inet_pktinfo(r10, 0x0, 0x8, &(0x7f0000000100)={r12, @rand_addr=0x64010100, @initdev={0xac, 0x1e, 0x0, 0x0}}, 0xc)
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f00000001c0))
+ioctl$sock_ipv6_tunnel_SIOCGET6RD(0xffffffffffffffff, 0x89f8, &(0x7f00000002c0)={'syztnl1\x00', &(0x7f0000000200)={'syztnl1\x00', 0x0, 0x1, 0x0, 0x7, 0x0, {{0x21, 0x4, 0x0, 0x37, 0x84, 0x64, 0x0, 0x7, 0x2f, 0x0, @remote, @initdev={0xac, 0x1e, 0x1, 0x0}, {[@noop, @timestamp_prespec={0x44, 0x34, 0x38, 0x3, 0x4, [{@broadcast, 0x6}, {@initdev={0xac, 0x1e, 0x0, 0x0}, 0x4}, {@local, 0x131}, {@empty, 0x2}, {@loopback, 0x6}, {@broadcast, 0xfff}]}, @lsrr={0x83, 0x17, 0xf8, [@broadcast, @local, @multicast2, @dev={0xac, 0x14, 0x14, 0x25}, @remote]}, @timestamp={0x44, 0x24, 0x6d, 0x0, 0x6, [0x9, 0x5, 0x3, 0x0, 0x1ff, 0xb2f, 0x6, 0xa918]}]}}}}})
+ioctl$sock_ipv6_tunnel_SIOCADDTUNNEL(0xffffffffffffffff, 0x89f1, &(0x7f0000000480)={'syztnl0\x00', &(0x7f0000000380)={'syztnl1\x00', 0x0, 0x2f, 0x2, 0xdc, 0x9, 0x30, @private0, @private2, 0x8000, 0x7, 0x3, 0x8}})
+
+0s ago: executing program 5 (id=11):
+mkdirat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x1c0)
+timer_delete(0x0)
+pivot_root(&(0x7f0000000500)='./file0\x00', 0x0)
+socket$igmp6(0xa, 0x3, 0x2)
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000000)={'team0\x00', <r0=>0x0})
+r1 = socket$igmp6(0xa, 0x3, 0x2)
+r2 = openat$procfs(0xffffffffffffff9c, &(0x7f0000000000)='/proc/vmallocinfo\x00', 0x0, 0x0)
+r3 = eventfd(0x7)
+read$eventfd(r3, &(0x7f0000000000), 0x8)
+getuid()
+r4 = socket$inet_udp(0x2, 0x2, 0x0)
+setsockopt$inet_pktinfo(r4, 0x88, 0x8, 0x0, 0x0)
+r5 = socket$inet6_icmp_raw(0xa, 0x3, 0x3a)
+setsockopt$sock_int(r5, 0x1, 0x9, &(0x7f0000000000)=0x4, 0x4)
+syz_mount_image$ext4(&(0x7f0000000b80)='ext4\x00', &(0x7f0000000000)='./file0\x00', 0x1, &(0x7f0000000180)={[{@nojournal_checksum}, {@nombcache}, {@nobh}, {@noload}, {@grpjquota_path={'grpjquota', 0x3d, './file0'}}, {@journal_ioprio={'journal_ioprio', 0x3d, 0x6}}, {@barrier}, {@nojournal_checksum}, {@errors_remount}]}, 0x1, 0xba5, &(0x7f0000000bc0)="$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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgPH8HAAD//y7uCMs=")
+fallocate(r2, 0x12, 0x0, 0xfe)
+setsockopt$MRT6_ADD_MIF(r1, 0x29, 0xca, &(0x7f0000000080)={0x0, 0x1, 0x2, r0, 0x330}, 0xc)
+
+0s ago: executing program 5 (id=16):
+unshare(0x4010080) (async)
+unshare(0x52000000)
+madvise(&(0x7f0000ffd000/0x1000)=nil, 0x1000, 0x64) (async, rerun: 64)
+r0 = add_key$keyring(&(0x7f0000000000), &(0x7f0000000040)={'syz', 0x1}, 0x0, 0x0, 0xfffffffffffffff9) (rerun: 64)
+keyctl$clear(0x7, r0)
+
+kernel console output (not intermixed with test programs):
+
+Warning: Permanently added '[localhost]:16778' (ECDSA) to the list of known hosts.
+syzkaller login: cgroup: Unknown subsys name 'net'
+cgroup: Unknown subsys name 'net_prio'
+cgroup: Unknown subsys name 'devices'
+cgroup: Unknown subsys name 'blkio'
+cgroup: Unknown subsys name 'freezer'
+cgroup: Unknown subsys name 'cpuset'
+cgroup: Unknown subsys name 'cpuacct'
+cgroup: Unknown subsys name 'hugetlb'
+cgroup: Unknown subsys name 'rlimit'
+cgroup: Unknown subsys name 'memory'
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=94fab211-14d8-4c61-97da-a1bbaeb934a1
+Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=3733 'syz.5.8'
+loop5: detected capacity change from 0 to 512
+=======================================================
+WARNING: The mand mount option has been deprecated and
+         and is ignored by this kernel. Remove the mand
+         option from the mount to silence this warning.
+=======================================================
+EXT4-fs: grpjquota option not supported
+ext4: Unknown parameter 'noacl'
+loop5: detected capacity change from 0 to 4096
+EXT4-fs: Ignoring removed nobh option
+EXT4-fs: grpjquota option not supported
+EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: disabled.
+EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+page:ffffea0000460000 refcount:2 mapcount:0 mapping:0000000000000000 index:0x1 pfn:0x11800
+head:ffffea0000460000 order:9 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x4000000000010001(locked|head|zone=1)
+raw: 4000000000010001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000001 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 3813 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50
+Modules linked in:
+CPU: 0 PID: 3813 Comm: syz.5.16 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc90015347ba0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: ffff88800abae940
+RDX: 0000000000000000 RSI: ffff88800abae940 RDI: 0000000000000002
+RBP: ffffc90015347cc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff099be35 R12: ffffea0000460000
+R13: ffffea0000467f40 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007fa1d3253700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa1d3231d38 CR3: 000000000aad1005 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? console_unlock+0x1b4/0x240
+ ? can_split_folio+0x530/0x530
+ ? write_comp_data+0x27/0xa0
+ ? try_memory_failure_hugetlb+0x1bf/0xa40
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ try_to_split_thp_page+0x13e/0x5c0
+ memory_failure+0x9d8/0x2150
+ ? try_memory_failure_hugetlb+0xa40/0xa40
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? ns_capable_common+0x9d/0x140
+ do_madvise+0x8d9/0xf20
+ ? madvise_free_pte_range+0x1760/0x1760
+ ? kernel_fpu_begin_mask+0x2b0/0x2b0
+ ? ksys_unshare+0x2fd/0xb10
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? switch_fpu_return+0x16e/0x300
+ __x64_sys_madvise+0xb5/0x120
+ ? syscall_exit_to_user_mode+0x24/0x50
+ do_syscall_64+0x41/0x90
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7fa1d23afd9d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fa1d3252b88 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007fa1d25d6090 RCX: 00007fa1d23afd9d
+RDX: 0000000000000064 RSI: 0000000000001000 RDI: 0000200000ffd000
+RBP: 00007fa1d24350f0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fa1d25d6128 R14: 00007ffe2025b930 R15: 00007fa1d3252d40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0x119fd: recovery action for unsplit thp: Ignored
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+Injecting memory failure for pfn 0x119fd at process virtual address 0x200000ffd000
+Memory failure: 0x119fd: already hardware poisoned
+SYZFAIL: failed to recv rpc
+fd=3 want=4 recv=0 n=0 (errno 9: Bad file descriptor)
+KVM: unknown exit reason 10
+RAX=0000000000000000 RBX=0000000000000000 RCX=000000000000ffcc RDX=0000000000000000
+RSI=0000000000000000 RDI=0000000000000000 RBP=ffffffff84a07d20 RSP=ffffffff84a07ce8
+R8 =0000000000000000 R9 =0000000000000000 R10=0000000000000000 R11=000000000000000c
+R12=0000000000000000 R13=0000000000000000 R14=0000000000000000 R15=0000000000000000
+RIP=ffffffff83957320 RFL=00010046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 000fffff 00000000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007f6c39886b90 CR3=0000000016150004 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff4ff0 DR7=0000000000000400
+EFER=0000000000000d01
+Code=48 8b 58 50 48 8b 50 58 50 31 c0 b9 cc ff 00 00 66 0f 01 cc <48> 85 c0 75 5b 58 48 f7 04 24 01 00 00 00 74 2f 4c 89 00 4c 89 48 08 4c 89 50 10 4c 89 58
+
+VM DIAGNOSIS:
+03:59:58  Registers:
+info registers vcpu 0
+RAX=0000000000000000 RBX=ffff88800ae55600 RCX=ffff88800abae940 RDX=0000000000000000
+RSI=ffff88800abae940 RDI=0000000000000002 RBP=ffffc900153474b8 RSP=ffffc90015347410
+R8 =ffffffff825d4475 R9 =0000000000000000 R10=0000000000000001 R11=0000000000000000
+R12=ffff88800ae4e4e8 R13=1ffff92002a68e86 R14=0000000000000000 R15=ffffc90015347450
+RIP=ffffffff825d4487 RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007fa1d3253700 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007fa1d3231d38 CR3=000000000aad1005 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff4ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000000000000000000000000000 XMM01=00000000000000000000000000000000
+XMM02=00007fa1d25a633800007fa1d25a6310 XMM03=00007fa1d25a634800007fa1d25a6340
+XMM04=00007fa1d310ca4000007fa1d25a6300 XMM05=00007fa1d25a631800007fa1d25a6360
+XMM06=00007fa1d25a635800007fa1d25a6350 XMM07=00007fa1d25a634800007fa1d25a6340
+XMM08=00000000000000000000000000000000 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

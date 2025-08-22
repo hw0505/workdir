@@ -1,0 +1,50 @@
+audit: type=1400 audit(2000000071.588:788): avc:  denied  { block_suspend } for  pid=39423 comm="syz.4.6792" capability=36  scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=capability2 permissive=1
+------------[ cut here ]------------
+Trying to write to read-only block-device loop0 (partno 0)
+WARNING: CPU: 1 PID: 24124 at block/blk-core.c:700 bio_check_ro -5.14/block/blk-core.c:700 [inline]
+WARNING: CPU: 1 PID: 24124 at block/blk-core.c:700 submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Modules linked in:
+CPU: 1 PID: 24124 Comm: kworker/u4:0 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Workqueue: writeback wb_workfn (flush-7:0)
+RIP: 0010:bio_check_ro -5.14/block/blk-core.c:700 [inline]
+RIP: 0010:submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Code: 00 00 45 0f b6 a4 24 38 03 00 00 48 89 ef 48 8d 74 24 50 e8 2c a0 fe ff 48 c7 c7 c0 07 17 8b 48 89 c6 44 89 e2 e8 f3 31 c0 01 <0f> 0b e9 52 f9 ff ff e8 fe 63 63 ff 4c 89 e2 48 b8 00 00 00 00 00
+RSP: 0018:ffff88801da17218 EFLAGS: 00010282
+RAX: 0000000000000000 RBX: 1ffff11003b42e49 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffff888019213e00 RDI: ffffed1003b42e35
+RBP: ffff88801a065100 R08: ffffffff8825ed23 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed100da25cca R12: 0000000000000000
+R13: ffff88801a065110 R14: ffff8880014876c0 R15: ffff8880049b07f0
+FS:  0000000000000000(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f65160dc540 CR3: 000000001f7f8000 CR4: 0000000000750ee0
+PKRU: 55555554
+Call Trace:
+ submit_bio_noacct+0x7e/0xeb0 -5.14/block/blk-core.c:1028
+ submit_bio+0x17e/0x340 -5.14/block/blk-core.c:1105
+ submit_bh_wbc.isra.0+0x4e4/0x690 -5.14/fs/buffer.c:3050
+ __block_write_full_page+0x77c/0xf10 -5.14/fs/buffer.c:1805
+ block_write_full_page+0x3aa/0x460 -5.14/fs/buffer.c:2976
+ __writepage+0x5e/0x170 -5.14/mm/page-writeback.c:2314
+ write_cache_pages+0x461/0xd20 -5.14/mm/page-writeback.c:2249
+ generic_writepages -5.14/mm/page-writeback.c:2340 [inline]
+ generic_writepages+0xe7/0x160 -5.14/mm/page-writeback.c:2329
+ do_writepages+0xf4/0x290 -5.14/mm/page-writeback.c:2355
+ __writeback_single_inode+0xc7/0x8e0 -5.14/fs/fs-writeback.c:1613
+ writeback_sb_inodes+0x594/0xd50 -5.14/fs/fs-writeback.c:1878
+ __writeback_inodes_wb+0xbe/0x290 -5.14/fs/fs-writeback.c:1947
+ wb_writeback+0x65c/0x840 -5.14/fs/fs-writeback.c:2053
+ wb_check_background_flush -5.14/fs/fs-writeback.c:2121 [inline]
+ wb_do_writeback -5.14/fs/fs-writeback.c:2209 [inline]
+ wb_workfn+0x699/0xc50 -5.14/fs/fs-writeback.c:2237
+ process_one_work+0x8c2/0x1280 -5.14/kernel/workqueue.c:2276
+ worker_thread+0xa1/0x1130 -5.14/kernel/workqueue.c:2422
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+---[ end trace 3ec1aa9116770f95 ]---
+loop4: detected capacity change from 0 to 2048
+audit: type=1400 audit(2000000072.325:789): avc:  denied  { execmem } for  pid=39454 comm="syz.8.6797" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+audit: type=1400 audit(2000000072.558:790): avc:  denied  { execmem } for  pid=39454 comm="syz.8.6797" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+loop0: detected capacity change from 0 to 2048
+ loop0: p1 p2 p3

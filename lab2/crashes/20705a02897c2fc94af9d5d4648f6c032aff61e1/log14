@@ -1,0 +1,341 @@
+last executing test programs:
+
+901.865974ms ago: executing program 2 (id=9):
+timer_create(0x3, 0x0, &(0x7f0000000040)=<r0=>0x0)
+timer_settime(r0, 0x1, &(0x7f0000000000)={{0x77359400}, {0x0, 0x3938700}}, &(0x7f0000000080))
+
+539.354976ms ago: executing program 2 (id=10):
+r0 = syz_io_uring_setup(0x7fc, &(0x7f0000000000)={0x0, 0x1413, 0x1000, 0x2, 0xfa}, &(0x7f0000000080), &(0x7f00000000c0))
+io_uring_register$IORING_REGISTER_FILES2(r0, 0xd, &(0x7f0000000440)={0x2, 0x0, 0x0, &(0x7f0000000380)=[{&(0x7f0000000100)=""/92, 0x5c}, {0x0}], &(0x7f0000000400)}, 0x20)
+syz_mount_image$msdos(&(0x7f0000000200), &(0x7f0000000240)='./file0\x00', 0x281041, &(0x7f0000000180)=ANY=[@ANYBLOB='\x00'], 0x1, 0x1e8, &(0x7f00000002c0)="$eJzs2j1rW1cYB/BzXRe7Nn4ppS320kO7tMul9tzBpthQKtqQWIEkYHyN5URIkYyuBilk0JwpHyFzyJgtEPwF/B0yZDMB48lTbkiU+A1nSIKtgH+/RX/4IzgPBw7PcHf/eni3tpmnm1k7DCVJGFoIvXCQhOkwFD7ohT9W/9t/cO3GzX8XS6WlqzEuL67MzccYJ395fuv+k1+32+PXn04+Gwk706u7e/Mvd37amdl9vXKnmsdqHhvNdszierPZztbrlbhRzWtpjFfqlSyvxGojr7RO9Jv15tZWN2aNjYmxrVYlz2PW6MZapRvbzdhudWN2O6s2YpqmcWIs8CXKjw+KIuwV366Foii+exTGt8PEizAVku9j8sNC8uNa8nMvmdkriqlBH5Vz4f4vt2OP+mgIr3qdcqfc/+33y/+Ulv6M70wf/Wu/0yl/c9jP9ft4sh8JY+/7+TP70fD7b/3+bff3/6VT/WzYOP/xAQAunTQeOnO/S9OP9f10bD88tb8Nh9nhCxuDz5R379Wyer3SEgRBOAyDfpm4CEeXPuiTAAAAAAAAAAAA8Cku4nPCQc8IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB83d4EAAD//+BTeHM=")
+lchown(&(0x7f0000000000)='./file0\x00', 0x0, 0x0)
+
+539.283523ms ago: executing program 1 (id=2):
+pipe2(0x0, 0x0)
+write$P9_ROPEN(0xffffffffffffffff, &(0x7f0000000000)={0x18, 0x71, 0x1, {{0x40, 0x4, 0x7}, 0x2}}, 0x18)
+r0 = dup2(0xffffffffffffffff, 0xffffffffffffffff)
+poll(&(0x7f0000000080)=[{0xffffffffffffffff, 0x44}, {0xffffffffffffffff, 0x80a0}, {r0, 0x5400}], 0x3, 0x8)
+
+539.177202ms ago: executing program 1 (id=11):
+syz_read_part_table(0x593, &(0x7f00000005c0)="$eJzs0r1LK2kUB+A3A5c0e4lcLli4hWCwigqx0CIpRGJIY0RcsbAWLLQQLCwkEq39+AcUv0BsxD6lGEEUYiUpxXpBsUmVZdfZxmplUdnleZrhPefMHF5+E/hPi8Lv7XY7EUJoJ9//9m+nhbFS98TI5FQIiTAbQij8+stfnUQ88fdXz+NzOT6XktnG/vXo82nHTc9dPX0Yxf1aFMJaCGHh4Sj1b+/G/99Z/jK1vrFU3FzJz98XVx8H5/oKXVuFxZ2hg1xlujM3E/9Ytehz9qcbw8e37fLT7vf+b/VGK3sVz2USH7Ofr/U2/72f1Wa1Nd57sjyQ+dG8qGzHub/IHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+GBn+cvU+sZScXMlP39fXH0cnOsrdG0VFneGDnKV6c7cTPQ6V4s+Z3+6MXx82y4/7X7v/1ZvtLJX8Vwm8TH7+Vpv89/7WW1WW+O9J8sDmR/Ni8p2nPuL/AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAf6gwVuqeGJmcCiERZkMIo1HH0Z/1dvK1n4jnzuNnOa6XktnG/vXo82nHTc9dPX04EddrUQhrIYSFh6PUp1+Gd/sjAAD///tch0s=")
+add_key$fscrypt_v1(0x0, 0x0, &(0x7f0000000100)={0x0, "2adddc5c0200955389673083b5971cdc9af8ebd621320200000000000000b895b94299e7fa0900", 0x2a}, 0x48, 0x0)
+statx(0xffffffffffffff9c, 0x0, 0x0, 0x2, 0x0)
+stat(&(0x7f0000001400)='./file0\x00', &(0x7f0000001440)={0x0, 0x0, 0x0, 0x0, <r0=>0x0})
+stat(&(0x7f0000000180)='./file1\x00', &(0x7f00000001c0)={0x0, 0x0, 0x0, 0x0, <r1=>0x0})
+setresuid(r0, r1, 0x0)
+setresuid(0x0, r0, r1)
+ioctl$sock_proto_private(0xffffffffffffffff, 0x89e0, 0x0)
+syz_genetlink_get_family_id$nl80211(0x0, 0xffffffffffffffff)
+
+538.991196ms ago: executing program 2 (id=12):
+mkdirat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x1c0)
+stat(&(0x7f0000000380)='./file0\x00', &(0x7f0000000400)={0x0, 0x0, 0x0, 0x0, <r0=>0x0})
+setresuid(0x0, r0, 0x0)
+getuid()
+getpgrp(0x0)
+ioctl$sock_FIOGETOWN(0xffffffffffffffff, 0x8903, &(0x7f0000003940))
+getsockopt$sock_cred(0xffffffffffffffff, 0x1, 0x11, &(0x7f0000003980), &(0x7f00000039c0)=0xc)
+syz_genetlink_get_family_id$nl80211(&(0x7f00000003c0), 0xffffffffffffffff)
+r1 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+kcmp$KCMP_EPOLL_TFD(r1, r1, 0x7, 0xffffffffffffffff, &(0x7f0000000040)={0xffffffffffffffff, 0xffffffffffffffff, 0x10})
+
+401.185127ms ago: executing program 2 (id=13):
+r0 = dup2(0xffffffffffffffff, 0xffffffffffffffff)
+poll(&(0x7f0000000080)=[{0xffffffffffffffff, 0x44}, {0xffffffffffffffff, 0x80a0}, {r0, 0x5400}], 0x3, 0x8)
+
+401.091038ms ago: executing program 5 (id=6):
+r0 = socket$inet_udp(0x2, 0x2, 0x0)
+ioctl$sock_inet_SIOCADDRT(r0, 0x890b, &(0x7f0000000140)={0x0, {0x2, 0x4e22, @multicast1}, {0x2, 0x4e24, @broadcast}, {0x2, 0x4e23, @private=0xa010102}, 0x4, 0x0, 0x0, 0x0, 0x5, 0x0, 0xb05, 0x7, 0x9})
+ioctl$sock_inet_udp_SIOCOUTQ(r0, 0x5411, &(0x7f0000000000))
+madvise(&(0x7f0000ffd000/0x1000)=nil, 0x1000, 0x1)
+
+289.832287ms ago: executing program 1 (id=14):
+socketpair$unix(0x1, 0x2, 0x0, &(0x7f00000002c0)={<r0=>0xffffffffffffffff, <r1=>0xffffffffffffffff})
+r2 = getpid() (async)
+ioctl$BTRFS_IOC_START_SYNC(r0, 0x80089418, &(0x7f0000000140))
+r3 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+write(r3, 0x0, 0x0) (async)
+accept4$unix(r3, &(0x7f0000000080)=@abs, &(0x7f0000000100)=0x6e, 0x0) (async)
+r4 = syz_open_procfs$pagemap(r2, &(0x7f0000000f00))
+sendmsg$unix(r1, &(0x7f0000000c80)={&(0x7f0000000000)=@file={0x1, './file0\x00'}, 0x38, 0x0, 0x0, &(0x7f0000000bc0)=ANY=[@ANYBLOB="1c000000000000000100000002000000", @ANYRES32=r2, @ANYRES32=0x0, @ANYRES32=0x0, @ANYBLOB="000000001c000000000000000100000002000000", @ANYRES32=r2, @ANYRES32=0x0, @ANYRES32=0x0, @ANYBLOB="000000001c000000000000000100000001000000", @ANYRES32=r0, @ANYRES32=r4, @ANYRES32=r0, @ANYBLOB], 0x60, 0x8000}, 0x840)
+
+286.245257ms ago: executing program 5 (id=15):
+syz_mount_image$ext4(&(0x7f0000000400)='ext4\x00', &(0x7f0000000440)='./file0\x00', 0x0, &(0x7f0000000480), 0x1, 0x3ef, &(0x7f00000004c0)="$eJzs3M9rHFUcAPDvzOZH7Q83arX+OgQECYj5WSEFQXPpqTd700vIj1JMG2kimBKwgv+AIngTPHgRvPUmggfx5FE814toIUoQGk9dmc3MZk12U7ebdTD7+cC0782b5b2Zb957ycy8DaBvjUbErYgYiojliKjm+5N8i9d3t+y4e9ubCzvbmwtJ1Gpv/JHUy7N90fSZzKnsnzRiLI1IP4x4rkW9axs3355fWVm6kecn1q+9M7G2cfPlq9fmryxdWbr+ysz5mckLsxemju5cP77858Wt7y+dvTV9+/5v97/5K2vv6bys+TyOymiMNq7JfpNHXVnJTpfdAB5KGhGViBio9/9qVOqpXdV4/61SGwcA9EStVqvsywMAx15izgeAPlP83X9ve3Oh2Eq5EUEptuYi4sTes92dRvwHGk+CBnv4fG80Ijbv7FSzLXr0HBYAAACgn307FxGzre7/pfF803FnIuLRfH3ASEQ8FhGPR8QTXdY/ui9/8P5PerfLKjjE1lzEqxGxc+D+X1ocMlLJc2fqsR9Mlq+uLE3mPw9jMTic5Q9bpjFb+e7TdmVZ/H/8ulIttqz+7P+9I9K7A8P//Mzi/Pp8N+fMnq0PIp4daBX/pHH/N4mIs13U8dTqnV/alT04/vRS7fOIF1v2/72VS8mh67Mm6sPBRDEotPDaV29+0a5+8S9X1v9PHh7/kaR5vd5a53X8/NPWR+3KHnb8H0ou1xs4lO97b359/cZUxFBy6eD+6c7bfFwV16O4Xln8x15oPf8XY352QZ/MxvGIOBcRT0fEMx3Uee7iD7fblen/5criv9hR/+888eXvn220q7/5+W/7/n++3pixfI/f/x7s3wao7HYCAAAAAAAAcDTS+truJB1vpNN0fHz3O7zPxsl0ZXVt/aXl1XevL+6uAR+JwbR41ava9D7oVP5ecJGf3pefyd8Z/mT4kXp+fGF1ZbHskweAPnWqzfyf+XW47NYBAD1zouwGAAD/OfM/APQf8z8A9B/zPwD0H/M/APQf8z8A9JVuvtdfQkLiuCbKHpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+3/4OAAD//+WC4Kg=")
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+mlock(&(0x7f0000ff8000/0x8000)=nil, 0x8000)
+madvise(&(0x7f0000ff8000/0x3000)=nil, 0x3000, 0x64)
+socket$igmp6(0xa, 0x3, 0x2)
+ioctl$sock_SIOCINQ(r0, 0x541b, &(0x7f0000000100))
+socket$igmp6(0xa, 0x3, 0x2)
+syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+194.881871ms ago: executing program 2 (id=16):
+syz_emit_ethernet(0x32, &(0x7f00000000c0)={@multicast, @empty, @void, {@ipv4={0x800, @udp={{0x7, 0x4, 0x0, 0x0, 0x24, 0x0, 0x0, 0x0, 0x11, 0x0, @empty, @broadcast, {[@ra={0x94, 0x4, 0x1}, @timestamp_addr={0x44, 0x4, 0x81, 0x1, 0x3}]}}, {0x0, 0x4e22, 0x8}}}}}, 0x0) (fail_nth: 5)
+
+95.066927ms ago: executing program 1 (id=17):
+timer_create(0x3, 0x0, &(0x7f0000000040)=<r0=>0x0)
+timer_settime(r0, 0x1, &(0x7f0000000000)={{0x77359400}, {0x0, 0x3938700}}, &(0x7f0000000080)) (fail_nth: 3)
+
+0s ago: executing program 2 (id=18):
+syz_mount_image$ext4(&(0x7f0000000400)='ext4\x00', &(0x7f0000000440)='./file0\x00', 0x0, &(0x7f0000000480), 0x1, 0x3ef, &(0x7f00000004c0)="$eJzs3M9rHFUcAPDvzOZH7Q83arX+OgQECYj5WSEFQXPpqTd700vIj1JMG2kimBKwgv+AIngTPHgRvPUmggfx5FE814toIUoQGk9dmc3MZk12U7ebdTD7+cC0782b5b2Zb957ycy8DaBvjUbErYgYiojliKjm+5N8i9d3t+y4e9ubCzvbmwtJ1Gpv/JHUy7N90fSZzKnsnzRiLI1IP4x4rkW9axs3355fWVm6kecn1q+9M7G2cfPlq9fmryxdWbr+ysz5mckLsxemju5cP77858Wt7y+dvTV9+/5v97/5K2vv6bys+TyOymiMNq7JfpNHXVnJTpfdAB5KGhGViBio9/9qVOqpXdV4/61SGwcA9EStVqvsywMAx15izgeAPlP83X9ve3Oh2Eq5EUEptuYi4sTes92dRvwHGk+CBnv4fG80Ijbv7FSzLXr0HBYAAACgn307FxGzre7/pfF803FnIuLRfH3ASEQ8FhGPR8QTXdY/ui9/8P5PerfLKjjE1lzEqxGxc+D+X1ocMlLJc2fqsR9Mlq+uLE3mPw9jMTic5Q9bpjFb+e7TdmVZ/H/8ulIttqz+7P+9I9K7A8P//Mzi/Pp8N+fMnq0PIp4daBX/pHH/N4mIs13U8dTqnV/alT04/vRS7fOIF1v2/72VS8mh67Mm6sPBRDEotPDaV29+0a5+8S9X1v9PHh7/kaR5vd5a53X8/NPWR+3KHnb8H0ou1xs4lO97b359/cZUxFBy6eD+6c7bfFwV16O4Xln8x15oPf8XY352QZ/MxvGIOBcRT0fEMx3Uee7iD7fblen/5criv9hR/+888eXvn220q7/5+W/7/n++3pixfI/f/x7s3wao7HYCAAAAAAAAcDTS+truJB1vpNN0fHz3O7zPxsl0ZXVt/aXl1XevL+6uAR+JwbR41ava9D7oVP5ecJGf3pefyd8Z/mT4kXp+fGF1ZbHskweAPnWqzfyf+XW47NYBAD1zouwGAAD/OfM/APQf8z8A9B/zPwD0H/M/APQf8z8A9JVuvtdfQkLiuCbKHpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+3/4OAAD//+WC4Kg=")
+openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+madvise(&(0x7f0000ff8000/0x3000)=nil, 0x3000, 0x64)
+syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+kernel console output (not intermixed with test programs):
+
+Warning: Permanently added '[localhost]:38276' (ECDSA) to the list of known hosts.
+syzkaller login: cgroup: Unknown subsys name 'net'
+cgroup: Unknown subsys name 'net_prio'
+cgroup: Unknown subsys name 'devices'
+cgroup: Unknown subsys name 'blkio'
+cgroup: Unknown subsys name 'freezer'
+cgroup: Unknown subsys name 'cpuset'
+cgroup: Unknown subsys name 'cpuacct'
+cgroup: Unknown subsys name 'hugetlb'
+cgroup: Unknown subsys name 'rlimit'
+cgroup: Unknown subsys name 'memory'
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=36ca4602-a9e0-413f-89f8-b13fa2d7c909
+Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=3774 'syz.2.10'
+loop2: detected capacity change from 0 to 128
+=======================================================
+WARNING: The mand mount option has been deprecated and
+         and is ignored by this kernel. Remove the mand
+         option from the mount to silence this warning.
+=======================================================
+loop1: detected capacity change from 0 to 2048
+ loop1: p2 p3 p7
+loop5: detected capacity change from 0 to 512
+FAULT_INJECTION: forcing a failure.
+name failslab, interval 1, probability 0, space 0, times 1
+CPU: 0 PID: 3812 Comm: syz.2.16 Not tainted 6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0x50/0x90
+ dump_stack+0x21/0x30
+ should_fail_ex+0x5d2/0x770
+ ? dst_alloc+0xb7/0x200
+ __should_failslab+0xee/0x1a0
+ should_failslab+0x15/0x40
+ kmem_cache_alloc+0x64/0x4b0
+ ? stack_trace_save+0x9a/0xd0
+ dst_alloc+0xb7/0x200
+ rt_dst_alloc+0x70/0x460
+ ip_route_input_slow+0xde0/0x1b50
+ ? __mkroute_input+0x11d0/0x11d0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? __skb_flow_dissect+0x1c3f/0x61a0
+ ip_route_input_rcu+0x6f1/0x960
+ ? vfs_write+0xa02/0xe30
+ ? ip_mc_validate_source+0x440/0x440
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? ip_check_mc_rcu+0x300/0x4e0
+ ip_route_input_noref+0xc3/0x120
+ ? ip_route_input_rcu+0x960/0x960
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? write_comp_data+0x27/0xa0
+ ip_rcv_finish_core+0x3e6/0x1ae0
+ ? ip_rcv_core+0x8b5/0xf80
+ ip_rcv+0xad/0x1a0
+ __netif_receive_skb_one_core+0x130/0x1c0
+ ? __netif_receive_skb_list_core+0x9d0/0x9d0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? virtio_net_hdr_to_skb+0x7a4/0x14c0
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? eth_type_trans+0x2ed/0x6c0
+ __netif_receive_skb+0x6b/0x230
+ netif_receive_skb+0xa7/0x400
+ tun_get_user+0x31e0/0x4530
+ ? kstrtoull+0x82/0xa0
+ ? tun_build_skb+0x11d0/0x11d0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? kstrtouint+0x160/0x160
+ ? folio_unlock+0xa5/0x130
+ ? write_comp_data+0x27/0xa0
+ ? write_comp_data+0x27/0xa0
+ tun_chr_write_iter+0xf6/0x2a0
+ ? tun_chr_write_iter+0xf6/0x2a0
+ vfs_write+0xa02/0xe30
+ ? kernel_write+0x500/0x500
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? write_comp_data+0x27/0xa0
+ ksys_write+0x15f/0x340
+ ? __x64_sys_read+0xc0/0xc0
+ ? do_user_addr_fault+0x722/0x1dc0
+ __x64_sys_write+0x7f/0xc0
+ ? syscall_exit_to_user_mode+0x24/0x50
+ do_syscall_64+0x41/0x90
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f73ac521d6f
+Code: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 99 fd ff ff 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 48 89 44 24 08 e8 cc fd ff ff 48
+RSP: 002b:00007f73ad3f9b50 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007f73ac7d5fa0 RCX: 00007f73ac521d6f
+RDX: 0000000000000032 RSI: 00002000000000c0 RDI: 00000000000000c8
+RBP: 00007f73ad3f9c00 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000032 R11: 0000000000000293 R12: 0000000000000001
+R13: 00007f73ac7d6038 R14: 00007fffeb422c70 R15: 00007f73ad3f9d40
+ </TASK>
+EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: disabled.
+Injecting memory failure for pfn 0x2842b at process virtual address 0x200000ff8000
+Memory failure: 0x2842b: recovery action for dirty LRU page: Recovered
+Injecting memory failure for pfn 0x2842d at process virtual address 0x200000ff9000
+Memory failure: 0x2842d: recovery action for dirty LRU page: Recovered
+Injecting memory failure for pfn 0x2842c at process virtual address 0x200000ffa000
+Memory failure: 0x2842c: recovery action for dirty LRU page: Recovered
+FAULT_INJECTION: forcing a failure.
+name fail_usercopy, interval 1, probability 0, space 0, times 1
+CPU: 0 PID: 3822 Comm: syz.1.17 Not tainted 6.3.0-rc6 #2
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0x50/0x90
+ dump_stack+0x21/0x30
+ should_fail_ex+0x5d2/0x770
+ ? posix_cpu_timer_get+0x380/0x380
+ should_fail+0x17/0x30
+ should_fail_usercopy+0x26/0x30
+ _copy_to_user+0x2a/0x110
+ put_itimerspec64+0xd7/0x220
+ ? put_old_itimerspec32+0x220/0x220
+ __x64_sys_timer_settime+0x239/0x300
+ ? __x64_sys_timer_getoverrun+0x1f0/0x1f0
+ ? __x64_sys_read+0xc0/0xc0
+ ? do_user_addr_fault+0x722/0x1dc0
+ do_syscall_64+0x41/0x90
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7fc2163afd9d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fc2171ccb88 EFLAGS: 00000246 ORIG_RAX: 00000000000000df
+RAX: ffffffffffffffda RBX: 00007fc2165d5fa0 RCX: 00007fc2163afd9d
+RDX: 0000200000000000 RSI: 0000000000000001 RDI: 0000000000000000
+RBP: 00007fc2171ccc00 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000200000000080 R11: 0000000000000246 R12: 0000000000000001
+R13: 00007fc2165d6038 R14: 00007fff715dabc0 R15: 00007fc2171ccd40
+ </TASK>
+loop2: detected capacity change from 0 to 512
+EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: disabled.
+Injecting memory failure for pfn 0xfdf8 at process virtual address 0x200000ff8000
+page:ffffea00003f0000 refcount:2 mapcount:0 mapping:0000000000000000 index:0x1 pfn:0xfc00
+head:ffffea00003f0000 order:9 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x4000000000010001(locked|head|zone=1)
+raw: 4000000000010001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000001 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 3827 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50
+Modules linked in:
+CPU: 0 PID: 3827 Comm: syz.2.18 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc90014e37ba0 EFLAGS: 00010202
+RAX: 000000000001064e RBX: 0000000000000000 RCX: 0000000000080000
+RDX: ffffc90001b16000 RSI: ffff88800b973c40 RDI: 0000000000000002
+RBP: ffffc90014e37cc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff099be35 R12: ffffea00003f0000
+R13: ffffea00003f7e00 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007f73ad3fa700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fc16824f2c0 CR3: 000000000eac6005 CR4: 0000000000770ef0
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? console_unlock+0x1b4/0x240
+ ? can_split_folio+0x530/0x530
+ ? write_comp_data+0x27/0xa0
+ ? try_memory_failure_hugetlb+0x1bf/0xa40
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ try_to_split_thp_page+0x13e/0x5c0
+ memory_failure+0x9d8/0x2150
+ ? try_memory_failure_hugetlb+0xa40/0xa40
+ ? write_comp_data+0x27/0xa0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? ns_capable_common+0x9d/0x140
+ do_madvise+0x8d9/0xf20
+ ? madvise_free_pte_range+0x1760/0x1760
+ ? kernel_fpu_begin_mask+0x2b0/0x2b0
+ ? __sanitizer_cov_trace_pc+0x31/0x80
+ ? switch_fpu_return+0x16e/0x300
+ __x64_sys_madvise+0xb5/0x120
+ ? syscall_exit_to_user_mode+0x24/0x50
+ do_syscall_64+0x41/0x90
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f73ac5afd9d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f73ad3f9b88 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007f73ac7d5fa0 RCX: 00007f73ac5afd9d
+RDX: 0000000000000064 RSI: 0000000000003000 RDI: 0000200000ff8000
+RBP: 00007f73ac6350f0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f73ac7d6038 R14: 00007fffeb422c70 R15: 00007f73ad3f9d40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0xfdf8: recovery action for unsplit thp: Ignored
+SYZFAIL: failed to recv rpc
+fd=3 want=4 recv=0 n=0 (errno 9: Bad file descriptor)
+EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+KVM: unknown exit reason 10
+RAX=0000000000000000 RBX=0000000000000000 RCX=000000000000ffcc RDX=0000000000000000
+RSI=0000000000000000 RDI=0000000000000000 RBP=ffffffff84a07d20 RSP=ffffffff84a07ce8
+R8 =0000000000000000 R9 =0000000000000000 R10=0000000000000000 R11=000000000000000c
+R12=0000000000000000 R13=0000000000000000 R14=0000000000000000 R15=0000000000000000
+RIP=ffffffff83957320 RFL=00010046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 000fffff 00000000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=0000555cc25a4118 CR3=0000000012500002 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+Code=48 8b 58 50 48 8b 50 58 50 31 c0 b9 cc ff 00 00 66 0f 01 cc <48> 85 c0 75 5b 58 48 f7 04 24 01 00 00 00 74 2f 4c 89 00 4c 89 48 08 4c 89 50 10 4c 89 58
+
+VM DIAGNOSIS:
+03:30:53  Registers:
+info registers vcpu 0
+RAX=0000000000000001 RBX=ffff88800ae55600 RCX=ffff88800b973c40 RDX=0000000000000000
+RSI=ffff88800b973c40 RDI=0000000000000002 RBP=ffffc90014e37400 RSP=ffffc90014e37400
+R8 =ffffffff825d4475 R9 =0000000000000000 R10=0000000000000001 R11=0000000000000000
+R12=ffff88800ae4e4e8 R13=1ffff920029c6e86 R14=0000000000000000 R15=ffffc90014e37450
+RIP=ffffffff813db961 RFL=00000046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007f73ad3fa700 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007fc16824f2c0 CR3=000000000eac6005 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=ffffffffffffffffffffffffffffffff XMM01=65656565656565656565656565656565
+XMM02=ffffffffffffffffffffffffffffffff XMM03=00000000000000000000000000000000
+XMM04=ffffffffffffffffffffffffffffffff XMM05=00007f73ac7a631800007f73ac7a6360
+XMM06=00007f73ac7a635800007f73ac7a6350 XMM07=00007f73ac7a634800007f73ac7a6340
+XMM08=a8e082e5ffff00000efedffe00000000 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

@@ -1,0 +1,600 @@
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+rcu: INFO: rcu_sched self-detected stall on CPU
+rcu: 	0-...0: (2 ticks this GP) idle=cae/1/0x4000000000000000 softirq=875378/875378 fqs=4 
+	(t=21258 jiffies g=955197 q=60132)
+NMI backtrace for cpu 0
+Call Trace:
+CPU: 0 PID: 40201 Comm: kworker/u4:3 Not tainted 5.14.0 #1
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+Workqueue: events_unbound call_usermodehelper_exec_work
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ nmi_cpu_backtrace.cold+0xb9/0xbe -5.14/lib/nmi_backtrace.c:105
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ nmi_trigger_cpumask_backtrace+0x1a9/0x200 -5.14/lib/nmi_backtrace.c:62
+ trigger_single_cpu_backtrace -5.14/include/linux/nmi.h:164 [inline]
+ rcu_dump_cpu_stacks+0x1b8/0x202 -5.14/kernel/rcu/tree_stall.h:342
+ print_cpu_stall -5.14/kernel/rcu/tree_stall.h:625 [inline]
+ check_cpu_stall -5.14/kernel/rcu/tree_stall.h:700 [inline]
+ rcu_pending -5.14/kernel/rcu/tree.c:3922 [inline]
+ rcu_sched_clock_irq.cold+0x1cb/0x409 -5.14/kernel/rcu/tree.c:2641
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ update_process_times+0x139/0x1b0 -5.14/kernel/time/timer.c:1785
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ tick_sched_handle.isra.0+0x137/0x180 -5.14/kernel/time/tick-sched.c:226
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:finish_task_switch+0x1be/0x660 -5.14/kernel/sched/core.c:4569
+Code: 89 fa 48 c1 ea 03 0f b6 04 02 4c 89 fa 83 e2 07 38 d0 7f 08 84 c0 0f 85 30 03 00 00 41 c6 07 00 fb 65 48 8b 1c 25 00 ed 01 00 <48> 8d bb f0 09 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
+RSP: 0018:ffff888019107b18 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: ffff88802c250000 RCX: ffff88802c250000
+RDX: 0000000000000000 RSI: ffff88802c250000 RDI: ffff888068032340
+RBP: ffff888019107b58 R08: fffffffface8ec33 R09: 0000000000000000
+R10: 0000000000000005 R11: fffffbfff6130c9e R12: ffff8880680322c0
+R13: ffff888017880000 R14: 000000f75e9d6412 R15: ffff888068031980
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ schedule+0xc8/0x250 -5.14/kernel/sched/core.c:6105
+ do_wait+0x578/0xac0 -5.14/kernel/exit.c:1533
+ kernel_wait+0x9c/0x150 -5.14/kernel/exit.c:1694
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ call_usermodehelper_exec_sync -5.14/kernel/umh.c:139 [inline]
+ call_usermodehelper_exec_work+0xf5/0x180 -5.14/kernel/umh.c:166
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ process_one_work+0x8c2/0x1280 -5.14/kernel/workqueue.c:2276
+ worker_thread+0xa1/0x1130 -5.14/kernel/workqueue.c:2422
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+audit: type=1400 audit(2000000060.142:974): avc:  denied  { execmem } for  pid=47078 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+audit: type=1400 audit(2000000061.094:975): avc:  denied  { execmem } for  pid=47094 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+Failed to initialize the IGMP autojoin socket (err -2)
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ anon_vma_free -5.14/mm/rmap.c:125 [inline]
+ __put_anon_vma+0x31/0x280 -5.14/mm/rmap.c:2223
+ put_anon_vma -5.14/include/linux/rmap.h:111 [inline]
+ unlink_anon_vmas+0x483/0x7b0 -5.14/mm/rmap.c:436
+ free_pgtables+0x1ab/0x2f0 -5.14/mm/memory.c:426
+ exit_mmap+0x1ae/0x5f0 -5.14/mm/mmap.c:3202
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+systemd-journald[104]: /dev/kmsg buffer overrun, some messages lost.
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:1206 [inline]
+ perf_event_context_sched_out -5.14/kernel/events/core.c:3496 [inline]
+ __perf_event_task_sched_out+0x59f/0x1270 -5.14/kernel/events/core.c:3597
+ perf_event_task_sched_out -5.14/include/linux/perf_event.h:1228 [inline]
+ prepare_task_switch -5.14/kernel/sched/core.c:4499 [inline]
+ context_switch -5.14/kernel/sched/core.c:4647 [inline]
+ __schedule+0xc1c/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7f5d664ec72d
+Code: Unable to access opcode bytes at RIP 0x7f5d664ec703.
+RSP: 002b:00007f5d64b2dba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: 0000000000000003 RBX: 00007f5d6670cfa0 RCX: 00007f5d664ec72d
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000340
+RBP: 00007f5d66571bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f5d6670cfac R14: 00007f5d6670d038 R15: 00007f5d64b2dd40
+Call Trace:
+ x86_pmu_enable+0x3ec/0xbd0 -5.14/arch/x86/events/core.c:1348
+ perf_pmu_enable -5.14/kernel/events/core.c:3837 [inline]
+ perf_event_context_sched_in -5.14/kernel/events/core.c:3865 [inline]
+ __perf_event_task_sched_in+0x5be/0x690 -5.14/kernel/events/core.c:3903
+ perf_event_task_sched_in -5.14/include/linux/perf_event.h:1205 [inline]
+ finish_task_switch+0x3ba/0x660 -5.14/kernel/sched/core.c:4564
+ context_switch -5.14/kernel/sched/core.c:4698 [inline]
+ __schedule+0x8ae/0x1900 -5.14/kernel/sched/core.c:6026
+ preempt_schedule_common+0x29/0x50 -5.14/kernel/sched/core.c:6186
+ __cond_resched+0x18/0x20 -5.14/kernel/sched/core.c:7849
+ remove_vma+0x36/0x160 -5.14/mm/mmap.c:184
+ exit_mmap+0x23a/0x5f0 -5.14/mm/mmap.c:3212
+ __mmput -5.14/kernel/fork.c:1101 [inline]
+ mmput+0x6c/0x320 -5.14/kernel/fork.c:1122
+ exit_mm -5.14/kernel/exit.c:501 [inline]
+ do_exit+0x9c7/0x2970 -5.14/kernel/exit.c:812
+ do_group_exit+0x113/0x340 -5.14/kernel/exit.c:922
+ get_signal+0x481/0x1de0 -5.14/kernel/signal.c:2808
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865

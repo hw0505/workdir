@@ -1,0 +1,85 @@
+EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+loop3: detected capacity change from 0 to 8192
+loop5: detected capacity change from 0 to 128
+I/O error, dev loop5, sector 0 op 0x0:(READ) flags 0x80700 phys_seg 1 prio class 2
+loop5: detected capacity change from 0 to 128
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: tun: ioctl(TUNSETIFF) failed
+ (errno 25: Inappropriate ioctl for device)
+loop exited with status 67
+SYZFAIL: repeatedly failed to execute the program
+proc=2 req=2100 state=3 status=67 (errno 32: Broken pipe)
+KVM: unknown exit reason 10
+RAX=0000000000000000 RBX=0000000000000000 RCX=000000000000ffcc RDX=0000000000000000
+RSI=0000000000000000 RDI=0000000000000000 RBP=ffffffff84a07d20 RSP=ffffffff84a07ce8
+R8 =0000000000000000 R9 =0000000000000000 R10=0000000000000000 R11=000000000000000c
+R12=0000000000000000 R13=0000000000000000 R14=0000000000000000 R15=0000000000000000
+RIP=ffffffff83957320 RFL=00010046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffffffff84b4c000 ffffffff 00c00000
+LDT=0000 0000000000000000 000fffff 00000000
+TR =0040 fffffe0000003000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0000001000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=0000560cce4e80d8 CR3=000000000c00d001 CR4=00770ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff4ff0 DR7=0000000000000400
+EFER=0000000000000d01
+Code=48 8b 58 50 48 8b 50 58 50 31 c0 b9 cc ff 00 00 66 0f 01 cc <48> 85 c0 75 5b 58 48 f7 04 24 01 00 00 00 74 2f 4c 89 00 4c 89 48 08 4c 89 50 10 4c 89 58

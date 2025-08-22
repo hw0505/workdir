@@ -1,0 +1,115 @@
+RBP: 00007f40d0e89c00 R08: 0000000000000002 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000001
+R13: 00007f40d01d6038 R14: 00007fff29811f60 R15: 00007f40d0e89d40
+ </TASK>
+futex_wake_op: syz.2.4321 tries to shift op by -1; fix this program
+BUG: unable to handle page fault for address: ffffffff86e5a000
+#PF: supervisor read access in kernel mode
+#PF: error_code(0x0000) - not-present page
+PGD 4af3067 P4D 4af3067 PUD 4af4063 PMD c253063 PTE 800ffffff91a5062
+Oops: 0000 [#1] PREEMPT DEBUG_PAGEALLOC KASAN
+CPU: 0 PID: 35672 Comm: syz.1.4325 Not tainted 6.3.0-rc6 #2
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc9000098fa28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: 0000000000000000 RSI: ffff888010809e40 RDI: 0000000000000002
+RBP: ffffc9000098fa50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffff88800923bb40 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc9000098fb48 R15: ffffc9000098fac8
+FS:  00007f40d0e8a700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c102006 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+Call Trace:
+ <TASK>
+ ? _vdso_data+0xf80/0xf80
+ _kprobe_addr+0x168/0x200 kernel/kprobes.c:1479
+ ? within_kprobe_blacklist+0x260/0x260 kernel/kprobes.c:1435
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? kasan_poison+0x48/0x90 mm/kasan/shadow.c:150
+ kprobe_on_func_entry kernel/kprobes.c:2169 [inline]
+ register_kretprobe+0xfa/0xa80 kernel/kprobes.c:2187
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __set_print_fmt+0x611/0xb60 kernel/trace/trace_probe.c:920
+ ? register_kprobe+0x11c0/0x11c0 include/linux/list.h:901
+ ? kasan_save_alloc_info+0x27/0x50 mm/kasan/generic.c:510
+ ? ____kasan_kmalloc mm/kasan/common.c:374 [inline]
+ ? __kasan_kmalloc+0xd9/0xf0 mm/kasan/common.c:383
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __register_trace_kprobe+0x285/0x370 kernel/trace/trace_kprobe.c:508
+ ? kretprobe_trace_func+0x9a0/0x9a0 kernel/trace/trace_probe_tmpl.h:268
+ create_local_trace_kprobe+0x206/0x3c0 kernel/trace/trace_kprobe.c:1721
+ perf_kprobe_init+0x147/0x290 kernel/trace/trace_event_perf.c:267
+ perf_kprobe_event_init+0x123/0x250 kernel/events/core.c:10250
+ perf_try_init_event+0x145/0x660 kernel/events/core.c:11572
+ perf_init_event kernel/events/core.c:11636 [inline]
+ perf_event_alloc+0x123e/0x28b0 kernel/events/core.c:11916
+ __do_sys_perf_event_open+0x798/0x2b50 kernel/events/core.c:12423
+ ? perf_event_create_kernel_counter+0x5a0/0x5a0 kernel/events/core.c:12771
+ ? _vdso_data+0xf80/0xf80
+ ? __fget_light+0x1e8/0x6e0 fs/file.c:1019
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __se_sys_perf_event_open kernel/events/core.c:12314 [inline]
+ __x64_sys_perf_event_open+0xca/0x160 kernel/events/core.c:12314
+ ? __syscall_exit_to_user_mode_work kernel/entry/common.c:286 [inline]
+ ? syscall_exit_to_user_mode+0x24/0x50 kernel/entry/common.c:297
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f40cffafcbd
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f40d0e89b88 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: ffffffffffffffda RBX: 00007f40d01d5fa0 RCX: 00007f40cffafcbd
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 00002000000000c0
+RBP: 00007f40d0035230 R08: 0000000000000002 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f40d01d6038 R14: 00007fff29811f60 R15: 00007f40d0e89d40
+ </TASK>
+Modules linked in:
+CR2: ffffffff86e5a000
+---[ end trace 0000000000000000 ]---
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc9000098fa28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: 0000000000000000 RSI: ffff888010809e40 RDI: 0000000000000002
+RBP: ffffc9000098fa50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffff88800923bb40 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc9000098fb48 R15: ffffc9000098fac8
+FS:  00007f40d0e8a700(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c102006 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 80000000
+----------------
+Code disassembly (best guess):
+   0:	4c 89 e2             	mov    %r12,%rdx
+   3:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+   a:	fc ff df
+   d:	48 c1 ea 03          	shr    $0x3,%rdx
+  11:	0f b6 14 02          	movzbl (%rdx,%rax,1),%edx
+  15:	4c 89 e0             	mov    %r12,%rax
+  18:	83 e0 07             	and    $0x7,%eax
+  1b:	83 c0 03             	add    $0x3,%eax
+  1e:	38 d0                	cmp    %dl,%al
+  20:	7c 08                	jl     0x2a
+  22:	84 d2                	test   %dl,%dl
+  24:	0f 85 75 01 00 00    	jne    0x19f
+* 2a:	45 8b 2c 24          	mov    (%r12),%r13d <-- trapping instruction
+  2e:	bf 66 0f 1f 00       	mov    $0x1f0f66,%edi
+  33:	44 89 ee             	mov    %r13d,%esi
+  36:	e8 a6 b5 2a 00       	callq  0x2ab5e1
+  3b:	41                   	rex.B
+  3c:	81                   	.byte 0x81
+  3d:	fd                   	std
+  3e:	66                   	data16
+  3f:	0f                   	.byte 0xf

@@ -1,0 +1,3 @@
+failed to run ["ssh" "-p" "9618" "-F" "/dev/null" "-o" "UserKnownHostsFile=/dev/null" "-o" "IdentitiesOnly=yes" "-o" "BatchMode=yes" "-o" "StrictHostKeyChecking=no" "-o" "ConnectTimeout=10" "-i" "/home/hw/image/bullseye.id_rsa" "root@localhost" "pwd"]: exit status 255
+Connection timed out during banner exchange
+<empty boot output>

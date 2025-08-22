@@ -1,0 +1,22 @@
+#QEMU_BIOS_IN_RAM=1 
+/home/hw/qemu-4.2.0/build/x86_64-softmmu/qemu-system-x86_64 \
+    -enable-kvm \
+    -machine q35,kernel_irqchip=on,sata=off,smbus=off \
+    -cpu host,-la57 \
+    -smp 1 \
+    -m 1G \
+    -bios /home/hw/workdir/TDVF_sdv_1G.fd \
+    -kernel /home/hw/tdx-linux/arch/x86/boot/bzImage \
+    -append "earlyprintk=ttyS0 console=hvc0 init=/sbin/init root=/dev/vda rw nokaslr force_tdx_guest tdx_wlist_devids=pci:0x8086:0x29c0,acpi:PNP0501 mitigations=off mce=off net.ifnames=0 biosdevname=0" \
+    -chardev socket,id=SOCKSYZ,server=on,wait=off,host=localhost,port=30639 \
+    -mon chardev=SOCKSYZ,mode=control \
+    -drive id=drive0,file=/home/hw/image/bullseye.img,if=virtio \
+    -device virtio-serial \
+    -netdev user,id=mynet0,hostfwd=tcp:127.0.0.1:10322-:22 \
+    -device virtio-net-pci,netdev=mynet0 \
+    -serial stdio \
+    -device virtio-rng-pci \
+    -snapshot \
+    -no-reboot \
+    -nographic \
+    -nodefaults

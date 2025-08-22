@@ -1,0 +1,110 @@
+SELinux:  Context system_u:object_r:inetd_var_run_t:s0 is not valid (left unmapped).
+loop2: detected capacity change from 0 to 128
+loop2: detected capacity change from 0 to 512
+==================================================================
+BUG: KASAN: stack-out-of-bounds in profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+Read of size 8 at addr ffff88801455f2a0 by task syz.3.1140/9454
+
+CPU: 0 PID: 9454 Comm: syz.3.1140 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+Call Trace:
+ <IRQ>
+ __dump_stack -5.14/lib/dump_stack.c:88 [inline]
+ dump_stack_lvl+0x6e/0x91 -5.14/lib/dump_stack.c:105
+ print_address_description.constprop.0+0x21/0x140 -5.14/mm/kasan/report.c:233
+ __kasan_report -5.14/mm/kasan/report.c:419 [inline]
+ kasan_report.cold+0x7f/0x11b -5.14/mm/kasan/report.c:436
+ profile_pc+0x115/0x120 -5.14/arch/x86/kernel/time.c:42
+ profile_tick+0xa4/0xf0 -5.14/kernel/profile.c:408
+ tick_sched_timer+0xe2/0x110 -5.14/kernel/time/tick-sched.c:1421
+ __run_hrtimer -5.14/kernel/time/hrtimer.c:1537 [inline]
+ __hrtimer_run_queues+0x2f7/0x710 -5.14/kernel/time/hrtimer.c:1601
+ hrtimer_interrupt+0x2ed/0x730 -5.14/kernel/time/hrtimer.c:1663
+ local_apic_timer_interrupt -5.14/arch/x86/kernel/apic/apic.c:1089 [inline]
+ __sysvec_apic_timer_interrupt+0xc5/0x260 -5.14/arch/x86/kernel/apic/apic.c:1106
+ sysvec_apic_timer_interrupt+0x65/0x90 -5.14/arch/x86/kernel/apic/apic.c:1100
+ </IRQ>
+ asm_sysvec_apic_timer_interrupt+0x12/0x20 -5.14/arch/x86/include/asm/idtentry.h:638
+RIP: 0010:arch_atomic_try_cmpxchg -5.14/arch/x86/include/asm/atomic.h:202 [inline]
+RIP: 0010:atomic_try_cmpxchg_acquire -5.14/include/asm-generic/atomic-instrumented.h:513 [inline]
+RIP: 0010:queued_spin_lock -5.14/include/asm-generic/qspinlock.h:82 [inline]
+RIP: 0010:do_raw_spin_lock -5.14/include/linux/spinlock.h:183 [inline]
+RIP: 0010:__raw_spin_lock -5.14/include/linux/spinlock_api_smp.h:143 [inline]
+RIP: 0010:_raw_spin_lock+0x83/0xd0 -5.14/kernel/locking/spinlock.c:151
+Code: c7 44 24 20 00 00 00 00 e8 0a 88 be fd be 04 00 00 00 48 8d 7c 24 20 e8 fb 87 be fd ba 01 00 00 00 8b 44 24 20 f0 0f b1 55 00 <75> 29 48 b8 00 00 00 00 00 fc ff df 48 c7 04 03 00 00 00 00 48 8b
+RSP: 0018:ffff88801455f2a0 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 1ffff110028abe54 RCX: ffffffffa90561f5
+RDX: 0000000000000001 RSI: 0000000000000004 RDI: ffff88801455f2c0
+RBP: ffffea0000bc1068 R08: 0000000000000001 R09: ffffed10028abe59
+R10: 0000000000000003 R11: ffffed10028abe58 R12: 000000110d8cc000
+R13: 000000000000001c R14: ffff88802f041660 R15: ffffea0000bc1068
+ spin_lock -5.14/include/linux/spinlock.h:354 [inline]
+ follow_page_pte -5.14/mm/gup.c:505 [inline]
+ follow_pmd_mask -5.14/mm/gup.c:682 [inline]
+ follow_pud_mask -5.14/mm/gup.c:765 [inline]
+ follow_p4d_mask -5.14/mm/gup.c:791 [inline]
+ follow_page_mask+0xe0a/0x1900 -5.14/mm/gup.c:850
+ __get_user_pages+0x438/0x1270 -5.14/mm/gup.c:1171
+ __get_user_pages_locked -5.14/mm/gup.c:1359 [inline]
+ get_dump_page+0x174/0x700 -5.14/mm/gup.c:1699
+ dump_user_range+0x15e/0x210 -5.14/fs/coredump.c:929
+ elf_core_dump+0x273f/0x2f20 -5.14/fs/binfmt_elf.c:2277
+ do_coredump+0x2058/0x30b0 -5.14/fs/coredump.c:811
+ get_signal+0x3f9/0x1de0 -5.14/kernel/signal.c:2794
+ arch_do_signal_or_restart+0x2f8/0x1770 -5.14/arch/x86/kernel/signal.c:865
+ handle_signal_work -5.14/kernel/entry/common.c:148 [inline]
+ exit_to_user_mode_loop -5.14/kernel/entry/common.c:172 [inline]
+ exit_to_user_mode_prepare+0xe0/0x150 -5.14/kernel/entry/common.c:209
+ __syscall_exit_to_user_mode_work -5.14/kernel/entry/common.c:291 [inline]
+ syscall_exit_to_user_mode+0x1d/0x40 -5.14/kernel/entry/common.c:302
+ do_syscall_64+0x48/0x90 -5.14/arch/x86/entry/common.c:86
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x7fbc33d7aa30
+Code: ec 18 89 fe bf e7 00 00 00 e8 fc 4c 16 00 c7 44 24 0c 00 00 00 00 0f 1f 40 00 8b 44 24 0c 83 c0 01 89 44 24 0c eb f3 0f 1f 00 <f3> 0f 1e fa 55 89 fd 48 83 ec 10 64 8b 04 25 9c ff ff ff 85 c0 74
+RSP: 002b:00007fbc3251ff38 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
+RAX: 0000000000000000 RBX: 00007fbc340fffa0 RCX: 00007fbc33edf72d
+RDX: 00007fbc3251ff40 RSI: 00007fbc32520070 RDI: 000000000000000b
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007fbc340fffa8
+R13: 00007fbc340fffac R14: 00007fbc34100038 R15: 00007fbc32520d40
+
+The buggy address belongs to the page:
+page:0000000054730255 refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1455f
+flags: 0x100000000000000(node=0|zone=1)
+raw: 0100000000000000 0000000000000000 ffffea00005157c8 0000000000000000
+raw: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+addr ffff88801455f2a0 is located in stack of task syz.3.1140/9454 at offset 0 in frame:
+ _raw_spin_lock+0x0/0xd0 -5.14/include/asm-generic/qrwlock.h:83
+
+this frame has 1 object:
+ [32, 36) 'val'
+
+Memory state around the buggy address:
+ ffff88801455f180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88801455f200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff88801455f280: 00 00 00 00 f1 f1 f1 f1 04 f3 f3 f3 00 00 00 00
+                               ^
+ ffff88801455f300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88801455f380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f1
+==================================================================
+EXT4-fs (loop2): Invalid log block size: 1000000
+----------------
+Code disassembly (best guess):
+   0:	c7 44 24 20 00 00 00 	movl   $0x0,0x20(%rsp)
+   7:	00
+   8:	e8 0a 88 be fd       	callq  0xfdbe8817
+   d:	be 04 00 00 00       	mov    $0x4,%esi
+  12:	48 8d 7c 24 20       	lea    0x20(%rsp),%rdi
+  17:	e8 fb 87 be fd       	callq  0xfdbe8817
+  1c:	ba 01 00 00 00       	mov    $0x1,%edx
+  21:	8b 44 24 20          	mov    0x20(%rsp),%eax
+  25:	f0 0f b1 55 00       	lock cmpxchg %edx,0x0(%rbp)
+* 2a:	75 29                	jne    0x55 <-- trapping instruction
+  2c:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+  33:	fc ff df
+  36:	48 c7 04 03 00 00 00 	movq   $0x0,(%rbx,%rax,1)
+  3d:	00
+  3e:	48                   	rex.W
+  3f:	8b                   	.byte 0x8b

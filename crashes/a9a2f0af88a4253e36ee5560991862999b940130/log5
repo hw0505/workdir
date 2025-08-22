@@ -1,0 +1,995 @@
+last executing test programs:
+
+1.223602222s ago: executing program 1 (id=2196):
+mknodat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x81c0, 0x0)
+listxattr(&(0x7f0000000200)='./file0\x00', &(0x7f0000000280)=""/219, 0xdb)
+
+1.094818908s ago: executing program 7 (id=2204):
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0x8, &(0x7f0000000140)={0x1, &(0x7f0000000100)=[{0x6, 0x2, 0x2, 0x7fff0000}]})
+fstat(0xffffffffffffffff, 0x0)
+
+1.094646426s ago: executing program 0 (id=2205):
+r0 = syz_open_dev$rtc(&(0x7f0000000040), 0xa, 0x88000)
+ioctl$RTC_PIE_ON(r0, 0x7005)
+
+1.071283755s ago: executing program 1 (id=2206):
+r0 = socket$inet6_icmp(0xa, 0x2, 0x3a)
+setsockopt$inet6_MCAST_MSFILTER(r0, 0x29, 0x30, &(0x7f0000000040)=ANY=[@ANYBLOB="02000000000000000a004e2000000000ff"], 0x110)
+
+1.020100479s ago: executing program 0 (id=2211):
+syz_mount_image$ext4(&(0x7f00000004c0)='ext4\x00', &(0x7f0000000500)='./file0\x00', 0x0, &(0x7f0000000540), 0x1, 0x4b1, &(0x7f0000000580)="$eJzs3c1vG9UWAPBju2mTNO/1473FaxevFa1UoGrcJmoSoW66QkIqoHbBsgqJG5U4cRQ7pYmySCUWsEdQiRVi0T8AwZauWHYLXcEaqYKQEiFRychjO82XgwVpLGV+P2nqO3OnPvfGOlfjOzOeAFLrdO2fTERfRDyKiCP11Y07nK6/rC4vjtWWTFSrN37OJPutLC+ONXdt/r/DEbEUEd0Rcf31iHczW+OW5xcmR4vFwmxjPV+ZmsmX5xcu3J4anShMFKYHhweGR4aGhkcu71pfP7h79a1Pfrv64RffPfjhvcxXZ2vN6mvUre/Hbqp3vSuOrdt2ICKuvIhgHZBr9Ken0w3hb6l9fv+JiDNJ/h+JXPJpAmlQrVarz6qHWlUvVYF9K5scA2ey/RFRL2ez/f31Y/j/Rm+2WCpXzt8qzU2P14+Vj0ZX9tbtYuFi47vC0ejK1NYvJeXn6wOb1gcjkmPgj3M9yXr/WKk4vrdDHbDJ4U35/zRXz38gJXzlh/SS/5Be8h/SS/5Desl/SC/5D+kl/yG95D+kl/yH9JL/kF7yH1Lp7WvXakt1tXH/+/id+bnJ0p0L44XyZP/U3Fj/WGl2pn+iVJpI7tmZ+qv3K5ZKM4MxPXc3XymUK/ny/MLNqdLcdOVmcl//zULXnvQKaMexUw8fZyJi6bWeZKk52KiTq7C/VauZ6PQ9yEBn5Do9AAEdY+oP0st3fGCbn+jdoLtVxczutwXYG9lONwDomHMnnP+DtDL/D+ll/h/SyzE+YP4f0sf8P6RXX4vnf/1r3bO7LkbEvyPi+1zXoeazvoD9IPtTpnH8f+7I2b7NtQczvyenCA5GxPuf3fj07milMnuptv2Xte2V+43tA51oP9CuZp428xgASK+V5cWx5rKXcZ9crV+EUIu72ljqNQcac5PdyTnK3pXMhmsVMrt07cLSvYj4X8TT5cWx5tKMUH/eef3MR+9Kbkv8443XTP0tkvYeSJ6bvjfxT6yL//918U/+478KpMPD2vhzcbvxL5vkdKzl38bxp2+Xrp1ojn+rW8a/7Nr4l2sx/p1qM8aV/DsrLePfizi5bfxmvO4k1ub4tbadazP+tx/9+qhVXfXz+vtsF7+pVspXpmby5fmFC8nvyE0UpgeHB4ZHhoaGRy7nkznqfHOmeqvHLz37Zqf+97aIv1P/a9teabP/f9z/+vzpHeK/fGb7z//4DvF7IuLVNuO/8eWP11vV1eKPt+h/dof4tW2Dbca/8eDJm23uCgDsgfL8wuRosViYVVBQUFgrdHpkAl6050nf6ZYAAAAAAAAAAAAA7dqLy4k73UcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP3gzwAAAP//TX/YDQ==")
+setxattr$incfs_metadata(&(0x7f0000000000)='./file1\x00', &(0x7f00000000c0), 0x0, 0x0, 0x3)
+
+1.019387815s ago: executing program 7 (id=2215):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f0000001480)={0x0, 0x0, &(0x7f0000000840)={&(0x7f0000000140)=ANY=[@ANYBLOB="f8000000160001002abd7000fedb000000000000aa000000000000000000000000000000014e2200004e230400020080005a00"/64, @ANYRES32=0x0, @ANYRES32, @ANYBLOB="7f000001000000000000000000000000000004d4320000007f000001000000000000000000000000ffffffffffffffff0180ffffffffffff4000000000000000ffffffff000000000500000000000000010000000000000000ffffff8263c2dfd504ccf019458dd50c1280ffffffff01000040000000000700000000000000050000000000000009000000000000000400000000b80000000104000002000000010000002abd70000735000000008c8c"], 0xf8}, 0x1, 0x0, 0x0, 0x10008080}, 0x8000)
+
+1.012943693s ago: executing program 4 (id=2217):
+r0 = syz_open_procfs(0x0, &(0x7f00000000c0)='net/fib_trie\x00')
+preadv(r0, &(0x7f0000002380)=[{&(0x7f0000000000)=""/64, 0x40}], 0x1, 0x7e, 0xe)
+
+1.012739719s ago: executing program 1 (id=2218):
+r0 = socket$nl_audit(0x10, 0x3, 0x9)
+sendmsg$AUDIT_USER(r0, &(0x7f0000000240)={0x0, 0x0, &(0x7f0000000200)={&(0x7f0000000140)={0x10, 0x834, 0x100, 0x70bd27, 0x25dfdbfd}, 0x10}, 0x1, 0x0, 0x0, 0x80}, 0x8050)
+
+991.707224ms ago: executing program 0 (id=2220):
+syz_clone(0x8344091, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+914.055566ms ago: executing program 4 (id=2222):
+r0 = openat$bsg(0xffffffffffffff9c, &(0x7f0000000040)='/dev/bsg/1:0:0:0\x00', 0x0, 0x0)
+ioctl$SCSI_IOCTL_SEND_COMMAND(r0, 0x1, &(0x7f00000000c0)=ANY=[@ANYBLOB="f3d3f74a2f"])
+
+897.095948ms ago: executing program 3 (id=2224):
+r0 = syz_mount_image$ext4(&(0x7f0000000240)='ext4\x00', &(0x7f0000000280)='./mnt\x00', 0x1000000, &(0x7f0000000080)={[{@i_version}, {@mb_optimize_scan}, {@nodelalloc}, {@test_dummy_encryption}, {@errors_continue}]}, 0x0, 0x236, &(0x7f0000000540)="$eJzs3TFoM2UcBvDnLomf/b4gVRdBUEFEtFDqJrjURaEgpYgIKlREXJRWqC1urZOLg84qnVyKuFkdpUtxUQSnqh3qImhxsDjoELlcK9VGFFNz8t3vB5fcJe97//e4e95kOS5Aa00nmU/SSTKTpJekON/grnqZPt3cntpfTgaDx38shu3q7dpZv2tJtpI8mGSvLPJiN9nYffro54NH731jvXfPe7tPTU30IE8dHx0+dvLu4usfLjyw8fmX3y8WmU//D8d1+YoRn3WL5Jb/otj/RNFtegT8E0uvfvBVlftbk9w9zH8vZeqT9+baDXu93P/OX/V964cvbp/kWIHLNxj0qt/ArQHQOmWSfopyNkm9Xpazs/V/+K87V8uXVtdemXlhdX3l+aZnKuCy9JPDRz6+8tG1P+X/u06df+D6VeX/iaWdb6r1k07TowEmqcr/zLOb90X+oXXkH9pL/qG95B/aS/6hveQf2kv+ob3kH9pL/qG95B/a63z+AYB2GVxp+g5koClNzz8AAAAAAAAAAAAAAAAAAMBF21P7y2fLpGp++nZy/HCS7qj6neHziJMbh69XfyqqZr8r6m5jeebOMXcwpvcbvvv6pm+brf/ZHc3W31xJtl5LMtftXrz+itPr79+7+W++7z03ZoExPfRks/V/3Wm2/sJB8kk1/8yNmn/K3DZ8Hz3/9KvzN2b9l38ZcwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMzG8BAAD//8n0bSk=")
+openat(r0, &(0x7f0000000040)='./file0\x00', 0x26e1, 0xc1)
+
+860.921372ms ago: executing program 2 (id=2226):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$PIO_UNISCRNMAP(r0, 0x4b6a, 0x0)
+
+833.126168ms ago: executing program 6 (id=2227):
+r0 = syz_open_dev$usbmon(&(0x7f0000000100), 0x0, 0xa0000)
+ioctl$EXT4_IOC_GETFSUUID(r0, 0x8008662c, 0x0)
+
+832.863351ms ago: executing program 4 (id=2228):
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0x8, &(0x7f0000000140)={0x1, &(0x7f0000000100)=[{0x6, 0x6, 0x2, 0x7fff0000}]})
+mount_setattr(0xffffffffffffffff, 0x0, 0x8800, 0x0, 0x0)
+
+812.734913ms ago: executing program 1 (id=2229):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f0000001a80)={0x0, 0x0, &(0x7f0000001a40)={&(0x7f0000000400)=@delsa={0x28, 0x11, 0x400, 0x70bd28, 0x25dfdbfe, {@in6=@private0={0xfc, 0x0, '\x00', 0x1}, 0x4d5, 0x2, 0xff}}, 0x28}}, 0x4)
+
+812.156161ms ago: executing program 7 (id=2230):
+r0 = socket$nl_netfilter(0x10, 0x3, 0xc)
+sendmsg$IPCTNL_MSG_EXP_GET(r0, &(0x7f0000000240)={0x0, 0x0, &(0x7f0000000200)={&(0x7f0000000180)={0x18, 0x1, 0x2, 0x3, 0x0, 0x0, {0x7, 0x0, 0x4}, [@CTA_EXPECT_MASTER={0x4}]}, 0x18}, 0x1, 0x0, 0x0, 0x4010}, 0x80)
+
+740.806832ms ago: executing program 3 (id=2232):
+r0 = socket$packet(0x11, 0x2, 0x300)
+setsockopt$SO_ATTACH_FILTER(r0, 0x1, 0x1a, &(0x7f0000000140)={0x1, &(0x7f0000000100)=[{0x6, 0x2, 0xcb, 0xffffffff}]}, 0x10)
+
+740.612583ms ago: executing program 2 (id=2233):
+r0 = openat$rtc(0xffffffffffffff9c, &(0x7f0000000340), 0x180500, 0x0)
+ioctl$RTC_PIE_OFF(r0, 0x7006)
+
+740.490022ms ago: executing program 4 (id=2234):
+socketpair$unix(0x1, 0x1, 0x0, &(0x7f0000000000)={0xffffffffffffffff, <r0=>0xffffffffffffffff})
+sendto(r0, 0x0, 0x0, 0x1, 0x0, 0x0)
+
+740.329959ms ago: executing program 6 (id=2235):
+r0 = syz_io_uring_setup(0xd81, &(0x7f0000000100)={0x0, 0x8195, 0x400, 0x2, 0x375}, &(0x7f0000000180), &(0x7f00000001c0))
+io_uring_register$IORING_REGISTER_EVENTFD(r0, 0x4, &(0x7f0000000280), 0x1)
+
+690.947291ms ago: executing program 7 (id=2236):
+r0 = syz_open_procfs$namespace(0x0, &(0x7f0000000100)='ns/pid_for_children\x00')
+ioctl$NS_GET_NSTYPE(r0, 0xb703, 0x0)
+
+690.733788ms ago: executing program 1 (id=2237):
+r0 = syz_open_dev$vcsn(&(0x7f0000000000), 0xf1, 0x80002)
+write$binfmt_elf64(r0, &(0x7f0000000800)=ANY=[], 0x959)
+
+689.398031ms ago: executing program 5 (id=2252):
+r0 = socket$nl_generic(0x10, 0x3, 0x10)
+ioctl$sock_inet_SIOCSIFFLAGS(r0, 0x8914, &(0x7f0000000600)={'sit0\x00', 0x1000})
+
+585.965167ms ago: executing program 3 (id=2238):
+r0 = syz_open_procfs(0x0, &(0x7f00000000c0)='net/fib_trie\x00')
+preadv(r0, &(0x7f0000002380)=[{&(0x7f0000000000)=""/64, 0x40}], 0x1, 0x7e, 0xe)
+
+585.752704ms ago: executing program 2 (id=2239):
+r0 = socket$inet_udplite(0x2, 0x2, 0x88)
+ioctl$sock_SIOCOUTQ(r0, 0x5411, &(0x7f0000002f00))
+
+585.581205ms ago: executing program 4 (id=2240):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+writev(r0, &(0x7f0000001300)=[{&(0x7f0000000300)="eaf7b773e02766c932b010a63814b5fe5f640e5d75be98936d55b7d1cd33a95e92309a4d32f5c3e6be7cc9621a1b4536d6e50819c56ca2da712ae669750b8b5f969483d4521454ce89c926e6aa713a22ae032abe9e1dbc9323163a67ea4c7b754067dca92ffe5eb434feaff966caf66fe76d26df99b23c36a80c21de53d5d92dce516876aed44b66e7d3eb8941669708a31db3cb7c6622e3440476c35ffa775acb719f5b1d4cd3888711ac8a392a6de5e34af0af89341b7a55698aee1d4cc4385f02f3c4e24fda2db7b8f3f6704a4391c889de9b9d0429ce3202bf5d510b0b5375dc4d7195ea8e4a4af9655eade44c057c427be0ff462dc768012ed64afa257044adc64212008553c10da2cac4971efab7765b08575b05f5918f28ddb3c3a9992d284dbe1b2fbf9dbb566e49f122cfb954ab7fc068343a41273a837aca76658f2b52b1c627e2e0a2c41a2e66a14f6788eb36bca94fbab892ff28a52f931f31de80927392ce280b5688c659c0730600126cf41e7911e00e9d2a32251edf1a25119978a594aeb1f5796c188dcc8a0caf810acc0e8c8d84d3f9f81beb01d57397e4237ad50cd34af2b56df1b90340e83deb8c43660d16c9dafbf459f0e4dc66b0b42e18ad010c60412b4922c8ac0d6793c29c3a7bd486d2d44934e9a2b606548949cb014486d757fd5935b1b1a1e84fc8923475da70aa1ec71f9b7ed738d630dde85fcb45d7d8dce0f3412ef9362caecd5ff5de9d4ef0448be2141b77fb37399a07f6cb35a725da2c303576e2da66f2d697b46a09fb5d9058aaa8864635ff5e1d0bf9a8849fcd52863d09951fb612f1a3630107d8564b5d086ddd34548aa9cc875180a3aa9cd1b583ea4310cfde43481e90438eefe95166bb78ac3f9827f31d6492430642506ed5c7cc19f3953f392451fbf6a2926b00508b67a3528202d7156b46168da060a1e1535cc31e0295730f9546e74e38742990dd16cba858a44fbb5d7d5268ed960c747d0ffaa35257aed2d5982254f847b34997ea376b001c81e695611405b12aa8d239bb1c2072e31d9e5c2c667fcdc1ecfa3b415eac75119c60a99303d4d0f7bd7ea74e31470811624315c132507acf0cf457355dcc1c1782f0e62c61e9a2809dca71439b0811e8467bca6391d467d3ab4fa85e33f5d333e671454b7401db9fe6ebdba3a40de4f41a4c64994e748983e6fb19ef3f386b6ab03861e811c84aea56d0b0ca7b7ffe1922c8c73ec7dcab02f8d6ab15796bee82a2ece24cb9904d0a18110477cf1a898a49c2d6b83ec2c7ab85a916ef079d6e5fb59fb37d4ea868b94de0f35081d2b824523e9e577dd236f01b59745385694e95b5a5ee15d85be0069c35e766dd2568ccaa4fceca7271e2ff771a12a84220c23172d3e36f11c7e9a6f8a9c30403c4378a2831689f2d22913eae7bcb32d707214856b58280a73c8ba00bdfafa83317afb5f9d94b35d76ae2e6c1987a9ba7222be57712f744d9e05287304e1fa15825782a7e16b38267ddbd28537113a52c3dbf183cd0c49665d55a3e2aa9a8de10e596bb82af047ac04e7286beae0b76217b46bb25f834c465944c6160c7ef5b1d396e98187e9757c6ae163a2ee1b3c4e6f27b3652bccfbd0afd83d1dc2407e18b5b465474788496b7c38caa9a71bbacfe155089e967cecf61c36294fd0be72084265480515903b58426feb416564ed084d65c62f1da8f1efa276f08a69f43b763544791ddd43531a4c744326d58ae93a5754c5ce90fe211d0b4c250d43fe72b9bd75ffc55c3cfda11a333eaf78410675686c70ea094777e2dce83322001d88e50d99c9557ebfb6acedfb0b531e9f57a518cbbff7157579e9ec400ef5b3ea8753ffa79dab74caa1999d12706d1c739560c5841fa111377c787190765fb8d2d2fc69f21dcb699fc2b153296473865eb078a85f6331c2c43074e9145300565fc3dbd2a8ca8fe3bb96714e0635955b8fc4c273950f189feabf940682fb305a0254eccf8dac1b21d20609171d02f2085833bd65f8f2cc6bac3f8989362729675145fbae30a6bd54d001d44ea46499016fa2658f09005b9b241147dcf115484c721c94f83f07f2ab81957faa62a68de51b5bc2352d7ea7ec020efc1f1d15d4371d07dae2e00961fc0c821d4976047faeb2eeec90a37159c09401d837a5c80cbead492390faa1a4d3eecf45164be9f8c94545ef79f6f513a4601d3c6aee64deb184fd2a0ba59664f3f21ca1080c3780a6de6ea95022bebae9bbcbbe182781faf94cb3c1b44", 0x64a}], 0x1)
+
+585.429708ms ago: executing program 6 (id=2241):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f0000001480)={0x0, 0x0, &(0x7f0000001440)={&(0x7f0000000500)=@delsa={0x28, 0x11, 0x1, 0x70bd27, 0x25dfdbff, {@in6=@private0={0xfc, 0x0, '\x00', 0x1}, 0x4d5, 0xa, 0x6c}}, 0x28}, 0x1, 0x0, 0x0, 0x10008080}, 0x30000000)
+
+527.861319ms ago: executing program 0 (id=2242):
+r0 = fsopen(&(0x7f0000000300)='devpts\x00', 0x0)
+fsconfig$FSCONFIG_CMD_CREATE(r0, 0x6, 0x0, 0x0, 0x0)
+
+524.853218ms ago: executing program 5 (id=2243):
+r0 = socket$packet(0x11, 0x3, 0x300)
+getsockopt$packet_buf(r0, 0x107, 0x6, 0x0, &(0x7f00000001c0))
+
+503.987214ms ago: executing program 3 (id=2244):
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0xc, &(0x7f0000000000)={0x1, &(0x7f0000000100)=[{0x6, 0x2, 0x2, 0x7ffcfffd}]})
+utimensat(0xffffffffffffffff, 0x0, 0x0, 0x0)
+
+503.489723ms ago: executing program 7 (id=2245):
+syz_mount_image$ext4(&(0x7f0000000180)='ext4\x00', &(0x7f0000000140)='./file0\x00', 0x841, &(0x7f00000000c0), 0x3, 0x5bc, &(0x7f00000001c0)="$eJzs3c9rHFUcAPDvTDZpflSTiqC1BwMFW1CTJq0oItii3jz4o+BJMKZpKd22oYlgatUW6n+gf4DgzYt4LCJFT169Cf4BUixSc/G2MpuZZNNs0vzYzTSdzwcmM++9nbw3u3zzZl7ezAZQWaPZjzTiYETMJhHDLWW1yAtHl173771r04v3rk0n0Wi8/08SSZ5XvD7J10P5zv0R8fsvSTzR0/JL+5dWcwtXL0zV6zNX8uzx+Yuz43MLV188f3Hq3My5mUuTEy9PvHTi+OSJYx05ziRv3c2zbxz6Yfq7A1/+9P2tJE7G/ry89Tg6ZTRGl9+TVtn7+kqnKytJT348rR9xUiuxQWxJ8fn1RsRTMRw9sfLhDcdX75baOKCrGklEA6ioRPxDRRXnAdn1b7GUe0YC7Ja7p5YGAIqxvcXl+K8tjQ1Gf3NsYHAxidZhnSQiOjEyl9Ux+1wynC3RpXE4oL3rNyLi6Xb9f9KMzZF8wH5wMV0V/2lEvJOvs/z3tln/6H1p8Q+7Zyfx/1FL/H+8zfpX4r83X4t/AAAAAAAA2K7bpyLihXb//0uX5/9Em/k/QxFxsgP1N+to+cVr//+f3ulANUAbd09FvBYRi2vm/6XFS0Z68tRjzfkAvcnZ8/WZYxHxeEQcjd59WXpigzpGD/3Wu25Zy/y/bMnqL+YC5u24U9u3ep8zU/NTOzlmYMndGxHP1NrFf7Lc/ydt+v/s78HsJutovPn6r+uVPTj+gW5pfBtxpG3/v/LkimTj53OMN88HxouzgrU++/DWj+vVL/6hPFn/P7hx/I8krc/rmdt6HZ///ecO4r/9+X9fcrr5yJm+PO/Tqfn5KxMRfcnba/Mnt95meBQV8VDESxb/Rw+3v/7f6Px/ICKub7LO0z+/dXNt7sr5hf4fypHF/5kt9f8LRW+8klNsDOQlc6uLDn/wzX/r1b+5/v9Es08/mucY/4ONrYrLDTbKbicAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7EVpROyPJB1b3k7TsbGIoYh4MgbT+uW5+efPXv7kUn9W1vz+/7T4pt/hpXRSfP//SEt68r708Yg4EBFf9ww002PTl+tnyj54AAAAAAAAAAAAAAAAAAAAeEgMrXP/f+avnrJbB3RdLbYQ6Uk3WwLstlrZDQBKkoh/qLBtxn/DpQDsffp/qC7xD9Ul/qG6xD9Ul/iH6hL/AAAAAADwSDnw7O0/koi4/upAc8n05WW9pbYM6La07AYApfGIH6guU3+gulzjAw96lEf/tvcEAAAAAAAAAAAAADrlyEH3/0NVuf8fqsv9/1Bdm73/f6DL7QB2n2t8qLw2wwBDq1Lu/wcAAAAAAAAAAACA8s0tXL0wVa/PXHn4NtKI2P7ucfLhOIo9tdG3gzfcRmc3vii5GfkfiPUn/gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALvk/wAAAP//Q67tBQ==")
+
+503.217083ms ago: executing program 5 (id=2246):
+r0 = syz_open_dev$loop(&(0x7f0000005e00), 0x2, 0x20402)
+ioctl$LOOP_CHANGE_FD(r0, 0x4c06, 0xffffffffffffffff)
+
+493.90553ms ago: executing program 2 (id=2247):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f0000001480)={0x0, 0x0, &(0x7f0000000840)={&(0x7f0000000140)=ANY=[@ANYBLOB="f8000000160001002abd7000fedb000000000000aa000000000000000000000000000000014e2200004e230400020080005a00"/64, @ANYRES32=0x0, @ANYRES32, @ANYBLOB="7f000001000000000000000000000000000004d4320000007f000001000000000000000000000000ffffffffffffffff0180ffffffffffff4000000000000000ffffffff000000000500000000000000010000000000000000ffffff8263c2dfd504ccf019458dd50c1280ffffffff01000040000000000700000000000000050000000000000009000000000000000400000000b80000000104000002000000010000002abd70000735000000008c8c"], 0xf8}, 0x1, 0x0, 0x0, 0x10008080}, 0x8000)
+
+479.017569ms ago: executing program 6 (id=2248):
+r0 = socket$unix(0x1, 0x5, 0x0)
+setsockopt$sock_cred(r0, 0x1, 0x11, &(0x7f0000000200), 0xc)
+
+408.620507ms ago: executing program 4 (id=2249):
+syz_mount_image$ext4(&(0x7f00000004c0)='ext4\x00', &(0x7f00000000c0)='./file0\x00', 0x0, &(0x7f0000000540), 0xff, 0x4bf, &(0x7f0000000a40)="$eJzs3c9vFNcdAPDv7mKwjSk/2kPhUFBBoi3CC7awrYoLp0qVaCs49Ihce7Go117Lu6bY8sFIPbT3qkXqKcqBPyBKruGUI9eEU3KOhBLHxIoUpI1mdtf41zqrYLyS5/ORxp43b7zf97z6Ps2+mdkJILMuJD9yEQMR8TwiTjaKW3e40Pi1vro8kSy5qNfvfpVL91tbXZ5o7dr6u+MRsRIRvRFx5w8Rf8vtjFtdXJoeL5dL881ysTYzV6wuLl19MDM+VZoqzQ6PDo2OjYyMjt3Yt77+89GtP//321v/ev/Tp5//PffhpaRZA826zf3YT42u98TpTduORMTNdxGsCwrN/vR1uyH8JMn79/OIuJjm/8kopO8mkAX1er3+un6sXfVKHTi08ukxcC4/GBGN9Xx+cLBxDP+L6M+XK9XalfuVhdnJxrHyqejJ339QLl1rflY4FT25pHw9XX9THtpWHo5Ij4H/U+hLy4MTlfLkwQ51wDbHt+X/q0Ij/4GM8JEfskv+Q3bJf8gu+Q/ZJf8hu+Q/ZJf8h+yS/5Bd8h+yS/5Ddsl/yKS/3L6dLPX15v3vkw8XF6YrD69OlqrTgzMLE4MTlfm5walKZSq9Z2fmx16vXKnMDcfswqNirVStFauLS/dmKguztXvpff33Sj0H0iugE6fPP3uRi4iV3/elS+Jos06uwuFWr+ei2/cgA91R6PYABHSNqT/ILp/xgV2+oneL3nYVc/vfFuBg5LvdAKBrLp91/g+yyvw/ZJf5f8gux/iA+X/IHvP/kF0DbZ7/dWLTs7uuRcTPIuKzQs+x1rO+gMMg/2Wuefx/+eSlge21R3PfpacIjkbEP/5/93+Pxmu1+evJ9q83tteeNLcPdaP9QKdaedrKYwAgu9ZWlydaS+d/deKt47681bgIIYm73lwaNUeac5O96TnK/rXclmsVcvt07cLK44j4ZcSr1eWJ1tKK0HjeeePMR/9aYUf8M83fucZLpO09kj43/WDin90U/1eb4p976/8KZMOzZPy5ttv4l09zOjbyb+v4M7BP1060xr/1HeNffmP8K7QZ/853GONm8a9rEdG3a/zHEed2jd+K15vG2h4/advlDuN/8u9vnr8pbW1G/b3G6+wWf3Nfi7WZuWJ1celq+j1yU6XZ4dGh0bGRkdGxG8V0jrrYmqne6cWvX3/crm1J//vbxN+r/8m233bY/++ffHTlwh7xf3Nx9/f/zB7xk//i7zqM/8cPvrjTri6JP9mm//k94ifbhjuMf/fpyz91uCsAcACqi0vT4+Vyad6KFStWNla6PTIB79qbpO92SwAAAAAAAAAAAIBOHcTlxN3uIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAYfBDAAAA///tStgs")
+mount$9p_virtio(0x0, &(0x7f0000000040)='./file0\x00', 0x0, 0x400, 0x0)
+
+408.22589ms ago: executing program 0 (id=2250):
+r0 = syz_open_procfs(0x0, &(0x7f0000000000)='net/sockstat6\x00')
+mmap$IORING_OFF_CQ_RING(&(0x7f0000ffc000/0x2000)=nil, 0x2000, 0x1000001, 0x4000010, r0, 0x8000000)
+
+406.231315ms ago: executing program 2 (id=2251):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f00000000c0)={0x0, 0x0, &(0x7f0000000080)={&(0x7f0000000180)=@newspdinfo={0x24, 0x24, 0x9, 0x70bd29, 0x25dfdbfb, 0x6c2, [@XFRMA_SPD_IPV6_HTHRESH={0x6}, @XFRMA_SPD_IPV4_HTHRESH={0x6}]}, 0x24}, 0x1, 0x0, 0x0, 0x1}, 0x4000)
+
+356.782547ms ago: executing program 3 (id=2253):
+r0 = openat$vga_arbiter(0xffffffffffffff9c, &(0x7f0000000000), 0x1102, 0x0)
+write$vga_arbiter(r0, &(0x7f0000000080)=ANY=[@ANYBLOB='decodes io'], 0xf)
+
+356.469859ms ago: executing program 5 (id=2254):
+r0 = socket$inet_udplite(0x2, 0x2, 0x88)
+setsockopt$inet_mreq(r0, 0x0, 0x4, &(0x7f00000000c0)={@rand_addr=0x64010100, @empty}, 0x8)
+
+287.390819ms ago: executing program 6 (id=2255):
+r0 = openat$cdrom(0xffffffffffffff9c, &(0x7f0000000000), 0x800, 0x0)
+ioctl$CDROMPLAYBLK(r0, 0x31f, &(0x7f0000000040)={0xe, 0x1})
+
+285.153855ms ago: executing program 1 (id=2271):
+r0 = openat$ttyS3(0xffffffffffffff9c, &(0x7f00000003c0), 0x101000, 0x0)
+ioctl$TCSBRKP(r0, 0x5425, 0x7dff)
+
+282.485875ms ago: executing program 5 (id=2272):
+r0 = socket$nl_xfrm(0x10, 0x3, 0x6)
+sendmsg$nl_xfrm(r0, &(0x7f0000001480)={0x0, 0x0, &(0x7f0000001440)={&(0x7f0000000500)=@delsa={0x28, 0x11, 0x1, 0x70bd27, 0x25dfdbff, {@in6=@private0={0xfc, 0x0, '\x00', 0x1}, 0x4d5, 0xa, 0x6c}}, 0x28}, 0x1, 0x0, 0x0, 0x10008080}, 0x30000000)
+
+230.436057ms ago: executing program 0 (id=2256):
+syz_clone(0xcb080100, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+230.091072ms ago: executing program 2 (id=2257):
+r0 = socket$inet_icmp(0x2, 0x2, 0x1)
+getsockopt$inet_int(r0, 0x0, 0x6, 0x0, &(0x7f0000000040))
+
+192.888471ms ago: executing program 6 (id=2258):
+syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+clock_nanosleep(0x1, 0x0, &(0x7f00000002c0)={0x77359400}, &(0x7f0000000300))
+
+83.292435ms ago: executing program 7 (id=2259):
+r0 = openat$selinux_avc_hash_stats(0xffffffffffffff9c, &(0x7f0000000a80), 0x0, 0x0)
+flistxattr(r0, &(0x7f0000000080)=""/12, 0xc)
+
+305.312Âµs ago: executing program 3 (id=2260):
+r0 = socket$packet(0x11, 0x2, 0x300)
+sendmsg$sock(r0, &(0x7f0000000180)={&(0x7f0000000040)=@qipcrtr={0x2a, 0x1, 0x1}, 0x80, 0x0}, 0x0)
+
+0s ago: executing program 5 (id=2261):
+syz_read_part_table(0x5d4, &(0x7f0000002680)="$eJzs2z9o02kYB/AnrcE7hXNxcrIODoeL4mgGlSQqCiHaRRwUFBEzRRAiFyjooBkUM4ijiwhZ+mdqmqHD0dJC51I69Ch06HJHuxS69HeUvgfX4Tj65wqHnw/88vC+7/fNk2fI+Av+1/rijyzLchGRHd/77cFOsXTzbOVq9V5ELh5ExMCvP41un+RS4q9vPZfWS2n99cuJ3rv1G/nO4t2N8w+nWn3pfCg9J791Bw88HP+54f6IeFMvv28Uni2Umytv5+fujKwVq93brfborfz1xyk3k+qxVF9EI17F83gUtajFk6jvs/8PMX3q9d/6f+4sX9w6U+6MP72yWep9mLyUcpUDzvlPhgu7+78c+Hi/3bx2Yez0p8uNidnqav9OrraPfxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEdvuDB96vWbevl9o/BsodxceTs/d2dkrVjt3m61R2/lrz9OuZlUj6X6IhrxKp7Ho6hFLZ5E/ZD6f+4sX9w6U+6MP72yWep9mLyUcpXtj6Esyw427r/2fznw8X67ee3C2OlPlxsTs9XV/p1c7fiuaz8e8s8AAAAAAAAAAAAAAAAAAADgO1cs3TxbuVq9F5GLBxHx8++/9G3vZ+l991zKnUt1Ke1//XKi9279Rr6zeHfj/MOp1m9pfyg9J791B498GPbszwAAAP//Lz+Wig==")
+
+0s ago: executing program 3 (id=2264):
+perf_event_open(&(0x7f0000000100)={0x6, 0x80, 0x3, 0x66, 0xae, 0x5, 0x0, 0xa5, 0x10000, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x3, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x7, 0x2, @perf_bp={0x0, 0xffffffffff600000}, 0x1210, 0x20000000000010, 0x3fd, 0x3, 0xdf1c, 0xb, 0x7fff, 0x0, 0x1ff, 0x0, 0x3}, 0x0, 0x1, 0xffffffffffffffff, 0x1)
+
+kernel console output (not intermixed with test programs):
+
+
+Debian GNU/Linux 11 syzkaller ttyS0
+
+Warning: Permanently added '[localhost]:50043' (ECDSA) to the list of known hosts.
+syzkaller login: [   10.383494] cgroup: Unknown subsys name 'net'
+[   10.445517] cgroup: Unknown subsys name 'rlimit'
+[   10.446714] cgroup: Unknown subsys name 'memory'
+[   10.484200] kmemleak: Automatic memory scanning thread ended
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=35e63757-d7a8-4770-898d-da297324b921
+[   16.894598] Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+[   17.262841] audit: type=1400 audit(1753340739.136:6): avc:  denied  { execmem } for  pid=214 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+[   17.372733] memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=259 'syz.6.12'
+[   39.324999] cgroup: none used incorrectly
+[   39.434960] loop1: detected capacity change from 0 to 2048
+[   39.466182] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   39.467278] ext4 filesystem being mounted at /3/file0 supports timestamps until 2038 (0x7fffffff)
+[   39.482833] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   39.644312] loop1: detected capacity change from 0 to 1024
+[   39.674139] EXT4-fs (loop1): failed to initialize system zone (-117)
+[   39.674642] EXT4-fs (loop1): mount failed
+[   39.887782] audit: type=1400 audit(1753340761.761:7): avc:  denied  { open } for  pid=4023 comm="syz.3.212" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+[   40.024148] loop1: detected capacity change from 0 to 512
+[   40.046220] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   40.047377] ext4 filesystem being mounted at /16/file0 supports timestamps until 2038 (0x7fffffff)
+[   40.085934] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   40.281964] SELinux: security_context_str_to_sid (sysadm_u) failed with errno=-22
+[   40.393864] loop1: detected capacity change from 0 to 2048
+[   40.424444]  loop1: p2 p3 p7
+[   40.606275] loop3: detected capacity change from 0 to 2048
+[   40.611105] EXT4-fs warning (device loop3): ext4_multi_mount_protect:284: Invalid MMP block in superblock
+[   40.644664] loop5: detected capacity change from 0 to 512
+[   40.657833] EXT4-fs (loop5): bad geometry: first data block is 0 with a 1k block and cluster size
+[   40.822533] cgroup: subsys name conflicts with all
+[   40.830162] nfs: Unknown parameter '#%'
+[   40.882621] audit: type=1400 audit(1753340762.756:8): avc:  denied  { kernel } for  pid=4266 comm="syz.5.289" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+[   40.901878] capability: warning: `syz.4.288' uses 32-bit capabilities (legacy support in use)
+[   40.971676] loop5: detected capacity change from 0 to 512
+[   41.010913] FAT-fs (loop5): codepage cp850 not found
+[   41.091334] audit: type=1400 audit(1753340762.965:9): avc:  denied  { map } for  pid=4313 comm="syz.3.305" path="pipe:[11596]" dev="pipefs" ino=11596 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=fifo_file permissive=1
+[   41.092984] audit: type=1400 audit(1753340762.965:10): avc:  denied  { execute } for  pid=4313 comm="syz.3.305" path="pipe:[11596]" dev="pipefs" ino=11596 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=fifo_file permissive=1
+[   41.252753] loop3: detected capacity change from 0 to 512
+[   41.270930] audit: type=1326 audit(1753340763.144:11): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=4354 comm="syz.1.318" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f16a7ca272d code=0x0
+[   41.275728] EXT4-fs error (device loop3): __ext4_fill_super:5375: inode #2: comm syz.3.319: iget: special inode unallocated
+[   41.276655] EXT4-fs (loop3): get root inode failed
+[   41.276993] EXT4-fs (loop3): mount failed
+[   41.341868] loop1: detected capacity change from 0 to 512
+[   41.342854] =======================================================
+[   41.342854] WARNING: The mand mount option has been deprecated and
+[   41.342854]          and is ignored by this kernel. Remove the mand
+[   41.342854]          option from the mount to silence this warning.
+[   41.342854] =======================================================
+[   41.522914] loop3: detected capacity change from 0 to 1764
+[   41.534767] loop0: detected capacity change from 0 to 1024
+[   41.574193] [EXT4 FS bs=1024, gc=1, bpg=131072, ipg=32, mo=a803c018, mo2=0002]
+[   41.574926] System zones: 0-1, 3-8
+[   41.593417] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   41.594269] ext4 filesystem being mounted at /3/file0 supports timestamps until 2038 (0x7fffffff)
+[   41.606760] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   41.710666] 9pnet_fd: p9_fd_create_tcp (4465): problem connecting socket to 127.0.0.1
+[   41.756361] loop5: detected capacity change from 0 to 2048
+[   41.779466] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   41.794647] loop4: detected capacity change from 0 to 512
+[   41.795296] EXT4-fs: quotafile must be on filesystem root
+[   41.797951] loop1: detected capacity change from 0 to 2364
+[   41.807702] syz.3.366 calls setitimer() with new_value NULL pointer. Misfeature support will be removed
+[   41.818941] loop6: detected capacity change from 0 to 1024
+[   41.819734] EXT4-fs: Invalid want_extra_isize 7
+[   41.862467] loop7: detected capacity change from 0 to 4096
+[   41.863972] ext4: Unknown parameter 'noacl'
+[   41.868326] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   41.930892] loop5: detected capacity change from 0 to 128
+[   42.020024] loop4: detected capacity change from 0 to 8192
+[   42.030410]  loop4: p1 p2 p3
+[   42.053600] loop7: detected capacity change from 0 to 2048
+[   42.054109] loop0: detected capacity change from 0 to 2048
+[   42.054439] EXT4-fs: Ignoring removed i_version option
+[   42.063052] EXT4-fs: Ignoring removed bh option
+[   42.063602] EXT4-fs (loop0): unable to read superblock
+[   42.067155] Alternate GPT is invalid, using primary GPT.
+[   42.067686]  loop7: p1 p2 p3
+[   42.078067] loop3: detected capacity change from 0 to 2048
+[   42.096405] EXT4-fs error (device loop3): ext4_ext_check_inode:520: inode #4: comm syz.3.405: pblk 0 bad header/extent: too large eh_max - magic f30a, entries 1, max 31(4), depth 0(0)
+[   42.101131] EXT4-fs error (device loop3): ext4_quota_enable:6959: comm syz.3.405: Bad quota inode: 4, type: 1
+[   42.102685] EXT4-fs warning (device loop3): ext4_enable_quotas:6997: Failed to enable quota tracking (type=1, err=-117, ino=4). Please run e2fsck to fix.
+[   42.118520] EXT4-fs (loop3): mount failed
+[   42.129521] loop5: detected capacity change from 0 to 1024
+[   42.140618] I/O error, dev loop3, sector 0 op 0x0:(READ) flags 0x80700 phys_seg 1 prio class 2
+[   42.157267] EXT4-fs (loop5): unsupported descriptor size 65535
+[   42.200316] loop1: detected capacity change from 0 to 2048
+[   42.222747] EXT4-fs error (device loop1): ext4_ext_check_inode:520: inode #2: comm syz.1.418: pblk 0 bad header/extent: invalid eh_max - magic f30a, entries 1, max 0(0), depth 0(0)
+[   42.225185] EXT4-fs (loop1): get root inode failed
+[   42.225586] EXT4-fs (loop1): mount failed
+[   42.261587] dns_resolver: Unsupported content type (98)
+[   42.262417] loop5: detected capacity change from 0 to 2048
+[   42.272782] EXT4-fs error (device loop5): __ext4_fill_super:5375: inode #2: comm syz.5.429: casefold flag without casefold feature
+[   42.273690] EXT4-fs (loop5): warning: mounting fs with errors, running e2fsck is recommended
+[   42.275283] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   42.277810] 9pnet_fd: Insufficient options for proto=fd
+[   42.296799] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   42.369494] loop2: detected capacity change from 0 to 512
+[   42.370893] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   42.379919] nfs: Bad value for 'rootcontext'
+[   42.380773] EXT4-fs (loop2): can't mount with journal_checksum, fs mounted w/o journal
+[   42.545457] loop1: detected capacity change from 0 to 1024
+[   42.546271] ext3: Bad value for 'auto_da_alloc'
+[   42.629898] loop5: detected capacity change from 0 to 128
+[   42.644460] loop3: detected capacity change from 0 to 2048
+[   42.648456] EXT4-fs: Invalid want_extra_isize -2147483647
+[   42.652639] cgroup: Invalid name
+[   42.684447] loop1: detected capacity change from 0 to 2048
+[   42.686358] EXT4-fs (loop1): invalid first ino: 0
+[   42.694485] loop7: detected capacity change from 0 to 1024
+[   42.724891] FAT-fs (loop5): IO charset iso8859-3 not found
+[   42.735188] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   42.736660] ext4 filesystem being mounted at /15/file0 supports timestamps until 2038 (0x7fffffff)
+[   42.740911] loop1: detected capacity change from 0 to 2048
+[   42.741779] EXT4-fs: Ignoring removed i_version option
+[   42.753489] loop3: detected capacity change from 0 to 2048
+[   42.755542] EXT4-fs: test_dummy_encryption option not supported
+[   42.761726] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   42.762961] ext4 filesystem being mounted at /68/file0 supports timestamps until 2038 (0x7fffffff)
+[   42.788807] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   42.798657] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   42.934133] audit: type=1326 audit(1753340770.807:12): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=4790 comm="syz.5.512" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f2ef188372d code=0x0
+[   43.056214] loop4: detected capacity change from 0 to 128
+[   43.063863] loop7: detected capacity change from 0 to 2048
+[   43.081095] EXT4-fs (loop7): ext4_check_descriptors: Inode bitmap for group 0 overlaps superblock
+[   43.081707] EXT4-fs (loop7): group descriptors corrupted!
+[   43.104356] audit: type=1326 audit(1753340770.978:13): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=4831 comm="syz.3.533" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f078b5ae72d code=0x0
+[   43.270327] loop3: detected capacity change from 0 to 512
+[   43.283963] EXT4-fs (loop3): ext4_check_descriptors: Block bitmap for group 0 overlaps block group descriptors
+[   43.284921] EXT4-fs (loop3): group descriptors corrupted!
+[   43.303294] cgroup: No subsys list or none specified
+[   43.305965] loop1: detected capacity change from 0 to 4096
+[   43.328794] EXT4-fs warning (device loop1): ext4_enable_quotas:6997: Failed to enable quota tracking (type=1, err=-22, ino=4). Please run e2fsck to fix.
+[   43.331461] EXT4-fs (loop1): mount failed
+[   43.340111] loop2: detected capacity change from 0 to 1024
+[   43.341188] EXT4-fs: inline encryption not supported
+[   43.348613] audit: type=1326 audit(1753340771.222:14): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=4901 comm="syz.3.565" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f078b5ae72d code=0x0
+[   43.351914] EXT4-fs: Warning: mounting with an experimental mount option 'dioread_nolock' for blocksize < PAGE_SIZE
+[   43.353366] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   43.354260] EXT4-fs (loop2): encrypted files will use data=ordered instead of data journaling mode
+[   43.368346] loop6: detected capacity change from 0 to 2048
+[   43.378484] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   43.385514]  loop6: p2 p3 p7
+[   43.407768] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   43.451677] loop5: detected capacity change from 0 to 1156
+[   43.508804]  loop6: p2 p3 p7
+[   43.541814] loop7: detected capacity change from 0 to 1024
+[   43.551621] EXT4-fs: inline encryption not supported
+[   43.560861] nfs: Unknown parameter '#%'
+[   43.562083] EXT4-fs: Warning: mounting with an experimental mount option 'dioread_nolock' for blocksize < PAGE_SIZE
+[   43.586013] EXT4-fs error (device loop7): __ext4_fill_super:5375: inode #2: comm syz.7.590: iget: bad extra_isize 1 (inode size 1024)
+[   43.593295] EXT4-fs (loop7): get root inode failed
+[   43.593701] EXT4-fs (loop7): mount failed
+[   43.627237] loop4: detected capacity change from 0 to 2048
+[   43.647911] EXT4-fs (loop4): ext4_check_descriptors: Inode table for group 0 not in group (block 16388)!
+[   43.649096] EXT4-fs (loop4): group descriptors corrupted!
+[   43.652854] loop0: detected capacity change from 0 to 512
+[   43.704740] loop0: detected capacity change from 0 to 1156
+[   43.772802] loop1: detected capacity change from 0 to 8192
+[   43.778959]  loop1: p1 p2 < > p3
+[   43.779473] loop1: partition table partially beyond EOD, truncated
+[   43.780577] loop1: p2 start 11571 is beyond EOD, truncated
+[   43.789123] loop4: detected capacity change from 0 to 2048
+[   43.789770] EXT4-fs: Ignoring removed nobh option
+[   43.803179] loop7: detected capacity change from 0 to 2048
+[   43.803230] loop2: detected capacity change from 0 to 2048
+[   43.813260] EXT4-fs: Ignoring removed i_version option
+[   43.814953] EXT4-fs (loop2): VFS: Can't find ext4 filesystem
+[   43.825453] loop0: detected capacity change from 0 to 512
+[   43.833571] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   43.834671] ext4 filesystem being mounted at /68/file0 supports timestamps until 2038 (0x7fffffff)
+[   43.846933] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   43.847826] ext4 filesystem being mounted at /30/file0 supports timestamps until 2038 (0x7fffffff)
+[   43.859579] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   43.897393] audit: type=1326 audit(1753340771.771:15): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=5048 comm="syz.2.634" exe="/syz-executor" sig=9 arch=c000003e syscall=231 compat=0 ip=0x7f9b94bb372d code=0x0
+[   43.897931] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   43.980672] loop7: detected capacity change from 0 to 2048
+[   44.004821] Quota error (device loop7): v2_read_file_info: Free block number too big (4294967293 >= 6).
+[   44.005616] EXT4-fs warning (device loop7): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=3). Please run e2fsck to fix.
+[   44.007016] EXT4-fs (loop7): mount failed
+[   44.047424] loop6: detected capacity change from 0 to 1764
+[   44.111272] cgroup: Invalid name
+[   44.147239] loop4: detected capacity change from 0 to 512
+[   44.273757] loop4: detected capacity change from 0 to 1024
+[   44.275072] EXT4-fs: dax option not supported
+[   44.320641] loop0: detected capacity change from 0 to 4096
+[   44.324495] SELinux: security_context_str_to_sid (sysadm_u) failed with errno=-22
+[   44.345826] loop4: detected capacity change from 0 to 512
+[   44.346512] loop6: detected capacity change from 0 to 1024
+[   44.347413] EXT4-fs: quotafile must be on filesystem root
+[   44.353040] EXT4-fs (loop6): ext4_check_descriptors: Block bitmap for group 0 overlaps superblock
+[   44.353673] EXT4-fs (loop6): group descriptors corrupted!
+[   44.400611] loop0: detected capacity change from 0 to 2048
+[   44.454675] loop4: detected capacity change from 0 to 128
+[   44.456705] SELinux: security_context_str_to_sid (user_u) failed with errno=-22
+[   44.691588] tmpfs: Unsupported parameter 'huge'
+[   44.769700] loop2: detected capacity change from 0 to 1764
+[   44.790854] loop7: detected capacity change from 0 to 1024
+[   44.792594] EXT4-fs: quotafile must be on filesystem root
+[   44.830439] loop7: detected capacity change from 0 to 128
+[   44.840552] loop2: detected capacity change from 0 to 2048
+[   44.856013] EXT4-fs (loop2): warning: checktime reached, running e2fsck is recommended
+[   44.857610] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   44.859569] ext4 filesystem being mounted at /37/file2 supports timestamps until 2038 (0x7fffffff)
+[   44.889685] mmap: syz.5.779 (5343) uses deprecated remap_file_pages() syscall. See Documentation/mm/remap_file_pages.rst.
+[   44.907696] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   44.922688] loop5: detected capacity change from 0 to 512
+[   44.929232] ext4: Unknown parameter 'permit_directio'
+[   44.942836] loop0: detected capacity change from 0 to 2048
+[   44.974816] loop6: detected capacity change from 0 to 512
+[   44.976176] EXT4-fs error (device loop0): ext4_ext_check_inode:520: inode #2: comm syz.0.783: pblk 0 bad header/extent: invalid extent entries - magic f30a, entries 1, max 4(4), depth 0(0)
+[   44.981237] EXT4-fs (loop0): get root inode failed
+[   44.981587] EXT4-fs (loop0): mount failed
+[   45.045629] audit: type=1400 audit(1753340772.919:16): avc:  denied  { create } for  pid=5379 comm="syz.0.794" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=dccp_socket permissive=1
+[   45.178795] loop0: detected capacity change from 0 to 2048
+[   45.226642] loop2: detected capacity change from 0 to 2048
+[   45.246476] loop7: detected capacity change from 0 to 65536
+[   45.259914] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   45.294195] loop5: detected capacity change from 0 to 512
+[   45.295413] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   45.310078] FAT-fs (loop5): count of clusters too big (1744830590)
+[   45.310538] FAT-fs (loop5): Can't find a valid FAT filesystem
+[   45.375880] 9pnet_fd: p9_fd_create_tcp (5479): problem connecting socket to 127.0.0.1
+[   45.422523] loop6: detected capacity change from 0 to 512
+[   45.424343] audit: type=1326 audit(1753340773.298:17): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=5483 comm="syz.7.827" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f974953b72d code=0x0
+[   45.485797] loop2: detected capacity change from 0 to 128
+[   45.486598] FAT-fs (loop2): Unrecognized mount option "dont_hash" or missing value
+[   45.490030] random: crng reseeded on system resumption
+[   45.512184] loop3: detected capacity change from 0 to 128
+[   45.512851] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   45.513308] journal_path: Lookup failure for 'mnt'
+[   45.513628] EXT4-fs: error: could not find journal device path
+[   45.568355] loop4: detected capacity change from 0 to 512
+[   45.694862] loop4: detected capacity change from 0 to 4096
+[   45.696699] loop3: detected capacity change from 0 to 2048
+[   45.701323] EXT4-fs: Ignoring removed i_version option
+[   45.706997] EXT4-fs (loop3): bad block size 16384
+[   45.732913] EXT4-fs warning (device loop4): ext4_enable_quotas:6997: Failed to enable quota tracking (type=1, err=-22, ino=4). Please run e2fsck to fix.
+[   45.734417] EXT4-fs (loop4): mount failed
+[   45.750023] loop2: detected capacity change from 0 to 2048
+[   45.772183] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   45.836329] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   45.847908] audit: type=1326 audit(1753340773.721:18): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=5624 comm="syz.1.915" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f16a7ca272d code=0x0
+[   45.853403] loop0: detected capacity change from 0 to 2048
+[   45.856773] EXT4-fs (loop0): ext4_check_descriptors: Inode table for group 0 overlaps superblock
+[   45.857419] EXT4-fs (loop0): group descriptors corrupted!
+[   45.886032] audit: type=1326 audit(1753340773.759:19): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=5635 comm="syz.5.920" exe="/syz-executor" sig=9 arch=c000003e syscall=231 compat=0 ip=0x7f2ef188372d code=0x0
+[   45.889790] loop7: detected capacity change from 0 to 128
+[   45.937704] loop3: detected capacity change from 0 to 1024
+[   45.940451] loop2: detected capacity change from 0 to 8192
+[   45.941410] EXT4-fs: inline encryption not supported
+[   45.945935] EXT4-fs: Warning: mounting with an experimental mount option 'dioread_nolock' for blocksize < PAGE_SIZE
+[   45.980156] EXT4-fs error (device loop3): __ext4_fill_super:5375: inode #2: comm syz.3.924: iget: bad extra_isize 1 (inode size 1024)
+[   45.981603] EXT4-fs (loop3): get root inode failed
+[   45.981931] EXT4-fs (loop3): mount failed
+[   46.051159] loop2: detected capacity change from 0 to 2048
+[   46.064786] audit: type=1326 audit(1753340773.938:20): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=5683 comm="syz.4.943" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f03b805272d code=0x0
+[   46.068507]  loop2: p2 p3
+[   46.069385] loop2: p3 size 32769 extends beyond EOD, truncated
+[   46.086895] loop6: detected capacity change from 0 to 2048
+[   46.106995] EXT4-fs error (device loop6): ext4_ext_check_inode:520: inode #2: comm syz.6.944: pblk 0 bad header/extent: invalid magic - magic 100, entries 0, max 0(0), depth 0(0)
+[   46.108652] EXT4-fs (loop6): get root inode failed
+[   46.109285] EXT4-fs (loop6): mount failed
+[   46.130496] loop3: detected capacity change from 0 to 512
+[   46.283252] loop2: detected capacity change from 0 to 512
+[   46.286202] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   46.290024] EXT4-fs (loop2): fragment/cluster size (8192) != block size (4096)
+[   46.313332] loop1: detected capacity change from 0 to 512
+[   46.314800] loop6: detected capacity change from 0 to 2048
+[   46.317957] FAT-fs (loop6): Unrecognized mount option "uid=ÿÿÿÿ" or missing value
+[   46.327460] loop4: detected capacity change from 0 to 512
+[   46.351022] EXT4-fs warning (device loop4): ext4_enable_quotas:6997: Failed to enable quota tracking (type=1, err=-22, ino=4). Please run e2fsck to fix.
+[   46.353494] EXT4-fs (loop4): mount failed
+[   46.465301] loop4: detected capacity change from 0 to 2048
+[   46.482216] EXT4-fs error (device loop4): __ext4_iget:5084: inode #2: block 127754: comm syz.4.998: invalid block
+[   46.483221] EXT4-fs (loop4): get root inode failed
+[   46.483565] EXT4-fs (loop4): mount failed
+[   46.519520] nfs: Bad value for 'source'
+[   46.685878] loop6: detected capacity change from 0 to 1764
+[   46.776595] loop2: detected capacity change from 0 to 512
+[   46.810062] loop0: detected capacity change from 0 to 128
+[   46.811115] SELinux: security_context_str_to_sid (user_u) failed with errno=-22
+[   46.948150] cgroup: Bad value for 'name'
+[   46.978510] loop5: detected capacity change from 0 to 512
+[   47.043762] loop0: detected capacity change from 0 to 128
+[   47.089721] loop7: detected capacity change from 0 to 2048
+[   47.195053] loop3: detected capacity change from 0 to 512
+[   47.254832] EXT4-fs error (device loop3): ext4_ext_check_inode:520: inode #3: comm syz.3.1094: pblk 24 bad header/extent: invalid extent entries - magic f30a, entries 3, max 4(4), depth 0(0)
+[   47.268189] EXT4-fs error (device loop3): ext4_quota_enable:6959: comm syz.3.1094: Bad quota inode: 3, type: 0
+[   47.269086] EXT4-fs warning (device loop3): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=3). Please run e2fsck to fix.
+[   47.270466] EXT4-fs (loop3): mount failed
+[   47.369141] loop6: detected capacity change from 0 to 732
+[   47.381729] audit: type=1326 audit(1753340775.255:21): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=6073 comm="syz.5.1129" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f2ef188372d code=0x0
+[   47.388348] loop0: detected capacity change from 0 to 512
+[   47.389610] SELinux: security_context_str_to_sid (unconfined_u) failed with errno=-22
+[   47.413779] loop1: detected capacity change from 0 to 4096
+[   47.429195] EXT4-fs (loop1): couldn't mount as ext2 due to feature incompatibilities
+[   47.433551] loop6: detected capacity change from 0 to 512
+[   47.447926] loop3: detected capacity change from 0 to 1156
+[   47.465673] loop7: detected capacity change from 0 to 1764
+[   47.475071] EXT4-fs error (device loop6): ext4_ext_check_inode:520: inode #3: comm syz.6.1133: pblk 24 bad header/extent: invalid extent entries - magic f30a, entries 3, max 4(4), depth 0(0)
+[   47.476509] EXT4-fs error (device loop6): ext4_quota_enable:6959: comm syz.6.1133: Bad quota inode: 3, type: 0
+[   47.477441] EXT4-fs warning (device loop6): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=3). Please run e2fsck to fix.
+[   47.479196] EXT4-fs (loop6): mount failed
+[   47.597014] capability: warning: `syz.3.1159' uses deprecated v2 capabilities in a way that may be insecure
+[   47.634167] loop6: detected capacity change from 0 to 512
+[   47.635586] FAT-fs (loop6): error, invalid access to FAT (entry 0x08fffff8)
+[   47.763389] loop3: detected capacity change from 0 to 1156
+[   47.767650] loop7: detected capacity change from 0 to 512
+[   47.773759] EXT4-fs (loop7): ext4_check_descriptors: Block bitmap for group 0 not in group (block 117440514)!
+[   47.774494] EXT4-fs (loop7): group descriptors corrupted!
+[   47.793086] loop4: detected capacity change from 0 to 2048
+[   47.824832]  loop4: p1 p2 p3
+[   47.893775] loop7: detected capacity change from 0 to 2048
+[   47.895483] EXT4-fs (loop7): feature flags set on rev 0 fs, running e2fsck is recommended
+[   47.896076] EXT4-fs (loop7): couldn't mount as ext3 due to feature incompatibilities
+[   47.897633] loop6: detected capacity change from 0 to 8192
+[   47.901326]  loop6: p1 p2 p3
+[   47.906080] loop6: p3 start 593921 is beyond EOD, truncated
+[   47.927012]  loop6: p1 p2 p3
+[   47.950645] loop0: detected capacity change from 0 to 2048
+[   47.958373] EXT4-fs: Ignoring removed i_version option
+[   47.959754] EXT4-fs: Invalid want_extra_isize 4
+[   47.987801] loop6: p3 start 593921 is beyond EOD, truncated
+[   48.041624] loop0: detected capacity change from 0 to 128
+[   48.110449] random: crng reseeded on system resumption
+[   48.161746] cgroup: Invalid name
+[   48.183275] loop5: detected capacity change from 0 to 1024
+[   48.190997] EXT4-fs (loop5): ext4_check_descriptors: Checksum for group 0 failed (6940!=20869)
+[   48.191618] EXT4-fs (loop5): group descriptors corrupted!
+[   48.382122] loop6: detected capacity change from 0 to 2048
+[   48.399557] loop5: detected capacity change from 0 to 1156
+[   48.400344] SELinux: security_context_str_to_sid (staff_u) failed with errno=-22
+[   48.403540] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   48.404379] ext4 filesystem being mounted at /125/file0 supports timestamps until 2038 (0x7fffffff)
+[   48.407573] tmpfs: Bad value for 'mpol'
+[   48.424551] loop0: detected capacity change from 0 to 512
+[   48.426707] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   48.432729] EXT4-fs (loop0): invalid inodes per group: 0
+[   48.432729] 
+[   48.557178] loop0: detected capacity change from 0 to 2048
+[   48.557794] EXT4-fs: Ignoring removed i_version option
+[   48.558222] EXT4-fs: Ignoring removed oldalloc option
+[   48.558594] EXT4-fs: quotafile must be on filesystem root
+[   48.563282] loop6: detected capacity change from 0 to 1764
+[   48.616762] loop1: detected capacity change from 0 to 2048
+[   48.666029] loop3: detected capacity change from 0 to 2048
+[   48.692055] loop1: detected capacity change from 0 to 512
+[   48.710097] loop0: detected capacity change from 0 to 1024
+[   48.710749] EXT4-fs: dax option not supported
+[   48.799506] loop1: detected capacity change from 0 to 2048
+[   48.893144] Invalid ELF header magic: != ELF
+[   48.918355] loop1: detected capacity change from 0 to 136
+[   49.048902] loop0: detected capacity change from 0 to 512
+[   49.049722] ext4: Unknown parameter 'obj_role'
+[   49.055943] loop2: detected capacity change from 0 to 1024
+[   49.067051] EXT4-fs error (device loop2): ext4_quota_enable:6957: inode #3: comm syz.2.1369: iget: bad extended attribute block 16777216
+[   49.068748] EXT4-fs error (device loop2): ext4_quota_enable:6959: comm syz.2.1369: Bad quota inode: 3, type: 0
+[   49.072387] EXT4-fs warning (device loop2): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=3). Please run e2fsck to fix.
+[   49.075086] EXT4-fs (loop2): mount failed
+[   49.083133] loop4: detected capacity change from 0 to 2364
+[   49.084063] SELinux: security_context_str_to_sid (staff_u) failed with errno=-22
+[   49.093542] loop6: detected capacity change from 0 to 4096
+[   49.096030] EXT4-fs (loop6): cluster size (1024) smaller than block size (4096)
+[   49.149617] loop1: detected capacity change from 0 to 512
+[   49.175226] EXT4-fs error (device loop1): __ext4_iget:5084: inode #2: block 1375731712: comm syz.1.1381: invalid block
+[   49.176430] EXT4-fs (loop1): get root inode failed
+[   49.176900] EXT4-fs (loop1): mount failed
+[   49.288205] syz.7.1401 uses obsolete (PF_INET,SOCK_PACKET)
+[   49.292236] loop4: detected capacity change from 0 to 1024
+[   49.292945] EXT4-fs: inline encryption not supported
+[   49.314169] EXT4-fs: Warning: mounting with an experimental mount option 'dioread_nolock' for blocksize < PAGE_SIZE
+[   49.327731] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   49.347639] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   49.358681] loop1: detected capacity change from 0 to 8192
+[   49.360753] loop5: detected capacity change from 0 to 65536
+[   49.370468]  loop1: p1 p2 p3
+[   49.380392] loop1: p3 start 593921 is beyond EOD, truncated
+[   49.411385] loop2: detected capacity change from 0 to 2048
+[   49.416360] Alternate GPT is invalid, using primary GPT.
+[   49.416795]  loop2: p1 p2 p3
+[   49.443127] loop6: detected capacity change from 0 to 512
+[   49.466674] loop7: detected capacity change from 0 to 1024
+[   49.472470] EXT4-fs error (device loop6): ext4_ext_check_inode:520: inode #3: comm syz.6.1420: pblk 24 bad header/extent: invalid extent entries - magic f30a, entries 3, max 4(4), depth 0(0)
+[   49.473008] Alternate GPT is invalid, using primary GPT.
+[   49.473794] EXT4-fs error (device loop6): ext4_quota_enable:6959: comm syz.6.1420: Bad quota inode: 3, type: 0
+[   49.474109]  loop2: p1 p2 p3
+[   49.478104] EXT4-fs warning (device loop6): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=3). Please run e2fsck to fix.
+[   49.511236] EXT4-fs (loop6): mount failed
+[   49.513918] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   49.514795] ext4 filesystem being mounted at /127/file0 supports timestamps until 2038 (0x7fffffff)
+[   49.526358] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   49.559679] loop4: detected capacity change from 0 to 1156
+[   49.714754] loop6: detected capacity change from 0 to 2048
+[   49.720610] loop7: detected capacity change from 0 to 1024
+[   49.724231] EXT4-fs: Ignoring removed i_version option
+[   49.730334] EXT4-fs warning (device loop7): read_mmp_block:106: Error -117 while reading MMP block 64
+[   49.748438] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   49.749257] ext4 filesystem being mounted at /147/file0 supports timestamps until 2038 (0x7fffffff)
+[   49.775663] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   49.843742] loop5: detected capacity change from 0 to 2048
+[   49.844562] FAT-fs (loop5): Unrecognized mount option "dont_hash" or missing value
+[   49.855021] audit: type=1326 audit(1753340777.727:22): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=6780 comm="syz.3.1465" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f078b5ae72d code=0x0
+[   49.865679] loop0: detected capacity change from 0 to 512
+[   50.051250] loop6: detected capacity change from 0 to 512
+[   50.052090] FAT-fs (loop6): Unrecognized mount option "ÿR™)1º¸a†œ™ßÛNEÊk#NmÃ…‡súíÅ1/zÈò" or missing value
+[   50.088363] loop7: detected capacity change from 0 to 2048
+[   50.092933] SELinux: security_context_str_to_sid (root) failed with errno=-22
+[   50.104706] loop5: detected capacity change from 0 to 512
+[   50.105428] EXT4-fs: quotafile must be on filesystem root
+[   50.275032] loop3: detected capacity change from 0 to 2048
+[   50.295488] EXT4-fs (loop3): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   50.312650] EXT4-fs (loop3): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   50.389048] loop0: detected capacity change from 0 to 512
+[   50.396781] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   50.411773] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   50.453168] loop3: detected capacity change from 0 to 2048
+[   50.472217] EXT4-fs (loop3): feature flags set on rev 0 fs, running e2fsck is recommended
+[   50.472836] EXT4-fs (loop3): Can't support bigalloc feature without extents feature
+[   50.472836] 
+[   50.493924] loop2: detected capacity change from 0 to 1156
+[   50.560382] cgroup: Name too long
+[   50.567041] loop1: detected capacity change from 0 to 1764
+[   50.775527] loop7: detected capacity change from 0 to 512
+[   50.783919] cgroup: Need name or subsystem set
+[   50.809508] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   50.818618] loop0: detected capacity change from 0 to 512
+[   50.820841] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   50.831382] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   50.836174] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   50.882522] loop3: detected capacity change from 0 to 512
+[   50.974760] loop3: detected capacity change from 0 to 512
+[   50.978959] loop5: detected capacity change from 0 to 1024
+[   51.027952] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   51.034338] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   51.055043] loop2: detected capacity change from 0 to 512
+[   51.055674] EXT4-fs: quotafile must be on filesystem root
+[   51.086235] process 'syz.1.1646' launched '/dev/fd/-1/./file0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[   51.118173] loop3: detected capacity change from 0 to 2048
+[   51.163136] EXT4-fs error (device loop3): ext4_ext_check_inode:520: inode #2: comm syz.3.1648: pblk 0 bad header/extent: invalid extent entries - magic f30a, entries 1, max 4(4), depth 0(0)
+[   51.164543] EXT4-fs (loop3): get root inode failed
+[   51.164869] EXT4-fs (loop3): mount failed
+[   51.173443] loop4: detected capacity change from 0 to 1024
+[   51.197664] EXT4-fs error (device loop4): ext4_quota_enable:6952: comm syz.4.1658: Bad quota inum: 1, type: 0
+[   51.199594] EXT4-fs warning (device loop4): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=1). Please run e2fsck to fix.
+[   51.204591] EXT4-fs (loop4): mount failed
+[   51.366886] loop3: detected capacity change from 0 to 2048
+[   51.367667] EXT4-fs: Ignoring removed nobh option
+[   51.368070] ext4: Unknown parameter 'nouser_xattr'
+[   51.383267] loop5: detected capacity change from 0 to 32768
+[   51.444058] loop7: detected capacity change from 0 to 2048
+[   51.444696] EXT4-fs: Ignoring removed i_version option
+[   51.455443] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   51.463967] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   51.488135] cgroup: release_agent respecified
+[   51.573218] loop4: detected capacity change from 0 to 2048
+[   51.598285] loop5: detected capacity change from 0 to 1024
+[   51.606305] EXT4-fs (loop5): ext4_check_descriptors: Checksum for group 0 failed (6940!=20869)
+[   51.612486] tmpfs: Bad value for 'huge'
+[   51.621630] EXT4-fs (loop5): orphan cleanup on readonly fs
+[   51.622352] EXT4-fs error (device loop5): ext4_orphan_get:1418: comm syz.5.1706: bad orphan inode 65537
+[   51.626014] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0008-000000000000 without journal. Quota mode: writeback.
+[   51.650703] loop7: detected capacity change from 0 to 128
+[   51.685592] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0008-000000000000.
+[   51.738249] loop5: detected capacity change from 0 to 2048
+[   51.742105] EXT4-fs (loop5): ext4_check_descriptors: Inode bitmap for group 0 overlaps block group descriptors
+[   51.742809] EXT4-fs (loop5): group descriptors corrupted!
+[   51.793573] loop3: detected capacity change from 0 to 128
+[   51.794398] FAT-fs (loop3): Unrecognized mount option "subj_user=msdos" or missing value
+[   51.816343] audit: type=1326 audit(1753340793.690:23): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=7340 comm="syz.6.1737" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7fa0fbaf172d code=0x0
+[   51.839387] loop2: detected capacity change from 0 to 512
+[   51.850209] FAT-fs (loop2): error, invalid access to FAT (entry 0x0fffff00)
+[   51.850886] FAT-fs (loop2): Filesystem has been set read-only
+[   51.896057] loop6: detected capacity change from 0 to 2048
+[   51.896561] loop4: detected capacity change from 0 to 512
+[   51.941234] EXT4-fs (loop6): revision level too high, forcing read-only mode
+[   51.942427] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   51.957943] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.079383] loop0: detected capacity change from 0 to 1156
+[   52.114550] loop2: detected capacity change from 0 to 2048
+[   52.131411] EXT4-fs (loop2): ext4_check_descriptors: Inode bitmap for group 0 not in group (block 4294967295)!
+[   52.132109] EXT4-fs (loop2): group descriptors corrupted!
+[   52.247468] loop6: detected capacity change from 0 to 512
+[   52.251205] loop2: detected capacity change from 0 to 512
+[   52.254268] loop4: detected capacity change from 0 to 512
+[   52.259336] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   52.269329] loop7: detected capacity change from 0 to 512
+[   52.272918] loop0: detected capacity change from 0 to 2048
+[   52.280561] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.282107] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   52.292689] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   52.296960] loop5: detected capacity change from 0 to 2048
+[   52.299397] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   52.303720] ext4 filesystem being mounted at /217/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.304426] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[   52.305698] ext4 filesystem being mounted at /188/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.319694] loop6: detected capacity change from 0 to 2048
+[   52.326181] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.326294] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.330106] loop3: detected capacity change from 0 to 2048
+[   52.342595] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.345244] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   52.346101] ext4 filesystem being mounted at /182/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.354985] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[   52.365265] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.387760] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.390952] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[   52.400809] ext4 filesystem being mounted at /222/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.403959] loop4: detected capacity change from 0 to 2048
+[   52.410072] EXT4-fs (loop4): ext4_check_descriptors: Inode bitmap for group 0 overlaps block group descriptors
+[   52.410756] EXT4-fs (loop4): group descriptors corrupted!
+[   52.474204] loop5: detected capacity change from 0 to 512
+[   52.491940] loop0: detected capacity change from 0 to 512
+[   52.504095] loop6: detected capacity change from 0 to 512
+[   52.504291] loop2: detected capacity change from 0 to 4096
+[   52.538375] loop4: detected capacity change from 0 to 512
+[   52.539732] loop3: detected capacity change from 0 to 1024
+[   52.547960] loop5: detected capacity change from 0 to 512
+[   52.583053] loop0: detected capacity change from 0 to 512
+[   52.606529] loop6: detected capacity change from 0 to 1024
+[   52.611229] ext4 filesystem being mounted at /218/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.613561] loop1: detected capacity change from 0 to 2048
+[   52.625788] loop5: detected capacity change from 0 to 512
+[   52.625827] loop4: detected capacity change from 0 to 512
+[   52.654627] loop3: detected capacity change from 0 to 512
+[   52.679644] ext4 filesystem being mounted at /225/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.696339] loop5: detected capacity change from 0 to 1764
+[   52.702989] ext4 filesystem being mounted at /226/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.715599] loop4: detected capacity change from 0 to 1756
+[   52.731171] loop6: detected capacity change from 0 to 2368
+[   52.754911] loop1: detected capacity change from 0 to 1768
+[   52.765829] loop3: detected capacity change from 0 to 2364
+[   52.791204] loop6: detected capacity change from 0 to 2048
+[   52.796704] loop2: detected capacity change from 0 to 512
+[   52.806677] loop3: detected capacity change from 0 to 1024
+[   52.813318] loop5: detected capacity change from 0 to 128
+[   52.823764] ext4 filesystem being mounted at /171/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.831509] loop1: detected capacity change from 0 to 1156
+[   52.835283] loop6: detected capacity change from 0 to 256
+[   52.850188] loop2: detected capacity change from 0 to 128
+[   52.861363] loop4: detected capacity change from 0 to 8192
+[   52.879142] loop5: detected capacity change from 0 to 2048
+[   52.885410] EXT4-fs (loop5): ext4_check_descriptors: Inode bitmap for group 0 not in group (block 4294967295)!
+[   52.886307] EXT4-fs (loop5): group descriptors corrupted!
+[   52.889996] loop1: detected capacity change from 0 to 2048
+[   52.904586] loop0: detected capacity change from 0 to 128
+[   52.907739] loop3: detected capacity change from 0 to 2048
+[   52.911683] EXT4-fs: Ignoring removed i_version option
+[   52.936822] loop6: detected capacity change from 0 to 2048
+[   52.948900] loop1: detected capacity change from 0 to 128
+[   52.949400] ext4 filesystem being mounted at /230/file0 supports timestamps until 2038 (0x7fffffff)
+[   52.960196] loop5: detected capacity change from 0 to 2048
+[   52.967142] loop2: detected capacity change from 0 to 128
+[   52.985586] loop3: detected capacity change from 0 to 256
+[   52.993659] loop0: detected capacity change from 0 to 128
+[   53.001087] loop4: detected capacity change from 0 to 8192
+[   53.007872] loop1: detected capacity change from 0 to 1024
+[   53.045387] loop5: detected capacity change from 0 to 512
+[   53.046791] loop6: detected capacity change from 0 to 4096
+[   53.050771] loop3: detected capacity change from 0 to 2048
+[   53.055859] loop0: detected capacity change from 0 to 2048
+[   53.059814] loop1: detected capacity change from 0 to 1024
+[   53.078033] loop2: detected capacity change from 0 to 128
+[   53.106545] loop0: detected capacity change from 0 to 512
+[   53.126512] loop3: detected capacity change from 0 to 512
+[   53.152212] loop5: detected capacity change from 0 to 2048
+[   53.156722] loop4: detected capacity change from 0 to 128
+[   53.159364] loop6: detected capacity change from 0 to 2048
+[   53.163221] loop2: detected capacity change from 0 to 512
+[   53.169372] loop3: detected capacity change from 0 to 512
+[   53.170933] loop0: detected capacity change from 0 to 256
+[   53.194342] loop4: detected capacity change from 0 to 512
+[   53.207195] loop0: detected capacity change from 0 to 128
+[   53.212564] loop5: detected capacity change from 0 to 256
+[   53.249345] loop0: detected capacity change from 0 to 256
+[   53.301199] loop2: detected capacity change from 0 to 8192
+[   53.323475] loop4: detected capacity change from 0 to 8192
+[   53.324807] loop1: detected capacity change from 0 to 32768
+[   53.329637] loop0: detected capacity change from 0 to 512
+[   53.348205] loop3: detected capacity change from 0 to 8192
+[   53.381666] loop5: detected capacity change from 0 to 512
+[   53.401631] loop7: detected capacity change from 0 to 128
+[   53.428218] loop6: detected capacity change from 0 to 2048
+[   53.428676] loop2: detected capacity change from 0 to 512
+[   53.501893] loop0: detected capacity change from 0 to 128
+[   53.517023] loop5: detected capacity change from 0 to 2048
+[   53.560875] loop2: detected capacity change from 0 to 128
+[   53.571030] loop1: detected capacity change from 0 to 256
+[   53.636847] loop0: detected capacity change from 0 to 512
+[   53.646557] loop1: detected capacity change from 0 to 512
+[   53.671415] loop6: detected capacity change from 0 to 512
+[   53.675412] loop4: detected capacity change from 0 to 2048
+[   53.689714] loop2: detected capacity change from 0 to 2048
+[   53.738840] loop3: detected capacity change from 0 to 512
+[   53.797749] loop7: detected capacity change from 0 to 512
+[   53.833162] loop4: detected capacity change from 0 to 512
+[   53.912225] loop1: detected capacity change from 0 to 2048
+[   54.085748] loop4: detected capacity change from 0 to 512
+[   54.093053] FAT-fs (loop4): Unrecognized mount option "ÿR™)1º¸a†œ™ßÛNEÊk#NmÃ…‡súíÅ1/zÈò" or missing value
+[   54.153598] loop2: detected capacity change from 0 to 2048
+[   54.160259] loop5: detected capacity change from 0 to 32768
+[   54.181660] loop6: detected capacity change from 0 to 32768
+[   54.289588] loop1: detected capacity change from 0 to 128
+[   54.308934] loop0: detected capacity change from 0 to 32768
+[   54.326880] loop2: detected capacity change from 0 to 512
+[   54.375884] loop6: detected capacity change from 0 to 128
+[   54.538827] loop2: detected capacity change from 0 to 2048
+[   54.599304] loop0: detected capacity change from 0 to 512
+[   54.622225] loop5: detected capacity change from 0 to 128
+[   54.648174] loop7: detected capacity change from 0 to 65536
+[   54.670287] loop1: detected capacity change from 0 to 4096
+[   54.771358] loop5: detected capacity change from 0 to 2048
+[   54.776212] loop6: detected capacity change from 0 to 8192
+[   54.790225]  loop5: p1 p2 p3
+[   54.822690] loop0: detected capacity change from 0 to 512
+[   54.915752] loop6: detected capacity change from 0 to 512
+[   55.069786] loop0: detected capacity change from 0 to 1156
+[   55.082257] loop1: detected capacity change from 0 to 2048
+[   55.166509] loop7: detected capacity change from 0 to 2048
+[   55.167579] loop6: detected capacity change from 0 to 512
+[   55.224623] loop2: detected capacity change from 0 to 1024
+[   55.260987] EXT4-fs warning (device loop2): read_mmp_block:106: Error -117 while reading MMP block 64
+[   55.829339] Can not set IPV6_FL_F_REFLECT if flowlabel_consistency sysctl is enable
+[   56.208630] Zero length message leads to an empty skb
+[   56.319406] loop7: detected capacity change from 0 to 32768
+[   56.326482]  loop7: p1 p3 < p5 p6 >
+[   56.408681]  loop7: p1 p3 < p5 p6 >
+[   56.982249] loop7: detected capacity change from 0 to 512
+[   57.241469] loop2: detected capacity change from 0 to 1024
+[   57.429637] tmpfs: Bad value for 'huge'
+[   58.015914] audit: type=1400 audit(1753340812.889:24): avc:  denied  { name_bind } for  pid=8217 comm="syz.1.2139" src=20003 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:port_t:s0 tclass=icmp_socket permissive=1
+[   58.019898] audit: type=1400 audit(1753340812.890:25): avc:  denied  { node_bind } for  pid=8217 comm="syz.1.2139" saddr=::1 src=20003 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:node_t:s0 tclass=icmp_socket permissive=1
+[   58.233648] loop4: detected capacity change from 0 to 128
+[   58.247900] FAT-fs (loop4): Unrecognized mount option "subj_user=msdos" or missing value
+[   58.349372] loop6: detected capacity change from 0 to 2048
+[   59.111403] loop0: detected capacity change from 0 to 512
+[   59.165024] ext4 filesystem being mounted at /281/file0 supports timestamps until 2038 (0x7fffffff)
+[   59.300200] syz.4.2222: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[   59.326302] loop3: detected capacity change from 0 to 128
+[   59.327896] EXT4-fs: Ignoring removed i_version option
+[   59.361098] EXT4-fs: test_dummy_encryption option not supported
+[   59.727791] audit: type=1326 audit(1753340814.601:26): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=8432 comm="syz.3.2244" exe="/syz-executor" sig=0 arch=c000003e syscall=202 compat=0 ip=0x7f078b5ae72d code=0x7ffc0000
+[   59.731528] audit: type=1326 audit(1753340814.603:27): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=8432 comm="syz.3.2244" exe="/syz-executor" sig=0 arch=c000003e syscall=280 compat=0 ip=0x7f078b5ae72d code=0x7ffc0000
+[   59.741615] audit: type=1326 audit(1753340814.603:28): auid=0 uid=0 gid=0 ses=3 subj=system_u:system_r:kernel_t:s0 pid=8432 comm="syz.3.2244" exe="/syz-executor" sig=0 arch=c000003e syscall=202 compat=0 ip=0x7f078b5ae72d code=0x7ffc0000
+[   59.766302] loop7: detected capacity change from 0 to 1024
+[   59.785181] EXT4-fs (loop7): ext4_check_descriptors: Checksum for group 0 failed (6940!=20869)
+[   59.833344] EXT4-fs (loop7): orphan cleanup on readonly fs
+[   59.853177] EXT4-fs error (device loop7): ext4_orphan_get:1418: comm syz.7.2245: bad orphan inode 65537
+[   59.887043] loop4: detected capacity change from 0 to 512
+[   59.922574] pci 0000:00:02.0: vgaarb: changed VGA decodes: olddecodes=io+mem,decodes=io+mem:owns=io+mem
+[   59.936954] ext4 filesystem being mounted at /254/file0 supports timestamps until 2038 (0x7fffffff)
+[   59.990078] EXT4-fs error (device loop4): ext4_lookup:1835: inode #12: comm syz.4.2249: iget: bad extended attribute block 150994944
+[   60.137994] loop5: detected capacity change from 0 to 2048
+[   60.211082] BUG: unable to handle page fault for address: fffffbfff6d46000
+[   60.212603] #PF: supervisor read access in kernel mode
+[   60.213911] #PF: error_code(0x0000) - not-present page
+[   60.215294] PGD 6dfd0067 P4D 6dfd0067 PUD 6dfcc067 PMD 6df8a067 PTE 0
+[   60.216588] Oops: 0000 [#1] PREEMPT SMP KASAN NOPTI
+[   60.217854] CPU: 1 PID: 8481 Comm: syz.3.2264 Not tainted 6.3.0-rc6 #1
+[   60.219323] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+[   60.221053] RIP: 0010:arch_adjust_kprobe_addr+0x2b/0x190
+[   60.221916] Code: 0f 1f 00 41 56 41 55 49 89 d5 41 54 49 89 fc 55 53 48 89 f3 e8 b6 ba 31 00 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 <0f> b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 14
+[   60.225475] RSP: 0018:ffff8880306bfa58 EFLAGS: 00010a06
+[   60.226780] RAX: dffffc0000000000 RBX: 0000000048bd0000 RCX: 0000000000080000
+[   60.227947] RDX: 1ffffffff6d46000 RSI: ffff88800d2c4300 RDI: 0000000000000002
+[   60.229053] RBP: 1ffff110060d7f51 R08: 0000000000000004 R09: ffffffffb5aeee56
+[   60.230166] R10: 00000000000a9d56 R11: 0000000000032001 R12: ffffffffb6a30000
+[   60.231548] R13: ffff8880306bfb58 R14: ffff8880306bfb58 R15: ffffed100090d6f3
+[   60.232866] FS:  00007f0789bf0700(0000) GS:ffff88806d300000(0000) knlGS:0000000000000000
+[   60.234261] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   60.235304] CR2: fffffbfff6d46000 CR3: 000000002ca86000 CR4: 0000000000750ee0
+[   60.236696] PKRU: 80000000
+[   60.237213] Call Trace:
+[   60.237643]  <TASK>
+[   60.238098]  _kprobe_addr+0x11b/0x150
+[   60.238828]  ? __pfx__kprobe_addr+0x10/0x10
+[   60.239582]  ? kmem_cache_alloc+0xe2/0x260
+[   60.240273]  register_kretprobe+0xe8/0x8f0
+[   60.240967]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[   60.241732]  ? __set_print_fmt+0x813/0x980
+[   60.242067] loop4: detected capacity change from 0 to 2048
+[   60.242410]  ? __pfx_register_kretprobe+0x10/0x10
+[   60.244370]  ? kasan_set_track+0x25/0x30
+[   60.245051]  ? __kasan_kmalloc+0x7f/0x90
+[   60.245697]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[   60.246633]  __register_trace_kprobe+0x23a/0x2d0
+[   60.247586]  ? __pfx_kretprobe_dispatcher+0x10/0x10
+[   60.248596]  create_local_trace_kprobe+0x1e7/0x350
+[   60.249595]  perf_kprobe_init+0x119/0x200
+[   60.250322]  perf_kprobe_event_init+0xfc/0x1d0
+[   60.251081]  perf_try_init_event+0x12d/0x570
+[   60.251781]  perf_event_alloc+0x1585/0x36d0
+[   60.252492]  ? alloc_fd+0x432/0x600
+[   60.253112]  __do_sys_perf_event_open+0x45c/0x2190
+[   60.254100]  ? __pfx___do_sys_perf_event_open+0x10/0x10
+[   60.254983]  ? 0xffffffffff600000
+[   60.255548]  ? write_comp_data+0x2a/0x90
+[   60.256222]  ? fpregs_assert_state_consistent+0xbd/0xe0
+[   60.257448]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[   60.258468]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[   60.259260]  do_syscall_64+0x3c/0x90
+[   60.259867]  entry_SYSCALL_64_after_hwframe+0x72/0xdc
+[   60.260711] RIP: 0033:0x7f078b5ae72d
+[   60.261308] Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+[   60.264102] RSP: 002b:00007f0789befba8 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+[   60.265415] RAX: ffffffffffffffda RBX: 00007f078b7cefa0 RCX: 00007f078b5ae72d
+[   60.266659] RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000200000000100
+[   60.267871] RBP: 00007f078b633bc0 R08: 0000000000000001 R09: 0000000000000000
+[   60.269084] R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+[   60.270297] R13: 00007f078b7cefac R14: 00007f078b7cf038 R15: 00007f0789befd40
+[   60.271532]  </TASK>
+[   60.271945] Modules linked in:
+[   60.272507] CR2: fffffbfff6d46000
+[   60.273112] ---[ end trace 0000000000000000 ]---
+[   60.273925] RIP: 0010:arch_adjust_kprobe_addr+0x2b/0x190
+[   60.274893] Code: 0f 1f 00 41 56 41 55 49 89 d5 41 54 49 89 fc 55 53 48 89 f3 e8 b6 ba 31 00 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 <0f> b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 14
+[   60.277993] RSP: 0018:ffff8880306bfa58 EFLAGS: 00010a06
+[   60.278919] RAX: dffffc0000000000 RBX: 0000000048bd0000 RCX: 0000000000080000
+[   60.280133] RDX: 1ffffffff6d46000 RSI: ffff88800d2c4300 RDI: 0000000000000002
+[   60.281343] RBP: 1ffff110060d7f51 R08: 0000000000000004 R09: ffffffffb5aeee56
+[   60.282558] R10: 00000000000a9d56 R11: 0000000000032001 R12: ffffffffb6a30000
+[   60.283796] R13: ffff8880306bfb58 R14: ffff8880306bfb58 R15: ffffed100090d6f3
+[   60.285020] FS:  00007f0789bf0700(0000) GS:ffff88806d300000(0000) knlGS:0000000000000000
+[   60.286409] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   60.287413] CR2: fffffbfff6d46000 CR3: 000000002ca86000 CR4: 0000000000750ee0
+[   60.288626] PKRU: 80000000
+[   60.289125] note: syz.3.2264[8481] exited with irqs disabled
+[   60.312859] ext4 filesystem being mounted at /255/file0 supports timestamps until 2038 (0x7fffffff)
+
+VM DIAGNOSIS:
+15:06:22  Registers:
+info registers vcpu 0
+RAX=0000000000000ebe RBX=00000000000026fe RCX=0000000000049263 RDX=0000000000000000
+RSI=0000000000002663 RDI=ffff88800d0f3390 RBP=ffff88806d209c38 RSP=ffff88806d209bb0
+R8 =0000000000000000 R9 =ffff88800d0f339c R10=0000000000000009 R11=000000000000009b
+R12=ffff88800d0f32c0 R13=0000000000000000 R14=ffff88800d0f3300 R15=0000000e053bf800
+RIP=ffffffffb1063dc1 RFL=00000046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007f03b6694700 ffffffff 00c00000
+GS =0000 ffff88806d200000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe6b6fad8000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe6b6fad6000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007f03ae373000 CR3=00000000160f6000 CR4=00750ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=000000000000000000000000000000ff XMM01=25252525252525252525252525252525
+XMM02=00007f03b824731800007f03b82472f0 XMM03=00000000000000000000000000000000
+XMM04=000000000000000000000000000000ff XMM05=00007f03b82472f800007f03b8247340
+XMM06=00007f03b824733800007f03b8247330 XMM07=00007f03b824732800007f03b8247320
+XMM08=00000000000000000000000000000000 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000
+info registers vcpu 1
+RAX=0000000000000069 RBX=0000000000000000 RCX=0000000000000000 RDX=00000000000003f8
+RSI=ffff88800d2c4300 RDI=ffffffffb68b3c48 RBP=ffffffffb68b3c40 RSP=ffff8880306bf2e8
+R8 =0000000000000001 R9 =ffffed1000d2901f R10=ffff8880069480f7 R11=ffffed1000d2901e
+R12=0000000000000069 R13=0000000000000007 R14=0000000000000000 R15=0000000000000010
+RIP=ffffffffb214ed0d RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007f0789bf0700 ffffffff 00c00000
+GS =0000 ffff88806d300000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe0097273000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0097271000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=fffffbfff6d46000 CR3=000000002ca86000 CR4=00750ee0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000000000000000000000000000 XMM01=00000000000000000000000000000000
+XMM02=00007f078b7a331800007f078b7a32f0 XMM03=00007f078b7a332800007f078b7a3320
+XMM04=00007f078c305a4000007f078b7a32e0 XMM05=00007f078b7a32f800007f078b7a3340
+XMM06=00007f078b7a333800007f078b7a3330 XMM07=00007f078b7a332800007f078b7a3320
+XMM08=000000000000000000524f5252450040 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

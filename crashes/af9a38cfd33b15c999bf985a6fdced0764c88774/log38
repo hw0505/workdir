@@ -1,0 +1,1 @@
+qemu-system-x86_64: -hda /home/hw/image/bullseye.img: machine type does not support if=ide,bus=0,unit=0

@@ -1,0 +1,6 @@
+# {Threaded:false Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}
+capset(&(0x7f00000001c0)={0x19980330}, 0x0)
+r0 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+ptrace(0x10, r0)
+syz_pidfd_open(r0, 0x0)
+capget(&(0x7f0000000000)={0x20071026, r0}, &(0x7f0000000040)={0x40, 0x7d1, 0x8, 0x7ff, 0x2, 0x5})

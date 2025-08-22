@@ -1,0 +1,365 @@
+Extracting prog: 4m34.405076448s
+Minimizing prog: 2m11.296239665s
+Simplifying prog options: 0s
+Extracting C: 1m29.726127594s
+Simplifying C: 15m15.663956218s
+
+
+extracting reproducer from 5 programs
+first checking the prog from the crash report
+single: executing 1 programs separately with timeout 30s
+testing program (duration=30s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program did not crash
+program did not crash
+single: failed to extract reproducer
+bisect: bisecting 5 programs with base timeout 30s
+testing program (duration=31s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): [30, 15, 3, 5, 1]
+detailed listing:
+executing program 3:
+r0 = socket$nl_generic(0x10, 0x3, 0x10)
+r1 = syz_genetlink_get_family_id$team(&(0x7f0000000040), 0xffffffffffffffff)
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000080)={'team0\x00', <r2=>0x0})
+ioctl$sock_ipv6_tunnel_SIOCGET6RD(0xffffffffffffffff, 0x89f8, &(0x7f0000000200)={'ip_vti0\x00', &(0x7f00000000c0)={'ip_vti0\x00', <r3=>0x0, 0x20, 0x80, 0x9, 0x1, {{0x42, 0x4, 0x1, 0x3f, 0x108, 0x64, 0x0, 0xf6, 0x4, 0x0, @initdev={0xac, 0x1e, 0x1, 0x0}, @broadcast, {[@cipso={0x86, 0x48, 0x0, [{0x1, 0x4, "46a6"}, {0x2592062747d62dd9, 0x9, "897998e608e12b"}, {0x0, 0xf, "a0f396279fcf5e9f302eb71946"}, {0x0, 0xc, "f91b42fb09772c0d4264"}, {0x4, 0x6, "0452a37a"}, {0x0, 0x7, "db5c1e1bb9"}, {0x1, 0x6, "fa64a08f"}, {0x0, 0x7, "d664237e5f"}]}, @cipso={0x86, 0x17, 0x3, [{0x5, 0x2}, {0x0, 0x5, "4f9a7a"}, {0x2, 0x6, "d3be0260"}, {0x6, 0x4, "7c88"}]}, @timestamp_prespec={0x44, 0xc, 0xb0, 0x3, 0x5, [{@multicast1, 0x5c}]}, @timestamp_prespec={0x44, 0xc, 0xd6, 0x3, 0x8, [{@multicast1, 0x3}]}, @cipso={0x86, 0x9, 0x1, [{0x2, 0x3, "e9"}]}, @lsrr={0x83, 0xb, 0x3f, [@multicast1, @local]}, @timestamp_addr={0x44, 0x1c, 0x17, 0x1, 0x9, [{@private=0xa010100, 0x9}, {@multicast1, 0x4b9}, {@private=0xa010101, 0xf}]}, @cipso={0x86, 0x35, 0xfffffffffffffffc, [{0x5, 0xc, "3e726781adc0b23a0152"}, {0x5, 0x9, "40802ab5f39869"}, {0x6, 0xa, "7385d3f0b8c482cd"}, {0x6, 0x10, "a4411de643a2c445d0e32d3b8334"}]}, @cipso={0x86, 0x18, 0x2, [{0x5, 0x12, "78c2e35480b28821c95a5c4d9d4a48da"}]}]}}}}})
+ioctl$sock_ipv4_tunnel_SIOCDELTUNNEL(0xffffffffffffffff, 0x89f2, &(0x7f0000000340)={'gretap0\x00', &(0x7f0000000240)={'erspan0\x00', <r4=>0x0, 0x20, 0x0, 0x0, 0xeb00, {{0x38, 0x4, 0x0, 0x9, 0xe0, 0x64, 0x0, 0x5, 0x4, 0x0, @empty, @private=0xa010100, {[@generic={0x86, 0xe, "d44dc31a4db526fe513f5b88"}, @timestamp_prespec={0x44, 0xc, 0xe2, 0x3, 0x5, [{@rand_addr=0x64010102, 0x9}]}, @ra={0x94, 0x4, 0x1}, @end, @timestamp_prespec={0x44, 0x1c, 0xc4, 0x3, 0x5, [{@multicast2, 0x4}, {@multicast1, 0x400}, {@loopback, 0x6}]}, @timestamp_addr={0x44, 0x14, 0xc1, 0x1, 0x5, [{@loopback, 0x2}, {@remote, 0x4}]}, @timestamp_addr={0x44, 0x3c, 0x5a, 0x1, 0x0, [{@multicast1, 0x1}, {@remote, 0xfffffff3}, {@dev={0xac, 0x14, 0x14, 0x1c}, 0xcb}, {@remote, 0x3ff}, {@local, 0xcf5}, {@initdev={0xac, 0x1e, 0x0, 0x0}, 0x7}, {@multicast2, 0x3}]}, @end, @cipso={0x86, 0x3d, 0x3, [{0x1, 0x9, "49eb1d788e42e4"}, {0x0, 0x4, '\r='}, {0x0, 0x12, "d8c52e9dc407f55edf1371d46528afda"}, {0x4, 0xa, "a25dfa1098c5ac0d"}, {0x0, 0xe, "805e5854e14c3b06ee4c67a0"}]}]}}}}})
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000380)={'team0\x00', <r5=>0x0})
+ioctl$ifreq_SIOCGIFINDEX_batadv_mesh(0xffffffffffffffff, 0x8933, &(0x7f00000003c0)={'batadv0\x00', <r6=>0x0})
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000400)={'team0\x00', <r7=>0x0})
+getpeername$packet(0xffffffffffffffff, &(0x7f0000000440)={0x11, 0x0, <r8=>0x0, 0x1, 0x0, 0x6, @local}, &(0x7f0000000480)=0x14)
+ioctl$sock_ipv4_tunnel_SIOCGETTUNNEL(0xffffffffffffffff, 0x89f0, &(0x7f0000000540)={'sit0\x00', &(0x7f00000004c0)={'erspan0\x00', <r9=>0x0, 0x1, 0x0, 0xfff, 0x5, {{0xf, 0x4, 0x3, 0x2, 0x3c, 0x66, 0x0, 0x80, 0x4, 0x0, @loopback, @multicast1, {[@lsrr={0x83, 0x27, 0x8c, [@empty, @multicast1, @initdev={0xac, 0x1e, 0x1, 0x0}, @multicast2, @empty, @local, @dev={0xac, 0x14, 0x14, 0x1c}, @broadcast, @rand_addr=0x64010100]}, @noop]}}}}})
+getsockopt$inet6_mreq(0xffffffffffffffff, 0x29, 0xf, &(0x7f0000000580)={@private1, <r10=>0x0}, &(0x7f00000005c0)=0x14)
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000600)={'team0\x00', <r11=>0x0})
+getsockopt$inet6_mreq(0xffffffffffffffff, 0x29, 0x1c, &(0x7f0000000640)={@ipv4={""/10, ""/2, @broadcast}, <r12=>0x0}, &(0x7f0000000680)=0x14)
+ioctl$ifreq_SIOCGIFINDEX_batadv_mesh(0xffffffffffffffff, 0x8933, &(0x7f00000006c0)={'batadv0\x00', <r13=>0x0})
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000700)={'team0\x00', <r14=>0x0})
+ioctl$ifreq_SIOCGIFINDEX_team(0xffffffffffffffff, 0x8933, &(0x7f0000000740)={'team0\x00', <r15=>0x0})
+ioctl$sock_ipv4_tunnel_SIOCCHGTUNNEL(0xffffffffffffffff, 0x89f3, &(0x7f0000000880)={'tunl0\x00', &(0x7f0000000780)={'syztnl2\x00', <r16=>0x0, 0x40, 0x80, 0x4, 0x9, {{0x30, 0x4, 0x1, 0x6, 0xc0, 0x65, 0x0, 0x1, 0x29, 0x0, @rand_addr=0x64010101, @local, {[@timestamp_addr={0x44, 0x24, 0x99, 0x1, 0x3, [{@local, 0x4}, {@rand_addr=0x64010102, 0x9}, {@local, 0x5f61}, {@multicast2, 0x47}]}, @end, @cipso={0x86, 0x20, 0xffffffffffffffff, [{0x7, 0x11, "a48fe6101af8e74c54baae9f935422"}, {0x5, 0x9, "866dde97b6e324"}]}, @ssrr={0x89, 0x27, 0xc0, [@broadcast, @initdev={0xac, 0x1e, 0x0, 0x0}, @broadcast, @private=0xa010101, @empty, @loopback, @local, @multicast1, @remote]}, @noop, @timestamp={0x44, 0x1c, 0x23, 0x0, 0x6, [0x80, 0x7, 0xfffffffd, 0x9, 0x400000, 0x2]}, @generic={0x83, 0x7, "a6411c6de0"}, @ssrr={0x89, 0x1b, 0x16, [@remote, @multicast1, @private=0xa010102, @multicast2, @rand_addr=0x64010102, @empty]}, @end]}}}}})
+ioctl$sock_ipv6_tunnel_SIOCGETTUNNEL(0xffffffffffffffff, 0x89f0, &(0x7f0000000940)={'ip6tnl0\x00', &(0x7f00000008c0)={'syztnl0\x00', <r17=>0x0, 0x4, 0x8, 0x2, 0xfffffffe, 0xa, @private0={0xfc, 0x0, '\x00', 0x1}, @private2={0xfc, 0x2, '\x00', 0x1}, 0x40, 0x40, 0xffff9a0b, 0x5}})
+sendmsg$TEAM_CMD_OPTIONS_SET(r0, &(0x7f0000001080)={&(0x7f0000000000)={0x10, 0x0, 0x0, 0x4}, 0xc, &(0x7f0000001040)={&(0x7f0000000980)={0x6b4, r1, 0x800, 0x70bd2c, 0x25dfdbfc, {}, [{{0x8, 0x1, r2}, {0x1a4, 0x2, 0x0, 0x1, [{0x3c, 0x1, @enabled={{{0x24}, {0x5}, {0x4}}, {0x8, 0x6, r3}}}, {0x38, 0x1, @notify_peers_count={{0x24}, {0x5}, {0x8, 0x4, 0x5}}}, {0x44, 0x1, @name={{0x24}, {0x5}, {0x11, 0x4, 'activebackup\x00'}}}, {0x3c, 0x1, @enabled={{{0x24}, {0x5}, {0x4}}, {0x8, 0x6, r4}}}, {0x3c, 0x1, @name={{0x24}, {0x5}, {0xb, 0x4, 'random\x00'}}}, {0x38, 0x1, @notify_peers_interval={{0x24}, {0x5}, {0x8, 0x4, 0x1}}}, {0x38, 0x1, @notify_peers_count={{0x24}, {0x5}, {0x8}}}]}}, {{0x8, 0x1, r5}, {0xf8, 0x2, 0x0, 0x1, [{0x38, 0x1, @notify_peers_interval={{0x24}, {0x5}, {0x8, 0x4, 0x1}}}, {0x3c, 0x1, @user_linkup={{{0x24}, {0x5}, {0x4}}, {0x8, 0x6, r6}}}, {0x40, 0x1, @lb_hash_stats={{{0x24}, {0x5}, {0x8, 0x4, 0x4}}, {0x8}}}, {0x40, 0x1, @lb_hash_stats={{{0x24}, {0x5}, {0x8, 0x4, 0x8}}, {0x8}}}]}}, {{0x8, 0x1, r7}, {0x1e8, 0x2, 0x0, 0x1, [{0x40, 0x1, @queue_id={{{0x24}, {0x5}, {0x8, 0x4, 0x9}}, {0x8, 0x6, r8}}}, {0x38, 0x1, @mcast_rejoin_count={{0x24}, {0x5}, {0x8, 0x4, 0x2}}}, {0x38, 0x1, @notify_peers_count={{0x24}, {0x5}, {0x8, 0x4, 0x200}}}, {0x40, 0x1, @lb_hash_stats={{{0x24}, {0x5}, {0x8, 0x4, 0xe}}, {0x8}}}, {0x3c, 0x1, @user_linkup={{{0x24}, {0x5}, {0x4}}, {0x8, 0x6, r9}}}, {0x40, 0x1, @queue_id={{{0x24}, {0x5}, {0x8}}, {0x8, 0x6, r10}}}, {0x38, 0x1, @mcast_rejoin_interval={{0x24}, {0x5}, {0x8, 0x4, 0x3}}}, {0x40, 0x1, @priority={{{0x24}, {0x5}, {0x8, 0x4, 0x1}}, {0x8}}}]}}, {{0x8}, {0x3c, 0x2, 0x0, 0x1, [{0x38, 0x1, @activeport={{0x24}, {0x5}, {0x8, 0x4, r11}}}]}}, {{0x8, 0x1, r12}, {0xb4, 0x2, 0x0, 0x1, [{0x40, 0x1, @priority={{{0x24}, {0x5}, {0x8, 0x4, 0xfffffff9}}, {0x8, 0x6, r13}}}, {0x38, 0x1, @notify_peers_count={{0x24}, {0x5}, {0x8}}}, {0x38, 0x1, @mcast_rejoin_count={{0x24}, {0x5}, {0x8, 0x4, 0x83}}}]}}, {{0x8, 0x1, r14}, {0xfc, 0x2, 0x0, 0x1, [{0x3c, 0x1, @lb_tx_method={{0x24}, {0x5}, {0x9, 0x4, 'hash\x00'}}}, {0x40, 0x1, @queue_id={{{0x24}, {0x5}, {0x8, 0x4, 0x8}}, {0x8, 0x6, r15}}}, {0x3c, 0x1, @enabled={{{0x24}, {0x5}, {0x4}}, {0x8, 0x6, r16}}}, {0x40, 0x1, @priority={{{0x24}, {0x5}, {0x8}}, {0x8, 0x6, r17}}}]}}]}, 0x6b4}, 0x1, 0x0, 0x0, 0x4080}, 0x48000)
+r18 = fsmount(0xffffffffffffffff, 0x0, 0xf4)
+ioctl$VT_GETMODE(r18, 0x5601, &(0x7f00000010c0))
+r19 = syz_genetlink_get_family_id$ethtool(&(0x7f0000001140), r0)
+ioctl$sock_ipv4_tunnel_SIOCDELTUNNEL(r18, 0x89f2, &(0x7f0000001280)={'syztnl2\x00', &(0x7f0000001180)={'ip_vti0\x00', <r20=>r14, 0x20, 0x7, 0x3, 0xfffff848, {{0x2d, 0x4, 0x3, 0x26, 0xb4, 0x68, 0x0, 0x1, 0x2f, 0x0, @multicast2, @multicast2, {[@ssrr={0x89, 0xb, 0xeb, [@rand_addr=0x64010102, @loopback]}, @noop, @timestamp_prespec={0x44, 0x1c, 0xe, 0x3, 0x7, [{@remote, 0xfd4}, {@empty}, {@remote}]}, @end, @timestamp_prespec={0x44, 0x1c, 0x46, 0x3, 0x7, [{@empty, 0x3}, {@remote, 0xfffff000}, {@multicast2, 0xd097}]}, @generic={0x86, 0xa, "ce26594b4e08959b"}, @timestamp_prespec={0x44, 0x2c, 0xce, 0x3, 0x4, [{@broadcast, 0x7}, {@broadcast, 0x9}, {@broadcast, 0x1}, {@rand_addr=0x64010101, 0xffffffff}, {@empty, 0x6}]}, @timestamp_prespec={0x44, 0x24, 0x12, 0x3, 0xb, [{@broadcast, 0xa3dc}, {@empty, 0x200}, {@remote, 0x8}, {@remote, 0x7}]}]}}}}})
+sendmsg$ETHTOOL_MSG_LINKINFO_GET(r0, &(0x7f0000001380)={&(0x7f0000001100)={0x10, 0x0, 0x0, 0x800880}, 0xc, &(0x7f0000001340)={&(0x7f00000012c0)={0x70, r19, 0x20, 0x70bd26, 0x25dfdbfc, {}, [@HEADER={0x30, 0x1, 0x0, 0x1, [@ETHTOOL_A_HEADER_DEV_NAME={0x14, 0x2, 'veth0_vlan\x00'}, @ETHTOOL_A_HEADER_FLAGS={0x8, 0x3, 0x1}, @ETHTOOL_A_HEADER_DEV_INDEX={0x8, 0x1, r13}, @ETHTOOL_A_HEADER_DEV_INDEX={0x8, 0x1, r6}]}, @HEADER={0xc, 0x1, 0x0, 0x1, [@ETHTOOL_A_HEADER_DEV_INDEX={0x8, 0x1, r20}]}, @HEADER={0x20, 0x1, 0x0, 0x1, [@ETHTOOL_A_HEADER_FLAGS={0x8, 0x3, 0x2}, @ETHTOOL_A_HEADER_DEV_NAME={0x14, 0x2, 'batadv0\x00'}]}]}, 0x70}, 0x1, 0x0, 0x0, 0x20008880}, 0x40)
+mknodat(r18, &(0x7f00000013c0)='./file0\x00', 0x200, 0x2)
+sendmsg$BATADV_CMD_SET_VLAN(r18, &(0x7f00000014c0)={&(0x7f0000001400)={0x10, 0x0, 0x0, 0x200000}, 0xc, &(0x7f0000001480)={&(0x7f0000001440)={0x30, 0x0, 0x800, 0x70bd26, 0x25dfdbfc, {}, [@BATADV_ATTR_ORIG_ADDRESS={0xa, 0x9, @broadcast}, @BATADV_ATTR_MULTICAST_FORCEFLOOD_ENABLED={0x5, 0x37, 0x1}, @BATADV_ATTR_AGGREGATED_OGMS_ENABLED={0x5}]}, 0x30}, 0x1, 0x0, 0x0, 0xc080}, 0x20000000)
+getsockopt$netlink(r0, 0x10e, 0x4, &(0x7f0000001500)=""/199, &(0x7f0000001600)=0xc7)
+r21 = syz_genetlink_get_family_id$tipc(&(0x7f0000001680), r18)
+sendmsg$TIPC_CMD_GET_BEARER_NAMES(r18, &(0x7f0000001740)={&(0x7f0000001640)={0x10, 0x0, 0x0, 0x200}, 0xc, &(0x7f0000001700)={&(0x7f00000016c0)={0x1c, r21, 0x1, 0x70bd25, 0x25dfdbfb, {}, ["", ""]}, 0x1c}, 0x1, 0x0, 0x0, 0x8044}, 0x4000001)
+close(r18)
+executing program 3:
+r0 = socket$nl_generic(0x10, 0x3, 0x10)
+ioctl$LOOP_SET_STATUS(0xffffffffffffffff, 0x4c02, &(0x7f0000000180)={0x0, {}, 0x0, {}, 0x426147c6, 0x6, 0x1e, 0x8, "15df7c82b9cd70136eab31b8a30c8a14f5e7fc5020e16c309d032f9f26b4f63b95d1a1a748be4d8fcf6bbfea7bca224ebc00d51188bb6f7a8c12aedb4fa939f9", "169cd382d00261ec1af63fb3689d79d1989bd987d77b24dead95adb5e3ea2a0d", [0xfffffffffffffff1, 0x6]})
+r1 = socket$packet(0x11, 0x2, 0x300)
+setsockopt$packet_fanout(r1, 0x107, 0x12, &(0x7f0000000080)={0x0, 0xa002}, 0x4)
+syz_emit_ethernet(0x6a, &(0x7f00000001c0)=ANY=[@ANYBLOB="bbbbbbbbbbbb000000000000810030000800452f0014"], 0x0)
+r2 = io_uring_setup(0x29eb, &(0x7f0000000080)={0x0, 0x2138, 0x0, 0x0, 0x207})
+getgroups(0x0, 0x0)
+r3 = socket$nl_sock_diag(0x10, 0x3, 0x4)
+getsockopt$netlink(r3, 0x10e, 0xb, 0x0, &(0x7f0000000180)=0x300)
+ioctl$FIONCLEX(r3, 0x5450)
+io_uring_register$IORING_REGISTER_SYNC_CANCEL(r2, 0x18, &(0x7f0000000100)={0x40, r2, 0x2, {0x5, 0x3ff}}, 0x1)
+setsockopt$SO_TIMESTAMP(r0, 0x1, 0x3f, &(0x7f0000000140)=0x4, 0x4)
+syz_genetlink_get_family_id$tipc(&(0x7f0000000240), r0)
+ioctl$AUTOFS_DEV_IOCTL_OPENMOUNT(0xffffffffffffffff, 0xc0189374, &(0x7f0000000000)={{0x1, 0x1, 0x18, <r4=>r2, {0xc2}}, './file0\x00'})
+ioctl$sock_SIOCSIFVLAN_DEL_VLAN_CMD(r4, 0x8983, &(0x7f0000000040)={0x1, 'hsr0\x00', {}, 0x1})
+executing program 6:
+r0 = socket$netlink(0x10, 0x3, 0xa)
+sendmsg$NL80211_CMD_CANCEL_REMAIN_ON_CHANNEL(r0, &(0x7f00000001c0)={0x0, 0x0, &(0x7f0000000180)={&(0x7f0000000100)=ANY=[@ANYBLOB='d\x00\x00\x00', @ANYRES16, @ANYBLOB="000828bd7000fcdbdf2538000000080003", @ANYRES32], 0x64}, 0x1, 0x0, 0x0, 0x4}, 0x0)
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0x7f6d}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+executing program 6:
+r0 = syz_open_procfs(0x0, &(0x7f00000000c0)='oom_adj\x00')
+mmap(&(0x7f0000000000/0x1000)=nil, 0x1000, 0x2, 0x31, 0xffffffffffffffff, 0x0)
+io_setup(0x0, &(0x7f0000000000))
+write$P9_RSTAT(r0, 0x0, 0x2b)
+syz_mount_image$ext4(&(0x7f0000000240)='ext3\x00', &(0x7f0000000280)='./mnt\x00', 0x0, &(0x7f00000002c0), 0x0, 0x24d, &(0x7f0000000540)="$eJzs3U1oFGcYB/BnZnebJllC2l4KhbZQemgDIb0VekkvPQRKCKUUSiFFxIuSCDHiLfHkxYOeVXLyEkRPfhwll+BFETz5kYNeBA0ezEnBldnZyGLWr2yyI87vB7O7M+/MPDPM/N+Zy8sGUFrDETEeEZWIGImIWkQk7St8n0/Drdml/tXpiEbjrydJc718Pre53WBELEbErxGxkiaxvxqRttqOz9d+PHvp3/6enWCb9ftrf26cmTx2ceKXwzduPZpMYjzqrbb289hJSYdl1STiy90o9pFIqkUfAe9j6sj5O1nuv4qIH5r5r0Ua+cU7MffZSi1+Pv2mbU8+vvlNL48V2HmNRi17Bi42gNLJ3svrkaSjkb+j1yNNR0fzd/i7lYH0wOzcoZF9s/Mze4vuqYBtuDDUYWE9Yu2PK32XB1/L/8NKnn/g05Xl/++p5XvZ741K0UcD9FKW/5H/F34K+YfSkX8oL/mH8trM/7D8Q+l4/kN5yT+Ul/xDeck/lJf8Q3nJP5RXe/4BgHJp9H34mOEXuzEQGei5ovsfAAAAAAAAAAAAAAAAAABgq6X+1enNaaf22eh7e/u1UxHrv0dEtVP9SvP/iCM+b34OPE2y1V5J8s268t93Xe6gS+cKHn099KDY+te/Lbb+wkzE4tGIGKtWt95/Sev+274v3tFe29NlgS799k+x9Z8vF1t/4nbE1az/GevU/6TxdfO7c/9Tz65fl/UPPutyBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPTMywAAAP//lLJqVg==")
+executing program 3:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program did not crash
+replaying the whole log did not cause a kernel crash
+single: executing 1 programs separately with timeout 1m40s
+testing program (duration=1m40s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+single: successfully extracted reproducer
+found reproducer with 1 syscalls
+minimizing guilty program
+testing program (duration=1m42.574079538s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(0x0, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program did not crash
+extracting C reproducer
+testing compiled C program (duration=1m42.574079538s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+simplifying C reproducer
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:true HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:false HandleSegv:true Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:false HandleSegv:false Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing compiled C program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+testing program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+validation run: crashed=true
+testing program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+validation run: crashed=true
+testing program (duration=1m42.574079538s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false CallComments:true LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): perf_event_open
+detailed listing:
+executing program 0:
+perf_event_open(&(0x7f00000000c0)={0x6, 0x80, 0x5, 0x1, 0x3c, 0x8, 0x0, 0x800, 0x80, 0xb, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x0, 0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x1, 0x0, 0x1, 0x0, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x3, @perf_config_ext={0x0, 0xffffffff86e5a000}, 0xc841, 0x8, 0x401, 0x9, 0x7, 0x2, 0xdc, 0x0, 0x1ff, 0x0, 0x5}, 0x0, 0x0, 0xffffffffffffffff, 0x2)
+
+program crashed: BUG: unable to handle kernel paging request in arch_adjust_kprobe_addr
+validation run: crashed=true
+reproducing took 26m16.702943564s
+repro crashed as (corrupted=false):
+cgroup: Unknown subsys name 'hugetlb'
+cgroup: Unknown subsys name 'rlimit'
+cgroup: Unknown subsys name 'memory'
+Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+2025/08/14 11:51:03 executed programs: 0
+BUG: unable to handle page fault for address: ffffffff86e5a000
+#PF: supervisor read access in kernel mode
+#PF: error_code(0x0000) - not-present page
+PGD 4af3067 P4D 4af3067 PUD 4af4063 PMD c253063 PTE 800ffffff91a5062
+Oops: 0000 [#1] PREEMPT DEBUG_PAGEALLOC KASAN
+CPU: 0 PID: 1219 Comm: syz.2.17 Not tainted 6.3.0-rc6 #2
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc90002ed7a28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: ffff88800aa84b40
+RDX: 0000000000000000 RSI: ffff88800aa84b40 RDI: 0000000000000002
+RBP: ffffc90002ed7a50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffffffff81797467 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc90002ed7b48 R15: ffffc90002ed7ac8
+FS:  00007f6490d0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c9ff005 CR4: 0000000000770ef0
+PKRU: 00000000
+Call Trace:
+ <TASK>
+ ? _vdso_data+0xf80/0xf80
+ _kprobe_addr+0x168/0x200 kernel/kprobes.c:1479
+ ? within_kprobe_blacklist+0x260/0x260 kernel/kprobes.c:1435
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? kasan_poison+0x48/0x90 mm/kasan/shadow.c:150
+ kprobe_on_func_entry kernel/kprobes.c:2169 [inline]
+ register_kretprobe+0xfa/0xa80 kernel/kprobes.c:2187
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __set_print_fmt+0x611/0xb60 kernel/trace/trace_probe.c:920
+ ? register_kprobe+0x11c0/0x11c0 include/linux/list.h:901
+ ? kasan_save_alloc_info+0x27/0x50 mm/kasan/generic.c:510
+ ? ____kasan_kmalloc mm/kasan/common.c:374 [inline]
+ ? __kasan_kmalloc+0xd9/0xf0 mm/kasan/common.c:383
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __register_trace_kprobe+0x285/0x370 kernel/trace/trace_kprobe.c:508
+ ? kretprobe_trace_func+0x9a0/0x9a0 kernel/trace/trace_probe_tmpl.h:268
+ create_local_trace_kprobe+0x206/0x3c0 kernel/trace/trace_kprobe.c:1721
+ perf_kprobe_init+0x147/0x290 kernel/trace/trace_event_perf.c:267
+ perf_kprobe_event_init+0x123/0x250 kernel/events/core.c:10250
+ perf_try_init_event+0x145/0x660 kernel/events/core.c:11572
+ perf_init_event kernel/events/core.c:11636 [inline]
+ perf_event_alloc+0x123e/0x28b0 kernel/events/core.c:11916
+ __do_sys_perf_event_open+0x798/0x2b50 kernel/events/core.c:12423
+ ? perf_event_create_kernel_counter+0x5a0/0x5a0 kernel/events/core.c:12771
+ ? _vdso_data+0xf80/0xf80
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? do_user_addr_fault+0x722/0x1dc0 arch/x86/mm/fault.c:1467
+ __se_sys_perf_event_open kernel/events/core.c:12314 [inline]
+ __x64_sys_perf_event_open+0xca/0x160 kernel/events/core.c:12314
+ ? irqentry_exit+0x37/0x40 kernel/entry/common.c:413
+ ? exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f648ffafcbd
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd7751fc78 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: ffffffffffffffda RBX: 00007f64901d5fa0 RCX: 00007f648ffafcbd
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 00002000000000c0
+RBP: 00007f6490035230 R08: 0000000000000002 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f64901d5fac R14: 00007f64901d5fa0 R15: 0000000000000000
+ </TASK>
+Modules linked in:
+CR2: ffffffff86e5a000
+---[ end trace 0000000000000000 ]---
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc90002ed7a28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: ffff88800aa84b40
+RDX: 0000000000000000 RSI: ffff88800aa84b40 RDI: 0000000000000002
+RBP: ffffc90002ed7a50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffffffff81797467 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc90002ed7b48 R15: ffffc90002ed7ac8
+FS:  00007f6490d0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c9ff005 CR4: 0000000000770ef0
+PKRU: 00000000
+----------------
+Code disassembly (best guess):
+   0:	4c 89 e2             	mov    %r12,%rdx
+   3:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+   a:	fc ff df
+   d:	48 c1 ea 03          	shr    $0x3,%rdx
+  11:	0f b6 14 02          	movzbl (%rdx,%rax,1),%edx
+  15:	4c 89 e0             	mov    %r12,%rax
+  18:	83 e0 07             	and    $0x7,%eax
+  1b:	83 c0 03             	add    $0x3,%eax
+  1e:	38 d0                	cmp    %dl,%al
+  20:	7c 08                	jl     0x2a
+  22:	84 d2                	test   %dl,%dl
+  24:	0f 85 75 01 00 00    	jne    0x19f
+* 2a:	45 8b 2c 24          	mov    (%r12),%r13d <-- trapping instruction
+  2e:	bf 66 0f 1f 00       	mov    $0x1f0f66,%edi
+  33:	44 89 ee             	mov    %r13d,%esi
+  36:	e8 a6 b5 2a 00       	callq  0x2ab5e1
+  3b:	41                   	rex.B
+  3c:	81                   	.byte 0x81
+  3d:	fd                   	std
+  3e:	66                   	data16
+  3f:	0f                   	.byte 0xf
+
+final repro crashed as (corrupted=false):
+cgroup: Unknown subsys name 'hugetlb'
+cgroup: Unknown subsys name 'rlimit'
+cgroup: Unknown subsys name 'memory'
+Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+2025/08/14 11:51:03 executed programs: 0
+BUG: unable to handle page fault for address: ffffffff86e5a000
+#PF: supervisor read access in kernel mode
+#PF: error_code(0x0000) - not-present page
+PGD 4af3067 P4D 4af3067 PUD 4af4063 PMD c253063 PTE 800ffffff91a5062
+Oops: 0000 [#1] PREEMPT DEBUG_PAGEALLOC KASAN
+CPU: 0 PID: 1219 Comm: syz.2.17 Not tainted 6.3.0-rc6 #2
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc90002ed7a28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: ffff88800aa84b40
+RDX: 0000000000000000 RSI: ffff88800aa84b40 RDI: 0000000000000002
+RBP: ffffc90002ed7a50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffffffff81797467 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc90002ed7b48 R15: ffffc90002ed7ac8
+FS:  00007f6490d0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c9ff005 CR4: 0000000000770ef0
+PKRU: 00000000
+Call Trace:
+ <TASK>
+ ? _vdso_data+0xf80/0xf80
+ _kprobe_addr+0x168/0x200 kernel/kprobes.c:1479
+ ? within_kprobe_blacklist+0x260/0x260 kernel/kprobes.c:1435
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? kasan_poison+0x48/0x90 mm/kasan/shadow.c:150
+ kprobe_on_func_entry kernel/kprobes.c:2169 [inline]
+ register_kretprobe+0xfa/0xa80 kernel/kprobes.c:2187
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __set_print_fmt+0x611/0xb60 kernel/trace/trace_probe.c:920
+ ? register_kprobe+0x11c0/0x11c0 include/linux/list.h:901
+ ? kasan_save_alloc_info+0x27/0x50 mm/kasan/generic.c:510
+ ? ____kasan_kmalloc mm/kasan/common.c:374 [inline]
+ ? __kasan_kmalloc+0xd9/0xf0 mm/kasan/common.c:383
+ ? kmalloc include/linux/slab.h:584 [inline]
+ ? traceprobe_set_print_fmt+0x71/0x100 kernel/trace/trace_probe.c:975
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ __register_trace_kprobe+0x285/0x370 kernel/trace/trace_kprobe.c:508
+ ? kretprobe_trace_func+0x9a0/0x9a0 kernel/trace/trace_probe_tmpl.h:268
+ create_local_trace_kprobe+0x206/0x3c0 kernel/trace/trace_kprobe.c:1721
+ perf_kprobe_init+0x147/0x290 kernel/trace/trace_event_perf.c:267
+ perf_kprobe_event_init+0x123/0x250 kernel/events/core.c:10250
+ perf_try_init_event+0x145/0x660 kernel/events/core.c:11572
+ perf_init_event kernel/events/core.c:11636 [inline]
+ perf_event_alloc+0x123e/0x28b0 kernel/events/core.c:11916
+ __do_sys_perf_event_open+0x798/0x2b50 kernel/events/core.c:12423
+ ? perf_event_create_kernel_counter+0x5a0/0x5a0 kernel/events/core.c:12771
+ ? _vdso_data+0xf80/0xf80
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? do_user_addr_fault+0x722/0x1dc0 arch/x86/mm/fault.c:1467
+ __se_sys_perf_event_open kernel/events/core.c:12314 [inline]
+ __x64_sys_perf_event_open+0xca/0x160 kernel/events/core.c:12314
+ ? irqentry_exit+0x37/0x40 kernel/entry/common.c:413
+ ? exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f648ffafcbd
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd7751fc78 EFLAGS: 00000246 ORIG_RAX: 000000000000012a
+RAX: ffffffffffffffda RBX: 00007f64901d5fa0 RCX: 00007f648ffafcbd
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 00002000000000c0
+RBP: 00007f6490035230 R08: 0000000000000002 R09: 0000000000000000
+R10: ffffffffffffffff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f64901d5fac R14: 00007f64901d5fa0 R15: 0000000000000000
+ </TASK>
+Modules linked in:
+CR2: ffffffff86e5a000
+---[ end trace 0000000000000000 ]---
+RIP: 0010:arch_adjust_kprobe_addr+0x49/0x1f0 arch/x86/kernel/kprobes/core.c:304
+Code: 4c 89 e2 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 0f b6 14 02 4c 89 e0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 75 01 00 00 <45> 8b 2c 24 bf 66 0f 1f 00 44 89 ee e8 a6 b5 2a 00 41 81 fd 66 0f
+RSP: 0018:ffffc90002ed7a28 EFLAGS: 00010246
+RAX: 0000000000000003 RBX: 0000000000000000 RCX: ffff88800aa84b40
+RDX: 0000000000000000 RSI: ffff88800aa84b40 RDI: 0000000000000002
+RBP: ffffc90002ed7a50 R08: ffffffff8113018f R09: 0000000000000000
+R10: 0000000000000005 R11: ffffffff81797467 R12: ffffffff86e5a000
+R13: fffffffffffffffe R14: ffffc90002ed7b48 R15: ffffc90002ed7ac8
+FS:  00007f6490d0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffffff86e5a000 CR3: 000000001c9ff005 CR4: 0000000000770ef0
+PKRU: 00000000
+----------------
+Code disassembly (best guess):
+   0:	4c 89 e2             	mov    %r12,%rdx
+   3:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+   a:	fc ff df
+   d:	48 c1 ea 03          	shr    $0x3,%rdx
+  11:	0f b6 14 02          	movzbl (%rdx,%rax,1),%edx
+  15:	4c 89 e0             	mov    %r12,%rax
+  18:	83 e0 07             	and    $0x7,%eax
+  1b:	83 c0 03             	add    $0x3,%eax
+  1e:	38 d0                	cmp    %dl,%al
+  20:	7c 08                	jl     0x2a
+  22:	84 d2                	test   %dl,%dl
+  24:	0f 85 75 01 00 00    	jne    0x19f
+* 2a:	45 8b 2c 24          	mov    (%r12),%r13d <-- trapping instruction
+  2e:	bf 66 0f 1f 00       	mov    $0x1f0f66,%edi
+  33:	44 89 ee             	mov    %r13d,%esi
+  36:	e8 a6 b5 2a 00       	callq  0x2ab5e1
+  3b:	41                   	rex.B
+  3c:	81                   	.byte 0x81
+  3d:	fd                   	std
+  3e:	66                   	data16
+  3f:	0f                   	.byte 0xf
+

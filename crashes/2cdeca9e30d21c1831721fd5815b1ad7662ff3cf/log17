@@ -1,0 +1,1023 @@
+last executing test programs:
+
+4.230047009s ago: executing program 7 (id=364):
+setgroups(0x0, 0x0)
+pipe(&(0x7f0000000000)={0x0, <r0=>0x0})
+r1 = socket$inet6(0xa, 0x2, 0x0)
+sendmmsg$inet6(r1, &(0x7f00000003c0)=[{{&(0x7f0000000200)={0xa, 0x4e20, 0xfffffbff, @dev={0xfe, 0x80, '\x00', 0x33}}, 0x1c, &(0x7f0000000280)=[{&(0x7f0000000040)='\n', 0x1}], 0x1}}], 0x1, 0x0)
+r2 = openat$autofs(0xffffffffffffff9c, &(0x7f0000000000), 0x20000, 0x0)
+semctl$IPC_INFO(0x0, 0x4, 0x3, 0x0)
+ioctl$AUTOFS_DEV_IOCTL_ISMOUNTPOINT(r2, 0xc018937e, 0x0)
+r3 = openat$binderfs(0xffffffffffffff9c, &(0x7f0000000040)='./binderfs2/custom1\x00', 0x802, 0x0)
+flistxattr(r3, &(0x7f00000000c0)=""/123, 0x7b)
+r4 = socket$inet_icmp(0x2, 0x2, 0x1)
+socket$igmp6(0xa, 0x3, 0x2)
+syz_open_dev$tty20(0xc, 0x4, 0x0)
+socketpair$unix(0x1, 0x5, 0x0, &(0x7f00000000c0)={<r5=>0xffffffffffffffff})
+sendmmsg$unix(r5, &(0x7f0000000f80), 0x0, 0x11)
+bind$inet(r4, &(0x7f0000000080)={0x2, 0x4f21, @loopback}, 0x10)
+recvfrom$inet(r0, &(0x7f0000000140)=""/101, 0x65, 0x2001, &(0x7f00000001c0)={0x2, 0x4e23, @broadcast}, 0x10)
+r6 = openat$selinux_attr(0xffffffffffffff9c, &(0x7f0000000040)='/proc/self/attr/exec\x00', 0x2, 0x0)
+ioctl$FIBMAP(r6, 0x1, 0x0)
+setpriority(0x2, 0x0, 0xffffffffffff8001)
+syz_mount_image$vfat(&(0x7f0000000240), &(0x7f0000000280)='./file0\x00', 0x0, &(0x7f00000002c0)=ANY=[@ANYBLOB="73686f72746e616d653d6c6f7765722c73686f72746e616d653d6d697865642c646d61736b3d30303030303030303030303030303030303030303031302c726f6469722c726f6469722c696f636861727365743d6d6163726f6d616ee94cdad769722c756e695f786c6174653d312c696f636861727365743d69736f383835392d392c696f636861727365743d6d616363656e746575726f2c00"], 0x1, 0x22f, &(0x7f0000000b00)="$eJzs2j+LXFUcBuDfXROzbtjMiv9IQDxooTaX7NQWWSQBcUDRjBAFyY17R4e5zixzh4URMVtp60ewFks7QVLabOMnsLDbZssU4pVkErMbRiFk2VnI8zTzwpmXew7ncjjF3Xvr+y8HvTrvFZNYyrJYuhQ7cTuLtViK+3bizdev/fbyh9c+fnej07n8QUpXNq6ut1NK51759ZOvf3r11uTsRz+f++VM7K59urff/nP3xd3ze39f/aJfp36dhqNJKtKN0WhS3KjKtNmvB3lK71dlUZepP6zL8aHxXjXa2pqmYri5urI1Lus6FcNpGpTTNBmlyXiais+L/jDleZ5WV+KJt/w45e6Pt5sm9pvT16Npmmd+iLO3YvWPaEX2bMqeu5S9cD17aSc7v980raObMSeI/X+yHTjUlyOq77a7293Z72x8oxf9qKKMi9GKv+LOa3LPLF95p3P5YrprLb6tbt7r39zuPnW4vx6tWJvfX5/10+H+mVg52G9HK56f32/P7S/HG68d6OfRit8/i1FUsRl3ug/636yn9PZ7nYf6F+7+777Ti9keAIAjl6d/zb2/5fl/jc/6j3A/fOh+dSounFrs2omop18Niqoqx8KRhJWTMQ1BeMyw6JOJ4/Bg0xc9EwAAAAAAAAAAAB7FcXxO+D+Pf/oYlwoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJxQ/wQAAP//vzDVdA==")
+prctl$PR_GET_TSC(0x19, &(0x7f0000000000))
+write$binfmt_elf64(r0, 0x0, 0x13e8)
+
+4.011752305s ago: executing program 7 (id=374):
+syz_mount_image$ext4(&(0x7f0000000740)='ext4\x00', &(0x7f0000000000)='.\x00', 0x1000400, &(0x7f0000000040)={[{@data_journal}, {@discard}, {@abort}, {@data_err_ignore}, {@barrier}, {@i_version}, {@oldalloc}, {@nombcache}, {@nodelalloc}, {@usrjquota_path={'usrjquota', 0x3d, './file0'}}, {@commit={'commit', 0x3d, 0x80}}, {@noacl}]}, 0x1, 0x73e, &(0x7f0000000800)="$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")
+capset(&(0x7f0000000080)={0x20080522}, &(0x7f0000000040)={0x0, 0x100000, 0x0, 0x10002, 0x3})
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x1)
+ioctl$KDENABIO(r0, 0x4b36)
+fallocate(0xffffffffffffffff, 0x0, 0x5, 0x0)
+mq_open(&(0x7f0000000000)='.{+\x00', 0x40, 0x61, &(0x7f0000000040)={0x1dd9bda9, 0x8, 0x2, 0x3})
+
+3.959302551s ago: executing program 7 (id=383):
+close_range(0xffffffffffffffff, 0xffffffffffffffff, 0x2)
+pkey_mprotect(&(0x7f0000000000/0x1000)=nil, 0x1000, 0x3, 0xffffffffffffffff)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x26e1, 0x0)
+openat(r0, 0x0, 0x26e1, 0x22)
+readahead(0xffffffffffffffff, 0xa, 0x0)
+mkdirat(0xffffffffffffff9c, 0x0, 0x1c0)
+openat$dir(0xffffffffffffff9c, 0x0, 0x0, 0x1)
+pread64(r0, 0x0, 0x0, 0x4)
+
+3.909593116s ago: executing program 7 (id=385):
+ioctl$AUTOFS_DEV_IOCTL_EXPIRE(0xffffffffffffffff, 0xc018937c, &(0x7f0000000080)={{0x1, 0x1, 0x18, 0xffffffffffffffff, {0x1}}, './file0\x00'})
+write$cgroup_pid(0xffffffffffffffff, &(0x7f00000000c0), 0x12)
+syz_open_dev$tty20(0xc, 0x4, 0x0)
+openat$sndseq(0xffffffffffffff9c, 0x0, 0x101000)
+syz_open_procfs(0x0, &(0x7f0000000000)='net/sockstat6\x00')
+setsockopt$inet6_group_source_req(0xffffffffffffffff, 0x29, 0x5935604dca096a9c, 0x0, 0x0)
+r0 = syz_mount_image$ext4(&(0x7f00000004c0)='ext4\x00', &(0x7f00000000c0)='./file0\x00', 0x0, &(0x7f0000000540), 0x3, 0x4e5, &(0x7f0000000580)="$eJzs3c9vVNUeAPBzZyi0pTx+vLd4sHiQBwkqoQNtaBvDhpWJCWpgoTtS26HBTjtNZ4q06aIkLnRvlMSVccEfYHQrK5dslZWuTYjWYmMiyZh7Zwb6a8oI7QyZ+/kkl957z535njOT7+HcX3MDkFon4n+iEPpCCPdDCAeri+s3OFH9s7q8OBZPUahUrv4aJdutLC+O1Tetv25/CGEphNAdQrjyRgjvR5vjluYXJkcLhfxsbTlXnprJleYXzt6YGp3IT+SnB4cHhkeGhoZHLuxYWz+6dentz/649PFXP9z96YPom1NxtfpqZWvbsZOqTe8Kh9es2xNCuLgbwdogW2tPT7srwnOJv79/hxBOJvl/MGSTb3NbmdbUDNhtlUql8riyr1HxUgXoWJlkDBxl+mv/sfeFTKa/vzqG/0/ozRSKpfKZ68W56fHqWPlQ6Mpcv1HIn6vtKxwKXVG8fD6Zf7o8sGF5MIRkDPxptidZ7h8rFsZb29UBG+zfkP+PstX8B1Limbv8QMeS/5Be8h/SS/5Desl/SC/5D+kl/yG95D+kl/yH9PpH+R/pLaCTyGhIpXcuX46nymrt/vfxm/Nzk8WbZ8fzpcn+qbmx/rHi7Ez/RLE4kdyzM/Ws9ysUizODYXruVq6cL5VzpfmFa1PFuenyteS+/mv5rpa0CmjG4eP3HkQhhKXXe5IptrdWJlehs1UqUWj3PchAe2Tb3QEBbfN8h/7e021AB7CPD2zxE73rdDcqmNn5ugCt4cd8Ib1OH3X+D9Kq+QN5RgrQaVz6C+lljA/swvH/vS9SH2D32auH9Opr8PyvA2ue3XUuhPCvEMKP2a599Wd9AZ0g80tUG/+fPniqb2Pp3ujP5BRBPJj/8Iurn98aLZdnz8frf3uyvnyntn6gHfUHmlXP03oeAwDptbK8OFafmn/VgReO+/BS9SKEOO5qbaqW7Kkdm+xOzlH2rkTrrlWIdujahaXbIYT/hvBoeXGsPtUjVJ93Xj3z0buS3RT/SO1vVH2LpL57kuemtyb+0TXx/7cm/rEX/lQgHe7F/c+5rfq/TJLT4Un+re9/+nbo2ol6/7e6qf/LPOn/sg36v+NNxriYe3clhNCzZfzbIRzbMn49XncSa2P8uG6nm4z//Se/33+6tL4alS+r77NV/LVtzZWnZnKl+YWzye/ITeSnB4cHhkeGhoZHLuSSY9S5+pHqzR78//F3jeoWt7+3Qfzt2h+ve7XJ9v9159szJ7aJ/8rJrb//I9vEjz/F15qM/+bXP19pVBbHH2/Q/sw28eN1g03Gv3r34VtNbgoAtEBpfmFytFDIz76kM90vRzXMvDwz9R2D2ppsu+vToTNt7piAXfc06dtdEwAAAAAAAAAAAKBZrbicuN1tBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoBH8HAAD//7hP1Gc=")
+close_range(r0, 0xffffffffffffffff, 0x0)
+syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+3.857128359s ago: executing program 7 (id=391):
+r0 = syz_io_uring_setup(0x7d5c, &(0x7f0000000080)={0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}, &(0x7f0000000100), &(0x7f0000000300))
+io_uring_enter(r0, 0x1, 0x1, 0x1, 0x0, 0x0)
+syz_open_dev$tty20(0xc, 0x4, 0x1)
+r1 = openat$sndseq(0xffffffffffffff9c, 0x0, 0x121142)
+fcntl$dupfd(r1, 0x406, r1)
+r2 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+sched_setaffinity(r2, 0x0, 0x0)
+newfstatat(0xffffffffffffff9c, 0x0, 0x0, 0x1000)
+ioctl$AUTOFS_DEV_IOCTL_REQUESTER(0xffffffffffffffff, 0xc018937b, &(0x7f0000004f40)={{0x1, 0x1, 0x18, 0xffffffffffffffff, {0x0, 0xee00}}, './file0\x00'})
+syz_pidfd_open(0x0, 0x0)
+getsockopt$sock_cred(0xffffffffffffffff, 0x1, 0x11, 0x0, 0x0)
+r3 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+setpgid(0x0, r3)
+stat(0x0, 0x0)
+stat(0x0, 0x0)
+openat$selinux_checkreqprot(0xffffffffffffff9c, 0x0, 0x0, 0x0)
+r4 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+setpriority(0x1, r4, 0x0)
+r5 = openat(0xffffffffffffff9c, 0x0, 0x26e1, 0x0)
+fstat(r5, 0x0)
+getgid()
+ioctl$TIOCGSID(0xffffffffffffffff, 0x5429, 0x0)
+sendmmsg$unix(0xffffffffffffffff, &(0x7f00000072c0), 0x0, 0x20000800)
+read(0xffffffffffffffff, 0x0, 0x0)
+
+3.786859834s ago: executing program 7 (id=395):
+shmat(0x0, &(0x7f0000ffd000/0x3000)=nil, 0x6000)
+r0 = shmget$private(0x0, 0x3000, 0x8, &(0x7f0000ffb000/0x3000)=nil)
+shmat(r0, &(0x7f0000ffd000/0x3000)=nil, 0x6000)
+fstat(0xffffffffffffffff, 0x0)
+quotactl$Q_GETINFO(0xffffffff80000502, &(0x7f0000000080)=@md0, 0x0, 0x0)
+r1 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+syz_open_dev$sg(&(0x7f0000000000), 0x0, 0xa200)
+ioctl$TIOCOUTQ(r1, 0x5411, &(0x7f0000000040))
+shmat(0x0, &(0x7f0000ffc000/0x4000)=nil, 0x5000)
+r2 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+rt_sigaction(0x23, &(0x7f00000002c0)={0x0, 0x70000005, 0x0, {[0xff]}}, 0x0, 0x8, &(0x7f0000000300))
+r3 = syz_clone3(&(0x7f0000000380)={0x0, 0x0, 0x0, 0x0, {0x3c}, 0x0, 0x0, 0x0, 0x0}, 0x58)
+ioctl$TIOCGSID(r2, 0x5429, &(0x7f00000001c0))
+syz_clone3(0x0, 0x0)
+syz_clone3(&(0x7f0000001500)={0x0, 0x0, 0x0, 0x0, {0x28}, 0x0, 0x0, 0x0, &(0x7f0000001800)=[r3], 0x1}, 0x58)
+poll(0x0, 0x0, 0x8)
+socket$inet6_tcp(0xa, 0x1, 0x0)
+shmat(0x0, &(0x7f0000ffd000/0x3000)=nil, 0x1000)
+syz_clone3(0x0, 0x0)
+
+3.786576413s ago: executing program 32 (id=395):
+shmat(0x0, &(0x7f0000ffd000/0x3000)=nil, 0x6000)
+r0 = shmget$private(0x0, 0x3000, 0x8, &(0x7f0000ffb000/0x3000)=nil)
+shmat(r0, &(0x7f0000ffd000/0x3000)=nil, 0x6000)
+fstat(0xffffffffffffffff, 0x0)
+quotactl$Q_GETINFO(0xffffffff80000502, &(0x7f0000000080)=@md0, 0x0, 0x0)
+r1 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+syz_open_dev$sg(&(0x7f0000000000), 0x0, 0xa200)
+ioctl$TIOCOUTQ(r1, 0x5411, &(0x7f0000000040))
+shmat(0x0, &(0x7f0000ffc000/0x4000)=nil, 0x5000)
+r2 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+rt_sigaction(0x23, &(0x7f00000002c0)={0x0, 0x70000005, 0x0, {[0xff]}}, 0x0, 0x8, &(0x7f0000000300))
+r3 = syz_clone3(&(0x7f0000000380)={0x0, 0x0, 0x0, 0x0, {0x3c}, 0x0, 0x0, 0x0, 0x0}, 0x58)
+ioctl$TIOCGSID(r2, 0x5429, &(0x7f00000001c0))
+syz_clone3(0x0, 0x0)
+syz_clone3(&(0x7f0000001500)={0x0, 0x0, 0x0, 0x0, {0x28}, 0x0, 0x0, 0x0, &(0x7f0000001800)=[r3], 0x1}, 0x58)
+poll(0x0, 0x0, 0x8)
+socket$inet6_tcp(0xa, 0x1, 0x0)
+shmat(0x0, &(0x7f0000ffd000/0x3000)=nil, 0x1000)
+syz_clone3(0x0, 0x0)
+
+1.754210513s ago: executing program 0 (id=565):
+clock_gettime(0x0, &(0x7f00000001c0)={<r0=>0x0, <r1=>0x0})
+futex(&(0x7f0000000180)=0x2, 0x9, 0x2, &(0x7f0000000200)={r0, r1+10000000}, 0x0, 0x1)
+
+1.42596521s ago: executing program 3 (id=597):
+r0 = socket$inet_icmp(0x2, 0x2, 0x1)
+setsockopt$ARPT_SO_SET_ADD_COUNTERS(r0, 0x0, 0x61, 0x0, 0x0)
+
+1.419910577s ago: executing program 3 (id=603):
+msgctl$MSG_INFO(0x0, 0xc, &(0x7f0000000240)=""/230)
+msgget$private(0x0, 0x400)
+socketpair$unix(0x1, 0x5, 0x0, &(0x7f0000000040)={0xffffffffffffffff, <r0=>0xffffffffffffffff})
+r1 = openat(0xffffffffffffff9c, &(0x7f0000000100)='./cgroup/cgroup.procs/file0\x00', 0x163000, 0x2)
+r2 = syz_create_resource$binfmt(&(0x7f0000000040)='./file1\x00')
+r3 = openat$binfmt(0xffffffffffffff9c, r2, 0x42, 0x1ff)
+close(r3)
+close(0xffffffffffffffff)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+r4 = openat(0xffffffffffffff9c, 0x0, 0x42, 0x0)
+close(r4)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+fchmodat(0xffffffffffffff9c, 0x0, 0x1ff)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+socket$nl_route(0x10, 0x3, 0x0)
+execveat$binfmt(0xffffffffffffffff, r2, &(0x7f0000000700), &(0x7f00000009c0)={[0x0, 0x0, 0x0, 0x0]}, 0x1000)
+read(r1, &(0x7f0000000080)=""/1, 0x1)
+write$cgroup_pid(r1, &(0x7f00000000c0)=0xffffffffffffffff, 0x12)
+read(r1, &(0x7f0000000640)=""/113, 0x71)
+getpgrp(0xffffffffffffffff)
+r5 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+read(r0, &(0x7f0000000140)=""/238, 0xee)
+kexec_load(0x3ff, 0x0, 0x0, 0xc5ef5dd902f0c930)
+ptrace(0x10, r5)
+socket$inet_tcp(0x2, 0x1, 0x0)
+ptrace(0x8, r5)
+r6 = syz_open_dev$sg(&(0x7f0000000000), 0x1, 0x2)
+ioctl$BTRFS_IOC_SEND(r6, 0x40489426, 0x0)
+msgctl$IPC_RMID(0x0, 0x0)
+
+1.054414513s ago: executing program 5 (id=631):
+unshare(0x40000000)
+socket$nl_route(0x10, 0x3, 0x0)
+r0 = syz_open_procfs(0x0, &(0x7f0000000000)='comm\x00')
+write(r0, 0x0, 0x9)
+read(r0, &(0x7f0000000080)=""/128, 0x80)
+setgroups(0x0, 0x0)
+ioctl$AUTOFS_DEV_IOCTL_ISMOUNTPOINT(0xffffffffffffffff, 0xc018937e, 0x0)
+flistxattr(0xffffffffffffffff, &(0x7f00000000c0)=""/123, 0x7b)
+socket$inet_icmp(0x2, 0x2, 0x1)
+
+1.012439901s ago: executing program 5 (id=637):
+r0 = syz_open_dev$tty1(0xc, 0x4, 0x3)
+ioctl$TCXONC(r0, 0x540a, 0x3e)
+
+939.1838ms ago: executing program 5 (id=638):
+mkdirat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x1c0)
+mount$tmpfs(0x0, &(0x7f0000000080)='./file0\x00', &(0x7f00000000c0), 0xc, &(0x7f00000006c0)=ANY=[@ANYBLOB='mode=+0'])
+
+939.032604ms ago: executing program 5 (id=640):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$TIOCCONS(r0, 0x541d)
+ioctl$PIO_UNIMAPCLR(r0, 0x4b68, 0x0)
+
+938.906848ms ago: executing program 0 (id=642):
+r0 = open(&(0x7f0000000000)='./file0\x00', 0x2040, 0x121)
+fcntl$setlease(r0, 0x400, 0x1)
+openat$dir(0xffffffffffffff9c, &(0x7f0000004280)='./file0\x00', 0x0, 0x0)
+r1 = syz_open_procfs(0x0, &(0x7f0000000740)='fdinfo/3\x00')
+read(r1, &(0x7f0000000780)=""/12, 0xc)
+
+892.592489ms ago: executing program 5 (id=647):
+r0 = openat$selinux_avc_cache_stats(0xffffffffffffff9c, &(0x7f0000000400), 0x0, 0x0)
+r1 = socket$inet6(0xa, 0x1, 0x0)
+sendmmsg$inet6(r1, &(0x7f0000001a00)=[{{&(0x7f0000000000)={0xa, 0x4e23, 0x2e, @ipv4={'\x00', '\xff\xff', @loopback}, 0x7}, 0x1c, 0x0}}], 0x1, 0x24004800)
+read$msr(r0, &(0x7f0000002fc0)=""/99, 0x63)
+mlockall(0x6)
+r2 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+renameat(0xffffffffffffffff, 0x0, 0xffffffffffffffff, 0x0)
+r3 = socket$inet_icmp(0x2, 0x2, 0x1)
+recvfrom$inet(r3, 0x0, 0x0, 0x60, 0x0, 0x0)
+socketpair(0x11, 0x6, 0x4, &(0x7f0000002600))
+r4 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0x0)
+setregid(0x0, 0x0)
+close(r4)
+openat$procfs(0xffffffffffffff9c, &(0x7f0000000100)='/proc/asound/seq/clients\x00', 0x0, 0x0)
+r5 = openat(0xffffffffffffff9c, &(0x7f0000000140)='./cgroup.cpu/cgroup.procs\x00', 0x2, 0x0)
+read(r4, &(0x7f0000000640)=""/113, 0x71)
+syz_clone3(&(0x7f00000002c0)={0x106020000, 0x0, &(0x7f0000000080), &(0x7f00000000c0), {0x25}, &(0x7f0000000100)=""/29, 0x1d, &(0x7f0000000180)=""/208, &(0x7f0000000280)=[r2, r2, r2, r2, r2, r2], 0x6, {r5}}, 0x58)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+
+788.216282ms ago: executing program 5 (id=652):
+r0 = socket$inet6_icmp_raw(0xa, 0x3, 0x3a)
+recvfrom(r0, 0x0, 0x0, 0x220, 0x0, 0x0)
+
+473.680281ms ago: executing program 3 (id=673):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$VT_DISALLOCATE(r0, 0x5608)
+ioctl$TIOCMBIS(r0, 0x5416, &(0x7f0000000340)=0x6)
+
+473.315714ms ago: executing program 4 (id=675):
+mkdirat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x1c0)
+mount$tmpfs(0x0, &(0x7f0000000080)='./file0\x00', &(0x7f0000000100), 0x3, &(0x7f0000000200)={[{@nr_blocks}]})
+
+473.189328ms ago: executing program 6 (id=677):
+r0 = syz_open_dev$evdev(&(0x7f0000000040), 0x3d, 0x1)
+ioctl$EVIOCSABS20(r0, 0x401845e0, &(0x7f0000000300)={0x5fe, 0x4, 0x4, 0x200, 0x8, 0x55})
+ioctl$EVIOCRMFF(r0, 0x40044581, 0x0)
+ioctl$EVIOCGUNIQ(r0, 0x80404508, &(0x7f0000000400)=""/126)
+r1 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$KDSKBLED(r1, 0x4b65, 0xfffffffffffffffe)
+clock_gettime(0x0, &(0x7f0000000140))
+clock_gettime(0x0, &(0x7f0000000180)={<r2=>0x0, <r3=>0x0})
+clock_gettime(0x0, &(0x7f00000001c0)={<r4=>0x0, <r5=>0x0})
+write$evdev(r0, &(0x7f0000000200)=[{{0x0, 0xea60}, 0x0, 0x6, 0xbb8a}, {{0x0, 0xea60}, 0x14, 0xffff, 0x76e}, {{}, 0x5, 0xf, 0x3}, {{0x0, 0x2710}, 0x4, 0x3000, 0x4}, {{}, 0x14, 0x8, 0x2}, {{r2, r3/1000+60000}, 0x5, 0x3, 0x10}, {{r4, r5/1000+60000}, 0x11, 0x1, 0x7}, {{0x77359400}, 0x16, 0x8000, 0x2}], 0xc0)
+r6 = openat$dir(0xffffffffffffff9c, &(0x7f0000000000)='./cgroup/cgroup.procs\x00', 0x347541, 0x2)
+r7 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0x0)
+write(r7, &(0x7f0000000080)='\t', 0x1)
+openat(r6, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0xa8)
+openat$hwrng(0xffffffffffffff9c, &(0x7f00000000c0), 0x4080, 0x0)
+
+472.963201ms ago: executing program 3 (id=678):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$KDFONTOP_GET(r0, 0x4b72, &(0x7f0000000040)={0x1, 0x1, 0x1d, 0x18, 0x180, &(0x7f0000000100)})
+timer_settime(0x0, 0x1, &(0x7f0000000100)={{}, {0x77359400}}, 0x0)
+
+471.136378ms ago: executing program 4 (id=679):
+semop(0x0, &(0x7f00000017c0)=[{0x1, 0x4, 0x800}, {0x0, 0x9999, 0x1000}, {0x1, 0xffff, 0x800}], 0x3)
+semctl$GETNCNT(0x0, 0x1, 0xe, 0x0)
+
+471.036879ms ago: executing program 4 (id=681):
+mmap(&(0x7f0000000000/0x1000)=nil, 0x1000, 0x2000005, 0x32, 0xffffffffffffffff, 0x0)
+rt_tgsigqueueinfo(0x0, 0x0, 0x1b, &(0x7f00000008c0)={0x13, 0x4dc, 0x7})
+
+415.386611ms ago: executing program 4 (id=683):
+r0 = syz_open_dev$tty1(0xc, 0x4, 0x1)
+fsetxattr$security_capability(0xffffffffffffffff, 0x0, 0x0, 0x0, 0x2)
+prlimit64(0x0, 0x2, &(0x7f0000000080)={0x2, 0xb8000000000}, 0x0)
+r1 = creat(&(0x7f0000000000)='./file0\x00', 0x122)
+finit_module(r1, 0x0, 0x2)
+ioctl$KDSKBENT(r0, 0x4b47, &(0x7f00000001c0)={0x44, 0x1, 0x4})
+r2 = openat$selinux_load(0xffffffffffffff9c, &(0x7f0000000000), 0x2, 0x0)
+r3 = socket$inet_tcp(0x2, 0x1, 0x0)
+r4 = openat$selinux_access(0xffffffffffffff9c, 0x0, 0x2, 0x0)
+syz_clone3(0x0, 0x0)
+copy_file_range(r4, &(0x7f0000000100)=0x97f, r0, 0x0, 0x1, 0x0)
+r5 = syz_open_dev$tty20(0xc, 0x4, 0x1)
+ioctl$TIOCGPGRP(r5, 0x540f, 0x0)
+r6 = socket$unix(0x1, 0x1, 0x0)
+recvmmsg$unix(r6, 0x0, 0x0, 0x40000023, 0x0)
+ioctl$KDSKBENT(r0, 0x4b47, &(0x7f0000000040)={0x0, 0xc, 0x1})
+ioctl$TIOCGETD(r1, 0x5424, &(0x7f0000000180))
+sendmmsg$sock(0xffffffffffffffff, &(0x7f0000000280)=[{{0x0, 0x0, 0x0}}], 0x1, 0x1)
+setsockopt$inet_tcp_buf(r3, 0x6, 0xb, &(0x7f00000027c0)="0e56", 0x2)
+socket$packet(0x11, 0x2, 0x300)
+copy_file_range(r2, 0x0, r2, 0x0, 0xe, 0x0)
+
+339.932662ms ago: executing program 3 (id=685):
+clock_gettime(0x0, &(0x7f0000000000)={<r0=>0x0, <r1=>0x0})
+clock_settime(0x0, &(0x7f00000000c0)={r0, r1+10000000})
+
+339.87787ms ago: executing program 6 (id=686):
+r0 = request_key(&(0x7f00000002c0)='dns_resolver\x00', &(0x7f0000000300)={'syz', 0x0}, &(0x7f0000000340)=':\\*SL\x00', 0x0)
+keyctl$set_timeout(0xf, r0, 0x1)
+
+339.636513ms ago: executing program 4 (id=688):
+openat$selinux_create(0xffffffffffffff9c, 0x0, 0x2, 0x0)
+kcmp(0x0, 0x0, 0x2, 0xffffffffffffffff, 0xffffffffffffffff)
+lstat(0x0, 0x0)
+newfstatat(0xffffffffffffff9c, 0x0, 0x0, 0x5100)
+setresuid(0x0, 0x0, 0x0)
+syz_mount_image$ext4(&(0x7f0000000740)='ext4\x00', &(0x7f0000000000)='./file2\x00', 0x3000440, &(0x7f0000000200)={[{@quota}, {@discard}, {@noinit_itable}, {@delalloc}, {@errors_remount}, {@nodioread_nolock}, {}]}, 0x1, 0x73e, &(0x7f0000000800)="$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")
+getsockopt$SO_TIMESTAMP(0xffffffffffffffff, 0x1, 0x3f, 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./file1\x00', 0x42, 0x1ff)
+write(r0, &(0x7f0000000080)="01", 0x1)
+
+339.586753ms ago: executing program 6 (id=689):
+r0 = openat$sndseq(0xffffffffffffff9c, &(0x7f0000000000), 0x980)
+poll(&(0x7f0000000300)=[{r0, 0x8001}], 0x1, 0x101)
+
+339.566502ms ago: executing program 3 (id=690):
+r0 = socket$igmp(0x2, 0x3, 0x2)
+read(r0, &(0x7f0000000000)=""/105, 0x69)
+
+254.907351ms ago: executing program 4 (id=694):
+msgctl$MSG_INFO(0x0, 0xc, &(0x7f0000000240)=""/230)
+msgget$private(0x0, 0x400)
+socketpair$unix(0x1, 0x5, 0x0, &(0x7f0000000040)={0xffffffffffffffff, <r0=>0xffffffffffffffff})
+r1 = openat(0xffffffffffffff9c, &(0x7f0000000100)='./cgroup/cgroup.procs/file0\x00', 0x163000, 0x2)
+r2 = syz_create_resource$binfmt(&(0x7f0000000040)='./file1\x00')
+r3 = openat$binfmt(0xffffffffffffff9c, r2, 0x42, 0x1ff)
+close(r3)
+close(0xffffffffffffffff)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+r4 = openat(0xffffffffffffff9c, 0x0, 0x42, 0x0)
+close(r4)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+fchmodat(0xffffffffffffff9c, 0x0, 0x1ff)
+execveat$binfmt(0xffffffffffffff9c, r2, 0x0, 0x0, 0x0)
+socket$nl_route(0x10, 0x3, 0x0)
+execveat$binfmt(0xffffffffffffffff, r2, &(0x7f0000000700), &(0x7f00000009c0)={[0x0, 0x0, 0x0, 0x0]}, 0x1000)
+read(r1, &(0x7f0000000080)=""/1, 0x1)
+write$cgroup_pid(r1, &(0x7f00000000c0)=0xffffffffffffffff, 0x12)
+read(r1, &(0x7f0000000640)=""/113, 0x71)
+getpgrp(0xffffffffffffffff)
+r5 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+read(r0, &(0x7f0000000140)=""/238, 0xee)
+kexec_load(0x3ff, 0x0, 0x0, 0xc5ef5dd902f0c930)
+ptrace(0x10, r5)
+socket$inet_tcp(0x2, 0x1, 0x0)
+ptrace(0x8, r5)
+r6 = syz_open_dev$sg(&(0x7f0000000000), 0x1, 0x2)
+ioctl$BTRFS_IOC_SEND(r6, 0x40489426, 0x0)
+msgctl$IPC_RMID(0x0, 0x0)
+
+254.44248ms ago: executing program 1 (id=695):
+syz_io_uring_setup(0xf00, &(0x7f0000000080)={0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}, &(0x7f0000000100), &(0x7f0000000140))
+
+250.75237ms ago: executing program 1 (id=697):
+syz_mount_image$ext4(&(0x7f0000000740)='ext4\x00', &(0x7f0000000000)='./file2\x00', 0x3000440, &(0x7f0000000200)={[{@quota}, {@discard}, {@noinit_itable}, {@delalloc}, {@errors_remount}, {@nodioread_nolock}, {}]}, 0x1, 0x73e, &(0x7f0000000800)="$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")
+setxattr$trusted_overlay_upper(&(0x7f0000000000)='./file0\x00', &(0x7f0000000040), 0x0, 0x0, 0x1)
+
+206.282ms ago: executing program 2 (id=700):
+r0 = signalfd4(0xffffffffffffffff, &(0x7f0000000000)={[0x5]}, 0x8, 0x80000)
+fchmod(r0, 0x0)
+
+180.688965ms ago: executing program 1 (id=701):
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$TCSETAF(r0, 0x5408, &(0x7f0000000080)={0x9, 0x101, 0x5, 0x1, 0x8, "326e03ab1862013d"})
+
+180.277112ms ago: executing program 2 (id=702):
+r0 = syz_open_dev$evdev(&(0x7f0000000040), 0x3d, 0x1)
+ioctl$EVIOCSABS20(r0, 0x401845e0, &(0x7f0000000300)={0x5fe, 0x4, 0x4, 0x200, 0x8, 0x55})
+ioctl$EVIOCRMFF(r0, 0x40044581, 0x0)
+ioctl$EVIOCGUNIQ(r0, 0x80404508, &(0x7f0000000400)=""/126)
+r1 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$KDSKBLED(r1, 0x4b65, 0xfffffffffffffffe)
+clock_gettime(0x0, &(0x7f0000000140))
+clock_gettime(0x0, &(0x7f0000000180)={<r2=>0x0, <r3=>0x0})
+clock_gettime(0x0, &(0x7f00000001c0)={<r4=>0x0, <r5=>0x0})
+write$evdev(r0, &(0x7f0000000200)=[{{0x0, 0xea60}, 0x0, 0x6, 0xbb8a}, {{0x0, 0xea60}, 0x14, 0xffff, 0x76e}, {{}, 0x5, 0xf, 0x3}, {{0x0, 0x2710}, 0x4, 0x3000, 0x4}, {{}, 0x14, 0x8, 0x2}, {{r2, r3/1000+60000}, 0x5, 0x3, 0x10}, {{r4, r5/1000+60000}, 0x11, 0x1, 0x7}, {{0x77359400}, 0x16, 0x8000, 0x2}], 0xc0)
+r6 = openat$dir(0xffffffffffffff9c, &(0x7f0000000000)='./cgroup/cgroup.procs\x00', 0x347541, 0x2)
+r7 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0x0)
+write(r7, &(0x7f0000000080)='\t', 0x1)
+openat(r6, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0xa8)
+openat$hwrng(0xffffffffffffff9c, &(0x7f00000000c0), 0x4080, 0x0)
+
+177.295334ms ago: executing program 1 (id=703):
+r0 = syz_open_dev$evdev(&(0x7f0000000040), 0x3d, 0x1)
+ioctl$EVIOCSABS20(r0, 0x401845e0, &(0x7f0000000300)={0x5fe, 0x4, 0x4, 0x200, 0x8, 0x55})
+ioctl$EVIOCRMFF(r0, 0x40044581, 0x0)
+ioctl$EVIOCGUNIQ(r0, 0x80404508, &(0x7f0000000400)=""/126)
+r1 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$KDSKBLED(r1, 0x4b65, 0xfffffffffffffffe)
+clock_gettime(0x0, &(0x7f0000000140)={<r2=>0x0, <r3=>0x0})
+clock_gettime(0x0, &(0x7f0000000180)={<r4=>0x0, <r5=>0x0})
+clock_gettime(0x0, &(0x7f00000001c0)={<r6=>0x0, <r7=>0x0})
+write$evdev(r0, &(0x7f0000000200)=[{{0x0, 0xea60}, 0x0, 0x6, 0xbb8a}, {{0x0, 0xea60}, 0x14, 0xffff, 0x76e}, {{}, 0x5, 0xf, 0x3}, {{}, 0x17, 0x2, 0xffffffd4}, {{r2, r3/1000+60000}, 0x14, 0x7c5, 0x7fff}, {{0x0, 0x2710}, 0x4, 0x3000, 0x4}, {{}, 0x14, 0x8, 0x2}, {{r4, r5/1000+60000}, 0x5, 0x3, 0x10}, {{r6, r7/1000+60000}, 0x11, 0x1, 0x7}, {{0x77359400}, 0x16, 0x8000, 0x2}], 0xf0)
+r8 = openat$dir(0xffffffffffffff9c, &(0x7f0000000000)='./cgroup/cgroup.procs\x00', 0x347541, 0x2)
+r9 = openat(0xffffffffffffff9c, 0x0, 0x2, 0x0)
+write(r9, &(0x7f0000000080)='\t3', 0x2)
+openat(r8, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0xa8)
+openat$hwrng(0xffffffffffffff9c, &(0x7f00000000c0), 0x4080, 0x0)
+
+125.597629ms ago: executing program 2 (id=704):
+timer_create(0x3, 0x0, 0x0)
+r0 = syz_open_dev$tty20(0xc, 0x4, 0x0)
+ioctl$KDFONTOP_GET(r0, 0x4b72, &(0x7f0000000040)={0x1, 0x1, 0x1d, 0x18, 0x180, &(0x7f0000000100)})
+timer_settime(0x0, 0x1, &(0x7f0000000100)={{}, {0x77359400}}, 0x0)
+
+125.199433ms ago: executing program 1 (id=705):
+r0 = syz_open_dev$tty1(0xc, 0x4, 0x1)
+fsetxattr$security_capability(0xffffffffffffffff, 0x0, 0x0, 0x0, 0x2)
+prlimit64(0x0, 0x2, &(0x7f0000000080)={0x2, 0xb8000000000}, 0x0)
+r1 = creat(&(0x7f0000000000)='./file0\x00', 0x122)
+finit_module(r1, 0x0, 0x2)
+ioctl$KDSKBENT(r0, 0x4b47, &(0x7f00000001c0)={0x44, 0x1, 0x4})
+r2 = openat$selinux_load(0xffffffffffffff9c, &(0x7f0000000000), 0x2, 0x0)
+r3 = socket$inet_tcp(0x2, 0x1, 0x0)
+r4 = openat$selinux_access(0xffffffffffffff9c, 0x0, 0x2, 0x0)
+syz_clone3(0x0, 0x0)
+copy_file_range(r4, &(0x7f0000000100)=0x97f, r0, 0x0, 0x1, 0x0)
+r5 = syz_open_dev$tty20(0xc, 0x4, 0x1)
+ioctl$TIOCGPGRP(r5, 0x540f, 0x0)
+r6 = socket$unix(0x1, 0x1, 0x0)
+recvmmsg$unix(r6, 0x0, 0x0, 0x40000023, 0x0)
+ioctl$KDSKBENT(r0, 0x4b47, &(0x7f0000000040)={0x0, 0xc, 0x1})
+ioctl$TIOCGETD(r1, 0x5424, &(0x7f0000000180))
+sendmmsg$sock(0xffffffffffffffff, &(0x7f0000000280)=[{{0x0, 0x0, 0x0}}], 0x1, 0x1)
+setsockopt$inet_tcp_buf(r3, 0x6, 0xb, &(0x7f00000027c0)="0e56", 0x2)
+socket$packet(0x11, 0x2, 0x300)
+copy_file_range(r2, 0x0, r2, 0x0, 0xe, 0x0)
+
+55.704444ms ago: executing program 0 (id=706):
+mkdirat(0xffffffffffffff9c, &(0x7f0000000040)='./file0\x00', 0x1c0)
+mount$tmpfs(0x0, &(0x7f0000000080)='./file0\x00', &(0x7f0000000000), 0x3, &(0x7f0000000280)=ANY=[@ANYBLOB="73697a65d91e2c30"])
+
+55.534142ms ago: executing program 1 (id=707):
+syz_open_dev$tty20(0xc, 0x4, 0x1)
+r0 = socket$inet6(0xa, 0x2, 0x0)
+fcntl$setstatus(r0, 0x4, 0x4000)
+syz_socket_connect_nvme_tcp()
+ioctl$TIOCL_UNBLANKSCREEN(0xffffffffffffffff, 0x541c, 0x0)
+syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+syslog(0x2, &(0x7f0000000000)=""/7, 0x7)
+ioctl$AUTOFS_IOC_PROTOVER(0xffffffffffffffff, 0x80049363, 0x0)
+
+55.490866ms ago: executing program 6 (id=708):
+r0 = socket$packet(0x11, 0x3, 0x300)
+getsockname(r0, &(0x7f0000000080)=@rxrpc=@in4={0x21, 0x0, 0x2, 0x10, {0x2, 0x0, @dev}}, &(0x7f0000000000)=0x80)
+
+55.45726ms ago: executing program 0 (id=709):
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0x8, &(0x7f0000000140)={0x1, &(0x7f0000000100)=[{0x6, 0x2, 0x2, 0x7fff0000}]})
+syz_clone3(&(0x7f0000000380)={0x0, 0x0, 0x0, 0x0, {0x3c}, 0x0, 0x0, 0x0, 0x0}, 0x58)
+
+55.387174ms ago: executing program 2 (id=710):
+r0 = socket$unix(0x1, 0x5, 0x0)
+mmap(&(0x7f0000ffb000/0x4000)=nil, 0x4000, 0x8, 0x13, r0, 0x2c7d000)
+
+55.36435ms ago: executing program 6 (id=711):
+r0 = socket$inet_udp(0x2, 0x2, 0x0)
+sendto$inet(r0, 0x0, 0x0, 0x90, &(0x7f00000000c0)={0x2, 0x4e20, @empty}, 0x10)
+
+372.32Âµs ago: executing program 0 (id=712):
+r0 = openat$rtc(0xffffffffffffff9c, &(0x7f0000000000), 0x101800, 0x0)
+ioctl$RTC_SET_TIME(r0, 0x4024700a, &(0x7f0000000040)={0x8, 0x15, 0xe, 0x8, 0xa, 0x400, 0x3, 0x97, 0x1})
+
+244.37Âµs ago: executing program 2 (id=713):
+r0 = syz_open_dev$evdev(&(0x7f0000000000), 0xc3f1, 0x100)
+ioctl$EVIOCREVOKE(r0, 0x40044591, &(0x7f0000000040)=0x1)
+
+112.19Âµs ago: executing program 6 (id=714):
+r0 = openat$selinux_avc_cache_stats(0xffffffffffffff9c, &(0x7f0000000400), 0x0, 0x0)
+r1 = socket$inet6(0xa, 0x1, 0x0)
+sendmmsg$inet6(r1, &(0x7f0000001a00)=[{{&(0x7f0000000000)={0xa, 0x4e23, 0x2e, @ipv4={'\x00', '\xff\xff', @loopback}, 0x7}, 0x1c, 0x0}}], 0x1, 0x24004800)
+read$msr(r0, &(0x7f0000002fc0)=""/99, 0x63)
+r2 = syz_clone(0x11, 0x0, 0x0, 0x0, 0x0, 0x0)
+renameat(0xffffffffffffffff, 0x0, 0xffffffffffffffff, 0x0)
+r3 = socket$inet_icmp(0x2, 0x2, 0x1)
+recvfrom$inet(r3, 0x0, 0x0, 0x60, 0x0, 0x0)
+socketpair(0x11, 0x6, 0x4, &(0x7f0000002600))
+r4 = openat(0xffffffffffffff9c, &(0x7f0000000040)='./cgroup/cgroup.procs\x00', 0x2, 0x0)
+setregid(0x0, 0x0)
+close(r4)
+openat$procfs(0xffffffffffffff9c, &(0x7f0000000100)='/proc/asound/seq/clients\x00', 0x0, 0x0)
+r5 = openat(0xffffffffffffff9c, &(0x7f0000000140)='./cgroup.cpu/cgroup.procs\x00', 0x2, 0x0)
+read(r4, &(0x7f0000000640)=""/113, 0x71)
+syz_clone3(&(0x7f00000002c0)={0x106020000, &(0x7f0000000000), &(0x7f0000000080), &(0x7f00000000c0), {0x25}, &(0x7f0000000100)=""/29, 0x1d, &(0x7f0000000180)=""/208, &(0x7f0000000280)=[r2, r2, r2, r2, r2, r2], 0x6, {r5}}, 0x58)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+
+52.508Âµs ago: executing program 0 (id=715):
+syz_open_dev$sg(&(0x7f0000000000), 0x0, 0xa200)
+syz_io_uring_setup(0x6470, &(0x7f0000000100)={0x0, 0x8530, 0x3, 0x2, 0x3a4}, &(0x7f0000000180), &(0x7f00000001c0))
+pkey_mprotect(&(0x7f0000000000/0x3000)=nil, 0x3000, 0x1, 0xffffffffffffffff)
+r0 = syz_open_dev$vcsn(&(0x7f0000000000), 0xf1, 0x80002)
+write$binfmt_elf64(r0, &(0x7f0000000100)=ANY=[], 0xb83)
+
+0s ago: executing program 2 (id=716):
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0x8, &(0x7f0000000140)={0x1, &(0x7f0000000100)=[{0x6, 0x2, 0x2, 0x7fff0000}]})
+rt_sigqueueinfo(0x0, 0x2b, 0x0)
+
+kernel console output (not intermixed with test programs):
+
+Warning: Permanently added '[localhost]:28158' (ECDSA) to the list of known hosts.
+syzkaller login: [   89.919639] cgroup: Unknown subsys name 'net'
+[   90.090539] cgroup: Unknown subsys name 'rlimit'
+[   90.094016] cgroup: Unknown subsys name 'memory'
+[   90.154082] kmemleak: Automatic memory scanning thread ended
+Setting up swapspace version 1, size = 122.1 MiB (127995904 bytes)
+no label, UUID=d4c5fbc7-1f3b-409e-99c4-a387c8dd524f
+[  109.240661] Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+[  113.097224] audit: type=1400 audit(1753341457.283:6): avc:  denied  { execmem } for  pid=225 comm="syz-executor" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+[  150.534128] memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=3813 'syz.0.1'
+[  150.539210] loop0: detected capacity change from 0 to 1156
+[  150.587754] loop6: detected capacity change from 0 to 2048
+[  150.587987] EXT4-fs: Ignoring removed i_version option
+[  150.607630] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  150.607700] ext4 filesystem being mounted at /0/file0 supports timestamps until 2038 (0x7fffffff)
+[  150.613092] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  150.635701] loop7: detected capacity change from 0 to 512
+[  150.636439] EXT4-fs: Ignoring removed bh option
+[  150.636735] EXT4-fs: quotafile must be on filesystem root
+[  150.940598] loop4: detected capacity change from 0 to 512
+[  150.942219] =======================================================
+[  150.942219] WARNING: The mand mount option has been deprecated and
+[  150.942219]          and is ignored by this kernel. Remove the mand
+[  150.942219]          option from the mount to silence this warning.
+[  150.942219] =======================================================
+[  150.955050] tmpfs: Unknown parameter 'sizeÙ,0'
+[  150.957573] EXT4-fs: Ignoring removed bh option
+[  150.962936] EXT4-fs: quotafile must be on filesystem root
+[  151.317548] loop7: detected capacity change from 0 to 512
+[  151.403997] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  151.404805] ext4 filesystem being mounted at /15/file0 supports timestamps until 2038 (0x7fffffff)
+[  151.446197] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  151.452207] syz.4.51: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  151.550305] audit: type=1400 audit(1753341495.737:7): avc:  denied  { checkpoint_restore } for  pid=3987 comm="syz.1.49" capability=40  scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=capability2 permissive=1
+[  151.611105] audit: type=1400 audit(1753341495.798:8): avc:  denied  { execmem } for  pid=4017 comm="syz.1.60" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=process permissive=1
+[  151.674280] loop0: detected capacity change from 0 to 128
+[  151.732727] loop2: detected capacity change from 0 to 4096
+[  151.746089] EXT4-fs (loop2): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  151.857569] EXT4-fs (loop2): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  151.958558] syz.0.94 calls setitimer() with new_value NULL pointer. Misfeature support will be removed
+[  152.013787] Zero length message leads to an empty skb
+[  152.064516] loop2: detected capacity change from 0 to 128
+[  152.065262] SELinux: security_context_str_to_sid (user_u) failed with errno=-22
+[  152.069634] loop5: detected capacity change from 0 to 1024
+[  152.073907] EXT4-fs: quotafile must be on filesystem root
+[  152.108497] loop1: detected capacity change from 0 to 1024
+[  152.126603] EXT4-fs: quotafile must be on filesystem root
+[  152.134539] process 'syz.1.113' launched './file1' with NULL argv: empty string added
+[  152.191217] loop7: detected capacity change from 0 to 512
+[  152.191772] EXT4-fs: Ignoring removed bh option
+[  152.192524] EXT4-fs: quotafile must be on filesystem root
+[  152.200245] loop0: detected capacity change from 0 to 2048
+[  152.234710] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  152.235452] ext4 filesystem being mounted at /16/file0 supports timestamps until 2038 (0x7fffffff)
+[  152.266427] SELinux: unrecognized netlink message: protocol=0 nlmsg_type=27 sclass=netlink_route_socket pid=4211 comm=syz.3.136
+[  152.279941] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.304101] syz.4.133 (4196) used greatest stack depth: 24896 bytes left
+[  152.321785] loop2: detected capacity change from 0 to 32768
+[  152.409053] loop6: detected capacity change from 0 to 2048
+[  152.414627] loop3: detected capacity change from 0 to 512
+[  152.417765] loop1: detected capacity change from 0 to 136
+[  152.429449] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  152.437495] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.453103] EXT4-fs (loop3): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  152.453797] loop4: detected capacity change from 0 to 2048
+[  152.453874] ext4 filesystem being mounted at /11/file0 supports timestamps until 2038 (0x7fffffff)
+[  152.460998] loop6: detected capacity change from 0 to 512
+[  152.468691] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  152.469432] ext4 filesystem being mounted at /31/file0 supports timestamps until 2038 (0x7fffffff)
+[  152.475935] audit: type=1326 audit(1753341496.662:9): auid=0 uid=0 gid=0 ses=4 subj=system_u:system_r:kernel_t:s0 pid=4276 comm="syz.5.163" exe="/syz-executor" sig=9 arch=c000003e syscall=231 compat=0 ip=0x7f5ae778c72d code=0x0
+[  152.482425] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  152.507436] netlink: 24 bytes leftover after parsing attributes in process `syz.1.162'.
+[  152.516157] loop7: detected capacity change from 0 to 512
+[  152.525607] EXT4-fs (loop3): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.543290] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.562131] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.562934] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  152.563743] ext4 filesystem being mounted at /31/file0 supports timestamps until 2038 (0x7fffffff)
+[  152.610399] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.694371] netlink: 1 bytes leftover after parsing attributes in process `syz.3.186'.
+[  152.697674] loop4: detected capacity change from 0 to 512
+[  152.706986] capability: warning: `syz.6.185' uses 32-bit capabilities (legacy support in use)
+[  152.712793] audit: type=1400 audit(1753341496.899:10): avc:  denied  { open } for  pid=4327 comm="syz.6.185" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=perf_event permissive=1
+[  152.720333] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  152.721118] ext4 filesystem being mounted at /35/file0 supports timestamps until 2038 (0x7fffffff)
+[  152.750820] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  152.807712] loop0: detected capacity change from 0 to 65536
+[  152.814129] FAT-fs (loop0): Unrecognized mount option "uiêEŽÒf‰µHû)xHdGpwy‘éÒ ÄeUSLw4Ä‡ŠCÁþ^qE [Ø*ÆŽŠßÒš=Yæ²Doç¨êÈ Zp¥}¾ˆñÏÆT…Å•ûÔÉ£LÇ9û6šM…•ÞÃXÆøZ'³W" or missing value
+[  152.844512] loop6: detected capacity change from 0 to 1024
+[  153.090216] loop4: detected capacity change from 0 to 8192
+[  153.199156] loop0: detected capacity change from 0 to 128
+[  153.341543] loop5: detected capacity change from 0 to 128
+[  153.389443] loop1: detected capacity change from 0 to 512
+[  153.396356] audit: type=1326 audit(1753341497.583:11): auid=0 uid=0 gid=0 ses=4 subj=system_u:system_r:kernel_t:s0 pid=4472 comm="syz.4.249" exe="/syz-executor" sig=31 arch=c000003e syscall=202 compat=0 ip=0x7f1b9e98572d code=0x0
+[  153.397857] EXT4-fs: Ignoring removed bh option
+[  153.399176] EXT4-fs: quotafile must be on filesystem root
+[  153.411478] loop5: detected capacity change from 0 to 128
+[  153.430324] audit: type=1400 audit(1753341497.617:12): avc:  denied  { name_bind } for  pid=4477 comm="syz.0.252" src=20257 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:port_t:s0 tclass=icmp_socket permissive=1
+[  153.431632] audit: type=1400 audit(1753341497.617:13): avc:  denied  { node_bind } for  pid=4477 comm="syz.0.252" saddr=127.0.0.1 src=20257 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:node_t:s0 tclass=icmp_socket permissive=1
+[  153.433909] loop0: detected capacity change from 0 to 128
+[  153.465139] FAT-fs (loop0): IO charset maccenteuro not found
+[  153.572878] SELinux: unrecognized netlink message: protocol=0 nlmsg_type=27 sclass=netlink_route_socket pid=4509 comm=syz.5.265
+[  153.638813] raw_sendmsg: syz.0.271 forgot to set AF_INET. Fix it!
+[  153.687378] loop1: detected capacity change from 0 to 1024
+[  153.688142] EXT4-fs: quotafile must be on filesystem root
+[  153.866081] audit: type=1400 audit(1753341498.053:14): avc:  denied  { watch_reads } for  pid=4590 comm="syz.5.303" path="/syzcgroup/unified/syz5" dev="cgroup2" ino=957 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:cgroup_t:s0 tclass=dir permissive=1
+[  153.875637] loop6: detected capacity change from 0 to 2364
+[  154.015118] loop0: detected capacity change from 0 to 2048
+[  154.015698] EXT4-fs: Ignoring removed i_version option
+[  154.057976] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  154.058791] ext4 filesystem being mounted at /45/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.073260] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  154.135195] netlink: 8 bytes leftover after parsing attributes in process `syz.7.328'.
+[  154.234486] loop1: detected capacity change from 0 to 65536
+[  154.289961] mmap: syz.4.336 (4670): VmData 29208576 exceed data ulimit 2. Update limits or use boot option ignore_rlimit_data.
+[  154.304454] loop0: detected capacity change from 0 to 2048
+[  154.304698] EXT4-fs: Invalid want_extra_isize -2147483647
+[  154.356997] audit: type=1400 audit(1753341498.544:15): avc:  denied  { create } for  pid=4690 comm="syz.0.344" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:urandom_device_t:s0 tclass=rawip_socket permissive=1
+[  154.358623] audit: type=1400 audit(1753341498.545:16): avc:  denied  { connect } for  pid=4690 comm="syz.0.344" lport=2 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:urandom_device_t:s0 tclass=rawip_socket permissive=1
+[  154.390405] loop0: detected capacity change from 0 to 2048
+[  154.423358] syz.4.348: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  154.424082]  loop0: p1 p2 p3
+[  154.512116] unchecked MSR access error: WRMSR to 0x38f (tried to write 0x0001000f0000003f) at rIP: 0xffffffffba121688 (native_write_msr+0x8/0x30)
+[  154.513019] Call Trace:
+[  154.513199]  <IRQ>
+[  154.513348]  __intel_pmu_enable_all.constprop.0+0x108/0x330
+[  154.513726]  x86_pmu_enable+0x3ec/0xc20
+[  154.514008]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.514325]  perf_ctx_enable+0xc7/0x140
+[  154.514589]  ctx_resched+0xac/0x100
+[  154.514838]  __perf_install_in_context+0x322/0x870
+[  154.515173]  ? __pfx___perf_install_in_context+0x10/0x10
+[  154.515530]  remote_function+0x127/0x1b0
+[  154.515807]  __flush_smp_call_function_queue+0x15d/0x610
+[  154.516162]  ? __pfx_remote_function+0x10/0x10
+[  154.516467]  __sysvec_call_function_single+0x63/0x200
+[  154.516811]  sysvec_call_function_single+0x69/0x90
+[  154.517144]  </IRQ>
+[  154.517292]  <TASK>
+[  154.517444]  asm_sysvec_call_function_single+0x1a/0x20
+[  154.517785] RIP: 0010:mt_find+0x5e0/0xb50
+[  154.518075] Code: 00 00 fc ff df 48 8b 44 24 08 44 0f b6 a8 c0 98 75 bd 45 8d 65 ff 41 0f b6 c4 4c 8d 74 c5 00 4c 89 f0 48 c1 e8 03 80 3c 08 00 <0f> 85 0d 04 00 00 4d 8b 36 31 ff 4c 89 f6 e8 fd fd 54 fd 4d 85 f6
+[  154.519254] RSP: 0018:ffff88802c48f0d8 EFLAGS: 00000246
+[  154.519630] RAX: 1ffff110015eb20f RBX: ffff88800af59000 RCX: dffffc0000000000
+[  154.520102] RDX: 0000000000000001 RSI: ffff8880324fc300 RDI: ffffffffbd7598c1
+[  154.520582] RBP: ffff88800af59008 R08: ffff88802c48f428 R09: 0000000000000000
+[  154.521062] R10: ffff888006462a7f R11: ffffed1000c8c54f R12: 000000000000000e
+[  154.521533] R13: 000000000000000f R14: ffff88800af59078 R15: 0000000000000001
+[  154.522013]  ? mt_find+0x57e/0xb50
+[  154.522269]  ? __pfx_mt_find+0x10/0x10
+[  154.522544]  ? __pfx___schedule+0x10/0x10
+[  154.522839]  find_extend_vma+0x89/0x1f0
+[  154.523123]  ? __pfx_find_extend_vma+0x10/0x10
+[  154.523450]  ? follow_page_mask+0x1d4/0x1580
+[  154.523772]  ? check_vma_flags+0x211/0x3e0
+[  154.524079]  __get_user_pages+0x1b3/0x11c0
+[  154.524372]  ? __pfx___get_user_pages+0x10/0x10
+[  154.524702]  ? preempt_schedule_common+0x30/0x60
+[  154.525020]  ? down_read_killable+0x150/0x250
+[  154.525322]  ? __pfx_down_read_killable+0x10/0x10
+[  154.525624]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.525935]  ? write_comp_data+0x2a/0x90
+[  154.526190]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.526505]  get_dump_page+0x100/0x220
+[  154.526832]  ? __pfx_get_dump_page+0x10/0x10
+[  154.527170]  ? write_comp_data+0x2a/0x90
+[  154.527520]  dump_user_range+0x384/0x610
+[  154.527873]  ? __pfx_dump_user_range+0x10/0x10
+[  154.528264]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.528576]  ? dump_align+0xa0/0xc0
+[  154.528846]  ? write_comp_data+0x2a/0x90
+[  154.529162]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.529477]  ? __pfx_writenote+0x10/0x10
+[  154.529735]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.530064]  elf_core_dump+0x236f/0x30d0
+[  154.530337]  ? __pfx_elf_core_dump+0x10/0x10
+[  154.530621]  ? kasan_save_stack+0x22/0x50
+[  154.530890]  ? __kasan_kmalloc+0x7f/0x90
+[  154.531159]  ? __kmalloc_node+0x5d/0x140
+[  154.531440]  ? kvmalloc_node+0xbb/0x1f0
+[  154.531703]  ? exit_to_user_mode_prepare+0xd0/0x120
+[  154.532024]  ? irqentry_exit_to_user_mode+0x9/0x20
+[  154.532333]  ? exc_general_protection+0x13c/0x220
+[  154.532650]  ? asm_exc_general_protection+0x26/0x30
+[  154.532976]  ? __stack_depot_save+0x38/0x480
+[  154.533262]  ? 0xffffffffff600000
+[  154.533527]  ? set_track_prepare+0x85/0xd0
+[  154.533832]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.534142]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.534458]  do_coredump+0x2d6c/0x39f0
+[  154.534719]  ? __pfx_do_coredump+0x10/0x10
+[  154.534989]  ? arch_do_signal_or_restart+0x7c/0x6a0
+[  154.535309]  ? exit_to_user_mode_prepare+0xd0/0x120
+[  154.535660]  ? irqentry_exit_to_user_mode+0x9/0x20
+[  154.535972]  ? __pfx__raw_spin_lock_irqsave+0x10/0x10
+[  154.536299]  ? kmem_cache_alloc+0xe2/0x260
+[  154.536597]  ? __pfx_try_to_wake_up+0x10/0x10
+[  154.536877]  ? __create_object+0x535/0xd10
+[  154.537150]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.537450]  ? __pfx_free_object_rcu+0x10/0x10
+[  154.537752]  ? kasan_set_track+0x25/0x30
+[  154.538034]  get_signal+0x18cd/0x1fb0
+[  154.538280]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.538587]  ? __pfx_get_signal+0x10/0x10
+[  154.538856]  ? __pfx_signal_setup_done+0x10/0x10
+[  154.539150]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  154.539452]  ? __send_signal_locked+0xeb/0xb70
+[  154.539751]  arch_do_signal_or_restart+0x7c/0x6a0
+[  154.540081]  ? __pfx_arch_do_signal_or_restart+0x10/0x10
+[  154.540425]  ? __pfx_force_sig+0x10/0x10
+[  154.540767]  ? write_comp_data+0x2a/0x90
+[  154.541049]  exit_to_user_mode_prepare+0xd0/0x120
+[  154.541470]  irqentry_exit_to_user_mode+0x9/0x20
+[  154.541784]  exc_general_protection+0x13c/0x220
+[  154.542195]  asm_exc_general_protection+0x26/0x30
+[  154.542605] RIP: 0033:0x7f5ae778c735
+[  154.542923] Code: 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 48 3d 01 f0 ff ff 73 01 <c3> 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 0f 1f 84
+[  154.544216] RSP: 002b:00002000000004e0 EFLAGS: 00010217
+[  154.544677] RAX: 0000000000000000 RBX: 00007f5ae79acfa0 RCX: 00007f5ae778c72d
+[  154.545223] RDX: 0000200000000500 RSI: 00002000000004e0 RDI: 0000000000001000
+[  154.545827] RBP: 00007f5ae7811bc0 R08: 0000200000000c40 R09: 0000200000000c40
+[  154.546326] R10: 0000200000000540 R11: 0000000000000206 R12: 0000000000000000
+[  154.546929] R13: 00007f5ae79acfac R14: 00007f5ae79ad038 R15: 00007f5ae5dcdd40
+[  154.547387]  </TASK>
+[  154.627916] loop1: detected capacity change from 0 to 2048
+[  154.630922] loop7: detected capacity change from 0 to 128
+[  154.648066] loop3: detected capacity change from 0 to 2048
+[  154.665355] EXT4-fs (loop3): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  154.665429] ext4 filesystem being mounted at /34/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.672558] EXT4-fs (loop3): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  154.688844] FAT-fs (loop7): IO charset maccenteuro not found
+[  154.738599] loop1: detected capacity change from 0 to 512
+[  154.748759] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  154.805708] loop7: detected capacity change from 0 to 2048
+[  154.816303] EXT4-fs: Ignoring removed i_version option
+[  154.816673] EXT4-fs: Ignoring removed oldalloc option
+[  154.820186] EXT4-fs: quotafile must be on filesystem root
+[  154.843427] loop6: detected capacity change from 0 to 128
+[  154.845523] EXT4-fs (loop6): mounted filesystem 76b65be2-f6da-4727-8c75-0525a5b65a09 without journal. Quota mode: none.
+[  154.847889] ext4 filesystem being mounted at /36/mnt supports timestamps until 2038 (0x7fffffff)
+[  154.851096] SELinux: security_context_str_to_sid (user_u) failed with errno=-22
+[  154.861937] EXT4-fs (loop6): unmounting filesystem 76b65be2-f6da-4727-8c75-0525a5b65a09.
+[  154.890096] loop6: detected capacity change from 0 to 2048
+[  154.897068] loop7: detected capacity change from 0 to 512
+[  154.905293] EXT4-fs (loop7): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  154.906106] ext4 filesystem being mounted at /62/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.926882] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  154.933962] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  154.934763] ext4 filesystem being mounted at /37/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.937823] syz.5.389: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  154.943589] loop3: detected capacity change from 0 to 2048
+[  154.945475] loop1: detected capacity change from 0 to 512
+[  154.947620] EXT4-fs error (device loop7): ext4_lookup:1835: inode #12: comm syz-executor: iget: bad extended attribute block 150994944
+[  154.949791] EXT4-fs error (device loop7): ext4_lookup:1835: inode #12: comm syz-executor: iget: bad extended attribute block 150994944
+[  154.951238] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  154.969843] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  154.975312] ext4 filesystem being mounted at /54/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.981547] EXT4-fs (loop3): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  154.983432] ext4 filesystem being mounted at /40/file0 supports timestamps until 2038 (0x7fffffff)
+[  154.986362] EXT4-fs (loop7): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.001633] syz.3.390: attempt to access beyond end of device
+[  155.001633] loop3: rw=2051, sector=1408, nr_sectors = 2048 limit=2048
+[  155.006686] EXT4-fs (loop3): discard request in group:0 block:11 count:16 failed with -5
+[  155.021129] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.030690] cgroup: Invalid name
+[  155.032907] EXT4-fs (loop3): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.060239] loop5: detected capacity change from 0 to 512
+[  155.060506] FAT-fs (loop5): Unrecognized mount option "&&.#*" or missing value
+[  155.215382] loop2: detected capacity change from 0 to 512
+[  155.216189] ext4: Unknown parameter 'obj_role'
+[  155.219015] loop6: detected capacity change from 0 to 1024
+[  155.229771] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  155.247804] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.266705] loop1: detected capacity change from 0 to 732
+[  155.278485] loop3: detected capacity change from 0 to 65536
+[  155.390260] loop6: detected capacity change from 0 to 128
+[  155.413085] loop5: detected capacity change from 0 to 2048
+[  155.442332] EXT4-fs (loop5): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  155.442765] FAT-fs (loop6): IO charset maccenteuro not found
+[  155.467351] EXT4-fs (loop5): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.478354] loop4: detected capacity change from 0 to 4096
+[  155.511697] loop0: detected capacity change from 0 to 1024
+[  155.517968] EXT4-fs: dax option not supported
+[  155.582636] loop0: detected capacity change from 0 to 2048
+[  155.583232] ext3: Unknown parameter 'measure'
+[  155.583901] loop4: detected capacity change from 0 to 512
+[  155.600390] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  155.601193] ext4 filesystem being mounted at /55/file0 supports timestamps until 2038 (0x7fffffff)
+[  155.618289] loop3: detected capacity change from 0 to 4096
+[  155.619600] SELinux: security_context_str_to_sid (root) failed with errno=-22
+[  155.624227] SELinux: security_context_str_to_sid (unconfined_u) failed with errno=-22
+[  155.632636] loop5: detected capacity change from 0 to 732
+[  155.663900] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  155.670725] loop3: detected capacity change from 0 to 512
+[  155.671808] ext4: Unknown parameter 'obj_role'
+[  155.749808] loop1: detected capacity change from 0 to 512
+[  155.752215] loop4: detected capacity change from 0 to 2048
+[  155.752761] SELinux: security_context_str_to_sid (root) failed with errno=-22
+[  155.770479] loop0: detected capacity change from 0 to 1156
+[  156.213947] loop3: detected capacity change from 0 to 128
+[  156.242252] loop4: detected capacity change from 0 to 1024
+[  156.268569] FAT-fs (loop3): IO charset maccenteuro not found
+[  156.269382] EXT4-fs error (device loop4): ext4_quota_enable:6952: comm syz.4.489: Bad quota inum: 1, type: 0
+[  156.269500] EXT4-fs warning (device loop4): ext4_enable_quotas:6997: Failed to enable quota tracking (type=0, err=-117, ino=1). Please run e2fsck to fix.
+[  156.272697] EXT4-fs (loop4): mount failed
+[  156.296376] pci 0000:00:02.0: vgaarb: changed VGA decodes: olddecodes=io+mem,decodes=io+mem:owns=io+mem
+[  156.323492] loop1: detected capacity change from 0 to 512
+[  156.336268] syz.2.497: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  156.354187] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  156.355057] ext4 filesystem being mounted at /72/file0 supports timestamps until 2038 (0x7fffffff)
+[  156.365769] loop2: detected capacity change from 0 to 4096
+[  156.386328] blktrace: Concurrent blktraces are not allowed on loop5
+[  156.418686] loop3: detected capacity change from 0 to 128
+[  156.419677] loop5: detected capacity change from 0 to 1024
+[  156.423868] EXT4-fs: dax option not supported
+[  156.426547] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  156.435707] loop4: detected capacity change from 0 to 512
+[  156.449819] loop0: detected capacity change from 0 to 512
+[  156.450424] SELinux: security_context_str_to_sid (root) failed with errno=-22
+[  156.558059] loop0: detected capacity change from 0 to 4096
+[  156.587435] EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  156.600551] loop1: detected capacity change from 0 to 4096
+[  156.616543] blktrace: Concurrent blktraces are not allowed on loop5
+[  156.667917] loop2: detected capacity change from 0 to 2364
+[  156.671371] syz.5.530: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  156.697677] EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  156.754270] loop1: detected capacity change from 0 to 2048
+[  156.762375] EXT4-fs: Ignoring removed i_version option
+[  156.774805] loop0: detected capacity change from 0 to 128
+[  156.788364] loop3: detected capacity change from 0 to 732
+[  156.789752] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  156.790765] ext4 filesystem being mounted at /79/file0 supports timestamps until 2038 (0x7fffffff)
+[  156.830437] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  156.843209] FAT-fs (loop0): IO charset maccenteuro not found
+[  156.854204] loop2: detected capacity change from 0 to 8192
+[  156.860228]  loop2: p1 p2 p3
+[  156.884614] loop6: detected capacity change from 0 to 4096
+[  156.953748] blktrace: Concurrent blktraces are not allowed on loop5
+[  157.073868] loop2: detected capacity change from 0 to 128
+[  157.076813] loop1: detected capacity change from 0 to 2048
+[  157.077437] EXT4-fs: Ignoring removed i_version option
+[  157.080978] EXT4-fs (loop1): VFS: Can't find ext4 filesystem
+[  157.115148] FAT-fs (loop2): IO charset maccenteuro not found
+[  157.123518] syz.3.570: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  157.257142] kauditd_printk_skb: 4 callbacks suppressed
+[  157.257165] audit: type=1400 audit(1753341501.444:21): avc:  denied  { map } for  pid=5330 comm="syz.3.585" path="pipe:[17067]" dev="pipefs" ino=17067 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=fifo_file permissive=1
+[  157.259508] audit: type=1400 audit(1753341501.444:22): avc:  denied  { execute } for  pid=5330 comm="syz.3.585" path="pipe:[17067]" dev="pipefs" ino=17067 scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=fifo_file permissive=1
+[  157.290219] blktrace: Concurrent blktraces are not allowed on loop0
+[  157.422048] syz.6.604: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  157.692766] loop5: detected capacity change from 0 to 128
+[  157.711137] syz.6.628: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  157.740180] FAT-fs (loop5): IO charset maccenteuro not found
+[  157.785515] audit: type=1107 audit(1753341501.972:23): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:kernel_t:s0 msg='avc:  denied  { status } for auid=n/a uid=0 gid=0 path="/lib/systemd/system/systemd-networkd.service" cmdline="" scontext=system_u:system_r:kernel_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=service permissive=1
+[  157.785515]  exe="/usr/lib/systemd/systemd" sauid=0 hostname=? addr=? terminal=?'
+[  157.828287] loop4: detected capacity change from 0 to 2048
+[  157.845290] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  157.846132] ext4 filesystem being mounted at /81/file2 supports timestamps until 2038 (0x7fffffff)
+[  157.911378] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  158.079601] loop4: detected capacity change from 0 to 4096
+[  158.103285] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  158.144697] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  158.240732] loop6: detected capacity change from 0 to 2048
+[  158.270784] EXT4-fs (loop6): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: none.
+[  158.271456] ext4 filesystem being mounted at /86/file0 supports timestamps until 2038 (0x7fffffff)
+[  158.280544] syz.2.674: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  158.294168] EXT4-fs (loop6): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  158.298327] tmpfs: Bad value for 'nr_blocks'
+[  158.301436] loop1: detected capacity change from 0 to 512
+[  158.302014] EXT4-fs: Ignoring removed bh option
+[  158.302333] EXT4-fs: quotafile must be on filesystem root
+[  158.451674] tmpfs: Bad value for 'mpol'
+[  158.483228] loop4: detected capacity change from 0 to 2048
+[  158.500121] syz.1.692: calling unsupported SCSI_IOCTL_SEND_COMMAND
+[  158.501591] EXT4-fs (loop4): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  158.501657] ext4 filesystem being mounted at /91/file2 supports timestamps until 2038 (0x7fffffff)
+[  158.516948] EXT4-fs (loop4): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  158.566467] loop1: detected capacity change from 0 to 2048
+[  158.585814] EXT4-fs (loop1): mounted filesystem 00000000-0000-0000-0000-000000000000 without journal. Quota mode: writeback.
+[  158.587048] ext4 filesystem being mounted at /108/file2 supports timestamps until 2038 (0x7fffffff)
+[  158.611408] EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.
+[  158.741547] tmpfs: Unknown parameter 'sizeÙ,0'
+[  158.831603] sg_write: data in/out 65500/2905 bytes for SCSI command 0x0-- guessing data in;
+[  158.831603]    program syz.0.715 not setting count and/or reply_len properly
+[  158.832948] ------------[ cut here ]------------
+[  158.833249] WARNING: CPU: 1 PID: 5685 at lib/iov_iter.c:623 _copy_from_iter+0x301/0x1060
+[  158.833770] Modules linked in:
+[  158.834072] CPU: 1 PID: 5685 Comm: syz.0.715 Not tainted 6.3.0-rc6 #1
+[  158.834466] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+[  158.835206] RIP: 0010:_copy_from_iter+0x301/0x1060
+[  158.835590] Code: 4d 8b 6f 08 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 49 0b 00 00 49 8b 6f 10 e9 91 fe ff ff e8 4f 35 47 ff <0f> 0b 45 31 e4 e9 e1 fe ff ff e8 40 35 47 ff 31 ff 89 de e8 07 37
+[  158.837119] RSP: 0018:ffff888033647618 EFLAGS: 00010282
+[  158.837445] RAX: 0000000000000ee4 RBX: 0000000000000000 RCX: 0000000000080000
+[  158.837895] RDX: ffffc90000d8b000 RSI: ffff88800e023240 RDI: 0000000000000002
+[  158.838320] RBP: 0000000000001000 R08: ffff888033647a98 R09: 0000000000000100
+[  158.838797] R10: ffff888005a46467 R11: ffffed1000b48c8c R12: 0000000000001000
+[  158.839239] R13: ffffea0000ae5e00 R14: 0000000000000000 R15: ffff888033647838
+[  158.839684] FS:  00007fda94ca7700(0000) GS:ffff88806d300000(0000) knlGS:0000000000000000
+[  158.840174] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  158.840537] CR2: 00005566ead06da0 CR3: 0000000005554000 CR4: 0000000000750ee0
+[  158.840979] PKRU: 80000000
+[  158.841151] Call Trace:
+[  158.841309]  <TASK>
+[  158.841450]  ? write_comp_data+0x2a/0x90
+[  158.841707]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.842010]  ? __pfx__copy_from_iter+0x10/0x10
+[  158.842297]  ? bio_add_pc_page+0xc5/0x110
+[  158.842554]  copy_page_from_iter+0x25f/0x430
+[  158.842841]  blk_rq_map_user_iov+0xb3a/0x15f0
+[  158.843120]  ? __pfx_blk_rq_map_user_iov+0x10/0x10
+[  158.843423]  ? sg_common_write.isra.0+0xbe5/0x1580
+[  158.843739]  ? __alloc_pages+0x2c6/0x590
+[  158.843998]  ? write_comp_data+0x2a/0x90
+[  158.844249]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.844554]  blk_rq_map_user+0xfa/0x160
+[  158.844806]  ? __pfx_blk_rq_map_user+0x10/0x10
+[  158.845098]  ? write_comp_data+0x2a/0x90
+[  158.845349]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.845651]  ? alloc_pages+0x123/0x300
+[  158.845907]  ? write_comp_data+0x2a/0x90
+[  158.846157]  blk_rq_map_user_io+0xcf/0xe0
+SYZFAIL: failed to recv rpc
+fd=3 want=4 recv=0 n=0 (errno 9: Bad file descriptor)
+[  158.846413]  sg_common_write.isra.0+0xd4b/0x1580
+[  158.846833]  ? __pfx_sg_common_write.isra.0+0x10/0x10
+[  158.847204]  ? write_comp_data+0x2a/0x90
+[  158.847461]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.847758]  ? ___ratelimit+0x90/0x450
+[  158.848008]  sg_write+0x6ce/0xb30
+[  158.848231]  ? __pfx_sg_write+0x10/0x10
+[  158.848485]  ? write_comp_data+0x2a/0x90
+[  158.848738]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.849053]  ? futex_wait+0x53f/0x670
+[  158.849338]  ? __pfx_futex_wait+0x10/0x10
+[  158.849602]  ? write_comp_data+0x2a/0x90
+[  158.849863]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.850160]  ? write_comp_data+0x2a/0x90
+[  158.850412]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.850708]  ? selinux_file_permission+0x3a/0x550
+[  158.851021]  ? write_comp_data+0x2a/0x90
+[  158.851271]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.851567]  ? security_file_permission+0x49a/0x6c0
+[  158.851892]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.852189]  vfs_write+0x255/0xba0
+[  158.852419]  ? __pfx_sg_write+0x10/0x10
+[  158.852676]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.852985]  ? __pfx_vfs_write+0x10/0x10
+[  158.853244]  ? __pfx_do_futex+0x10/0x10
+[  158.853490]  ? write_comp_data+0x2a/0x90
+[  158.853751]  ? write_comp_data+0x2a/0x90
+[  158.854010]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.854306]  ? __fget_light+0x1b3/0x540
+[  158.854554]  ? write_comp_data+0x2a/0x90
+[  158.854818]  ksys_write+0x125/0x250
+[  158.855062]  ? __pfx_ksys_write+0x10/0x10
+[  158.855327]  ? switch_fpu_return+0x10f/0x270
+[  158.855611]  ? __sanitizer_cov_trace_pc+0x21/0x60
+[  158.855917]  ? exit_to_user_mode_prepare+0x75/0x120
+[  158.856236]  do_syscall_64+0x3c/0x90
+[  158.856473]  entry_SYSCALL_64_after_hwframe+0x72/0xdc
+[  158.856809] RIP: 0033:0x7fda9666572d
+[  158.857049] Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+[  158.858147] RSP: 002b:00007fda94ca6ba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+[  158.858610] RAX: ffffffffffffffda RBX: 00007fda96885fa0 RCX: 00007fda9666572d
+[  158.859054] RDX: 0000000000000b83 RSI: 0000200000000100 RDI: 0000000000000005
+[  158.859491] RBP: 00007fda966eabc0 R08: 0000000000000000 R09: 0000000000000000
+[  158.859927] R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+[  158.860355] R13: 00007fda96885fac R14: 00007fda96886038 R15: 00007fda94ca6d40
+[  158.860797]  </TASK>
+[  158.860952] ---[ end trace 0000000000000000 ]---
+
+VM DIAGNOSIS:
+15:18:24  Registers:
+info registers vcpu 0
+RAX=dffffc0000000000 RBX=ffff888005693000 RCX=1ffff11001861caa RDX=1ffff11002c28caa
+RSI=ffff88800c30e480 RDI=ffff888016146550 RBP=0000000177ca8e28 RSP=ffff88806d209d10
+R8 =000000261f087e1b R9 =ffffed100da413af R10=0000000000000003 R11=ffffed100da413ae
+R12=00000001780ffb99 R13=ffff888016146510 R14=ffff88800c30e550 R15=ffff888005693000
+RIP=ffffffffba229738 RFL=00000046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffff88806d200000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe0643608000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe0643606000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007fff91178be0 CR3=0000000022754000 CR4=00750ef0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000000f42400000000000000000 XMM01=000000000000000000000000000f4240
+XMM02=00007fe8bbd8b31800007fe8bbd8b2f0 XMM03=00007fe8bbd8b32800007fe8bbd8b320
+XMM04=00007fe8bc8eda4000007fe8bbd8b2e0 XMM05=00007fe8bbd8b2f800007fe8bbd8b340
+XMM06=00007fe8bbd8b33800007fe8bbd8b330 XMM07=00007fe8bbd8b32800007fe8bbd8b320
+XMM08=000000000000000000524f5252450040 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000
+info registers vcpu 1
+RAX=0000000000000065 RBX=0000000000000000 RCX=0000000000000000 RDX=00000000000003f8
+RSI=ffff88800e023240 RDI=ffffffffbfab3c48 RBP=ffffffffbfab3c40 RSP=ffff888033646f98
+R8 =0000000000000001 R9 =ffffed1000d1d01f R10=ffff8880068e80f7 R11=ffffed1000d1d01e
+R12=0000000000000065 R13=000000000000000c R14=0000000000000000 R15=0000000000000010
+RIP=ffffffffbb34ed0d RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 00007fda94ca7700 ffffffff 00c00000
+GS =0000 ffff88806d300000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe76c7ef5000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe76c7ef3000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00005566ead06da0 CR3=0000000005554000 CR4=00750ee0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=00000000000f42400000000000000000 XMM01=000000000000000000000000000f4240
+XMM02=ffffffff8179e716ffffffff8179dded XMM03=ffffffff8179d2a2ffffffff8179d21b
+XMM04=00007f1b9f6dca4000007f1b9eb7a2e0 XMM05=00007f1b9eb7a2f800007f1b9eb7a340
+XMM06=00007f1b9eb7a33800007f1b9eb7a330 XMM07=00007f1b9eb7a32800007f1b9eb7a320
+XMM08=000000000000000000524f5252450040 XMM09=00000000000000000000000000000000
+XMM10=00000000000000000000000000000000 XMM11=00000000000000000000000000000000
+XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
+XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000

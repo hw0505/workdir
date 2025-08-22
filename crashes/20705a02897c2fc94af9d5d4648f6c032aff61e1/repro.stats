@@ -1,0 +1,2595 @@
+Extracting prog: 3m51.929305826s
+Minimizing prog: 35.278µs
+Simplifying prog options: 0s
+Extracting C: 1m28.331075159s
+Simplifying C: 4m53.67435644s
+
+
+extracting reproducer from 56 programs
+first checking the prog from the crash report
+single: executing 1 programs separately with timeout 30s
+testing program (duration=30s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+detailed listing:
+executing program 0:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+
+program did not crash
+single: failed to extract reproducer
+bisect: bisecting 56 programs with base timeout 30s
+testing program (duration=44s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): [1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+detailed listing:
+executing program 5:
+sched_yield()
+executing program 5:
+lchown(&(0x7f0000000000), 0x0, 0x0)
+executing program 5:
+getcwd(&(0x7f0000000000), 0x0)
+executing program 6:
+open_tree(0xffffffffffffffff, &(0x7f0000000000), 0x0)
+executing program 5:
+remap_file_pages(0x0, 0x0, 0x0, 0x0, 0x0)
+executing program 5:
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+executing program 6:
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+executing program 6:
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x1000000)=nil, 0x1000000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+executing program 1:
+seccomp$SECCOMP_SET_MODE_FILTER_LISTENER(0x1, 0x8, &(0x7f0000000140)={0x2, &(0x7f0000000100)=[{0x20, 0x4, 0x1, 0x10}, {0x6, 0x2, 0x2, 0x2}]})
+executing program 1:
+delete_module(&(0x7f00000002c0)='\x00', 0x200)
+executing program 2:
+add_key$keyring(&(0x7f0000000000), 0x0, 0x0, 0x0, 0xffffffffffffffff)
+executing program 8:
+syz_open_procfs$namespace(0x0, &(0x7f0000000000)='ns/mnt\x00')
+executing program 0:
+timer_create(0x1, &(0x7f0000000100)={0x0, 0x1c, 0x2}, &(0x7f0000000140))
+executing program 1:
+msync(&(0x7f0000ffa000/0x3000)=nil, 0x3000, 0x0)
+executing program 2:
+prctl$PR_SET_NO_NEW_PRIVS(0x26, 0x1)
+executing program 7:
+getrusage(0xffffffffffffffff, &(0x7f0000000000))
+executing program 8:
+fsmount(0xffffffffffffffff, 0x0, 0x0)
+executing program 3:
+epoll_pwait(0xffffffffffffffff, &(0x7f0000000180)=[{}], 0x1, 0xd, 0x0, 0x0)
+executing program 4:
+add_key$keyring(0x0, 0x0, 0x0, 0x0, 0xffffffffffffffff)
+executing program 9:
+syz_open_procfs$namespace(0x0, &(0x7f0000000000)='ns/mnt\x00')
+executing program 1:
+keyctl$set_reqkey_keyring(0xe, 0x1)
+executing program 8:
+syz_mount_image$iso9660(&(0x7f00000009c0), &(0x7f0000000a00)='./file0\x00', 0x0, &(0x7f0000000280)=ANY=[@ANYBLOB="686964652c696f636861727365743da8ad6f383935392d342c73657373696f6e3d3078303030303030303030323030303035362c6d61703d6e6f726d416c2c756e686964652c6769643d", @ANYRESHEX=0x0, @ANYBLOB=',\x00'], 0x1, 0x9b4, &(0x7f0000000a80)="$eJzs3c9vHHfZAPBnJrazcfq+r9umaRrlfbNN30IagrtrtwlWesC11+4Wx1t57aoRh8qNnWDViau4AjWnHvgHgAPiyAGUEwWhSly5AQcOCKl/QXsEc0FCQhTN7PhH0iTr1F7b2J+P1e549pmZ7ziWn3lmZ+YJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCSkdFKpZrERH1y5q3yg42MTjUuP+T91fU9m+RrfbbtdiOS7L8oleJEa9aJx5K1d/87+/+ZONZa27EoZa+luH30eN+lJ7vS1eUfMqAdsfzB7XdnFxfnb+32QHbJeG2y3mzULw+P18r1ZqM8dOFC5cXXxprlsfpErXmlOV27XB6Zqg1PN6bKZ0deKFeHhgbLtf4rjZnJ8dHhidrqzItfH6hULpRf73+jNjzVbEy++Hp/c+S1+sREfXI8j8nezmIuZr+I36pPl6drw5fL5WsLi/OD7QaZBVU3EzTQLmigMjBQrQ4MVC+8PPTyxUql6wszKveIL0Ts/i8tu6sjf8fhy0iL/B8TUY/JmIm3onzfr5EYjaloxOUHvF9Yzf/Pv1h76HY35v9TrVmn+tbz/xOR5//jrbUdf1D+f8BYdu5rOT6I2/FuzMZiLMZ83Nr1Ee3s13jUYjLq0YxG1ONyDOdzysWccgzFhbgQlXg7XouxaEY5xqIeE1GLZlyJZkxHLf+NGompqMVwTEcjpqIcZ2MkXohyVGMohmIwylGL/rgSjZiJyRiP0RjO13ItFvKf++BDxrgWVN1M0MBDguR/tq5Tf8rhkX2+mv8BgIPj1dqw/A8AB8xkc6oyIP8DwIEyrf4HAAAAAAAAAAAAAAAAAAAAAAAAAACA7ZZEGkcj4pfjK8nGzpSlvOH/AxfrSfIl00havXyjdGHw4shYdWy0UqlUqhe/Mbwjo1/zeDSa08PlkaUb792aX16enyvP3Fy4ujQ3v+k1bHX5R/RK32eHjx7vuzSUfXPu+vzNheWlhRuz1zu2QQDYoCvS+CwiTn+0kjxb5PI4NzM6Vp54s1y/eW1pQ2y62iZgi7myzbFFp/Xs6NbkdgD2oO5I47mI+M5PV5IzWY4vjgHSr+WNAXd7eA+Un3dIIk6HHAsAj6on0mhExNzjv0iy44BDsQ/q+1J2TJDvxMzoWL4jiwuzN9+P/BzGoVZU370LrZ772OPHEn0R38zG2qNnIwBf3uFI41cRceN/SvH/+ecBAMB+V4o0Wtf9rSTP7/ZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAYJ9IIo3HIuLTQytJZcP8Lfb/H3l1R0a/Rv9/AHgEXZHG34v+/1X9/7ef3A7AHtQdaQwW/f8H9P8HgAOhJ9J4u+j/P6j//94/ltD/H4BtcDjS+G3R//8l/f8B4EAoRRqt6/5Wkpd3ezAAAAAAAAAAAAAAAAAAAAAAAAAAAACwTxyJND6NiMG/fTfvK7OxL/3GDjOPtWk3k73dX0xvpidfd9FrME2yr23cIQCgrVKk8Uo+tZIM7/ZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD0tjTT+GBHJJytJJBHxYUQ5Wq+V3R4cANAZSRqfRsT//nkly/7xSt9nh48e77s0FBGH4lB+SJBsjG80p4fLI0s33rs1v7w8P1eeublwdWlufrObK42MTjUud2JHNqWnw+Pv2fIIS9kx2Qbn8gHPjI7lg15cmL35fjY7TQ5teVMAHFylSOOf+dRKkuz2YACAHdGdpPFfEfHOP+6s1Z1drZq/q/VdJf288LNj67VpqThYWD1mWD1v8ORDpu97fHHu+vzNheWlhRuz19sV4aViuypfANiaJEnjdxEx/s6JPK8m0fvFc9BF3F8j4uIPykVc9GZxqye8D+fJvXRtYXG+/+rS4lwW/8OI+P3PTxXxaU8WXxxURPd6fCWL/SgiPvl4NTby2MNFbGk9tprFXoyI2V/fHVsqYo+sxw5ksWciYvFHd8ceKWJ712MHO/tTBoC9Jav/vxcRPz5/Zy03P6z+X63hp4vXTtf/3RsWKhXb7d6unQeAAyqrkf9Q1P/dber/P0XER/86VcS1aune4v2jG+r5nd8LAOBRZPX/G1k+/8mdtXP5Rf1flNnr9f/3+9Zr+LnitdP1/+F76v9su09v184DwAGV5f9XI2Lgyp21z9s3k/9X6/5O5//SPfk/2+6J7dp5ADigsvz/7YhovnFn7Rq6zeT/s88Vyxffdyr/H7kn/2fbfWbb9h4ADqYs/2f19JtH7qxdF7+X8n+v/A8A2y7L/1+NiI9/c2ftnP5m8v/J4u6ATp//P3pP/s+2+3/btvcAcDAlcSxpZebueCqfGqtP1FzCDwAAAPtJ3t/n2Orp/uSpSNT/AAAAsN8kcbz4/L83nm5NXYuFWIx57f8BAABgv8g//z/eaucXkTwdifofAAAA9psz+f3/+T0A+eN/S3E7f1xPV5qfG0iS9hHJ+TjRijhRdAWaKyJa5xeS3rH6RK1/pDFxqRpfyZ8ykN9pcN+1dee3H5yLZ1pRzxTPJOq9e42lLKraf6ka5+JkK/Jk64mEz529T+TApiMHs0gA2O/OtMnHm8n/5+J0K+J066mAXSfvk1krMisA7BVn8uv/82sAHpj/20QkL7Wp/59Yu6SgP67GUizGXJzP7zbIrzi471p7N1yGcL7N2YD12Gqcb1Plr8cOPELs4I7/uwBAJ51pk4c3k//Pt6n/e11SCAB7yvIHt9+dXVycv9XBid3eRwDgbrI0AAAAAAAAAAAAAADsfTtx/58JEyb+0yZ2+y8T0GlppPGXiEg+WUnKSUR8GFGO1qun9QDA/vTvAAAA//8PhxFw")
+executing program 0:
+msync(&(0x7f0000ffa000/0x3000)=nil, 0x3000, 0x0)
+executing program 2:
+syz_clone(0x80111000, 0x0, 0x0, 0x0, 0x0, 0x0)
+executing program 4:
+request_key(&(0x7f0000000000)='logon\x00', &(0x7f0000000040)={'syz', 0x0}, &(0x7f0000000080)='\\%}\x00', 0x0)
+executing program 7:
+capget(&(0x7f0000000000)={0x20080522}, &(0x7f0000000040)={0x80, 0x0, 0x2, 0x3ff, 0x0, 0x1})
+executing program 3:
+mount$9p_tcp(0x0, &(0x7f0000000140)='./cgroup/cgroup.procs\x00', &(0x7f0000000040), 0x10800, 0x0)
+executing program 1:
+mount$cgroup(0x0, &(0x7f0000000240)='./cgroup.cpu/cgroup.procs\x00', &(0x7f0000000280), 0x210801, &(0x7f0000000040)={[{@name={'name', 0x3d, '__Lju_\x00\x00\x00\xb1I\x03\xc6\xa4\x04)\xa7\xdeSqQ\xaf\xee\x88\xb4\xc2\xcf{\xb2\x9d\xb8\xeepO-'}}]})
+executing program 9:
+truncate(0x0, 0xfffffffffffffffd)
+executing program 0:
+getresuid(0xfffffffffffffffd, 0x0, 0x0)
+executing program 2:
+syz_mount_image$ext4(&(0x7f0000000400)='ext4\x00', &(0x7f0000000440)='./file0\x00', 0x0, &(0x7f0000000480), 0x1, 0x3cb, &(0x7f00000008c0)="$eJzs3E9rHOUfAPDvTP79mvbnriAoegl4aESaZLeKBgT14kmloAevy+YP1W0jyQq23UNFQfAgCHrx5t134KEefANefANepFg0l0a8RGZ2ZrtNsjFpdl2afj7wMM8zM9vn+c5Mh+9Mdp8AHllzEfFaRExERD0iKsX6tChxs1uy/Xa2O82/tjvNJHZ33/kjiSQi7m53muW/lRTLs0VjPo1IP4t45ub+freuXf+g0WqtbhbtxfaVDxe3rl2/cPlKY311ffXqxZeWXq4v15drS0OLdX2iOr1z4+1Pv1z+5taTF/6ez8Z7rtjWH8ewzMVc75js9eKwOxuz6XEPAACAI0kjZrLlZJ7/V2Iir3VVYrEzzrEBAAAAw7H7arEEAAAATrHEsz8AAACccuX3AO5ud5plGePXEf5zd16PiGo3/p2iRH5UJuN/xT5TI/x961xEXLrx1ftZiRH9DhkAoN+PWf6zdFD+l8ZTffvNROT50Jkh9z+3p70//0lvD7nL+2T53yvF3Da9/K/bb7lLdaJo/T9PFaeStcut1aWIeCwi5mNqJmvXDumj+sbPfw7a1p//ZSXrv8wFi3Hcnpy5/zMrjXbjJDH3u/NJxNOTB8Wf9PLfJCJmT9BH7ff3bg3a9u/xj9budxHnDzz/92buSQ6fn2gxvx4Wy6tivx8ufbE1qP9xx5+d/9nD468m/fM1DYxksLee+3xt0LYHvf6nk3fzevlc9nGj3d6sRUwnb+5fX7/32bJd7p/FP//swf//y/tfUsxpda64BxzX+W9/+f7B4x+tLP6VY53/41dmN3/9aVD/Rzv/L+S1+WLNUe5/Rx3gSY4dAAAAPCzS/L1Gki706mm6sNB93/FEzKatja3282sbH11d6b7/qMZUWr7pqvS9D611/4zea9f3tC9GxOMR8XXlTN5eaG60VsYdPAAAADwizg54/s/8Vhn36AAAAIChqY57AAAAAMDIef4HAACAU+0k8/qpqKic1sq470wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPt38CAAD//8dj1AM=")
+executing program 9:
+futex(&(0x7f0000000180)=0x2, 0x9, 0x1, 0x0, 0x0, 0x1)
+executing program 4:
+socket$inet6(0xa, 0xe, 0x2)
+executing program 7:
+faccessat2(0xffffffffffffffff, 0x0, 0x4, 0x100)
+executing program 3:
+delete_module(&(0x7f00000002c0)='\x00', 0x200)
+executing program 1:
+rt_sigtimedwait(&(0x7f0000000180)={[0x3]}, 0x0, 0x0, 0x8)
+executing program 0:
+utimensat(0xffffffffffffffff, 0x0, 0x0, 0x100)
+executing program 3:
+clock_gettime(0x9, &(0x7f0000000740))
+executing program 4:
+add_key$keyring(0x0, 0x0, 0x0, 0x0, 0xffffffffffffffff)
+executing program 8:
+mount_setattr(0xffffffffffffffff, 0x0, 0x0, 0x0, 0x0)
+executing program 9:
+timer_create(0x1, &(0x7f0000000100)={0x0, 0x1c, 0x2}, &(0x7f0000000140))
+executing program 7:
+prctl$PR_SET_NO_NEW_PRIVS(0x26, 0x1)
+executing program 2:
+fsmount(0xffffffffffffffff, 0x0, 0x0)
+executing program 0:
+getrusage(0xffffffffffffffff, &(0x7f0000000000))
+executing program 3:
+keyctl$set_reqkey_keyring(0xe, 0x1)
+executing program 4:
+sync_file_range(0xffffffffffffffff, 0x1ff, 0xa652, 0x6b9c7d9c46073d73)
+executing program 8:
+syz_clone(0x80111000, 0x0, 0x0, 0x0, 0x0, 0x0)
+executing program 9:
+io_uring_enter(0xffffffffffffffff, 0x1e5, 0x4175, 0x19, 0x0, 0xff60)
+executing program 7:
+statfs(0x0, 0x0)
+executing program 2:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+executing program 3:
+capget(&(0x7f0000000000)={0x20080522}, &(0x7f0000000040)={0x80, 0x0, 0x2, 0x3ff, 0x0, 0x1})
+executing program 4:
+truncate(0x0, 0xfffffffffffffffd)
+executing program 8:
+getresuid(0xfffffffffffffffd, 0x0, 0x0)
+executing program 0:
+syz_clone3(&(0x7f0000000840)={0x100000000, 0x0, 0x0, 0x0, {0x26}, 0x0, 0x0, 0x0, &(0x7f0000000380)=[0xffffffffffffffff], 0x1}, 0x58)
+executing program 7:
+syz_mount_image$ext4(&(0x7f00000004c0)='ext4\x00', &(0x7f0000000500)='./file0\x00', 0x0, &(0x7f0000000540), 0x1, 0x49c, &(0x7f0000000580)="$eJzs3U9rXOUaAPDnnCRN2qY36b2F+2dze9ve2wulM5lIChXEigsFLYj9ADUm0xgyyYTMpCahYPsVVLTgQkRw5UbQfRFxqxtRF+LGlSBaKiK4GDlnJmmaZpJo0wxkfj84nPOeM5nnfTOc95k8SeYNoGsdj4jrEXEgIl6IiKHW+aS1xYXmlj3uzu1rE9mWRKNx6cckv561Y93XZA63nnMgIp5/KuLF5P64teWVmfFKpbzQahfrs/PF2vLK2enZ8anyVHludGTs/FjpXKlU2rWxvvrL4N9PfHzhsbefffez9z5cWsq6Ndi6tn4cu6k59L61OJneiHjmYQTrgJ7WeA50uiP8KWlE/DUiTuT3/1D05K8mALCfNRpD0Rha3wYA9rs0r4ElaaFVCxiMNC0UmjW8Y3EorVRr9TNXqotzk81a2XD0pVemK+WRVq1wOPqSrF3Kj++2Rze0H4mIoxHxev/BvF2YqFYmO/nGBwC62OEN+f/n/mb+BwD2uYFOdwAA2HPyPwB0H/kfALqP/A8A3Uf+B4DuI/8DQPeR/wGgqzx38WK2NVY//3ry6vLiTPXq2clybaYwuzhRmKguzBemqtWp/DN7Zrd7vkq1On8u5haXivVyrV6sLa9cnq0uztUv55/rfbnctyejAgC2cvTft75OIuL6owfzLdat5SBXw/6WdroDQMf0dLoDQMdY7Qu6l5/xgU2W6L1H2z8Rurn7fQH2xul/qv9Dt1L/h+6l/g/dS/0fulejkVjzHwC6jBo/4Pf/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8McN5luSFlprgQ9GmhYKEUciYjj6kivTlfJIRPwlIr7q7+vP2qVOdxoAeEDp90lr/a/TQ6cGN149kPzan+8j4uW3Lr25NF6vL5Sy8z+tna/fbJ0f7UT/AYDtrObp1Ty+6s7taxOr217254cnmouL3h+/N3rz/UD0RcShO0mr3ZS9X+nZhfjXb0TEPzaLn+S1keHWyqcb42exj+xp/PSe+Gl+rbnPvhd/24W+QLe5lc0/Fza7/9I4nu83v/8H8hnqwbWf/9K1+a+nzfx3fKdj/HTo6bbxb0T8q3fz+Wc1ftIm/qkdxv+u+s1r7a413ok4vWn+Se6JVazPzhdryytnp2fHp8pT5bnRkbHzY6VzpVKpmNeoi6uV6vs9/saXr2w1/kNt4g9sM/7/7nD8337+5Cf/2SL+/09u/vof2yJ+lhP/t8P475/86KV217L4k23Gv93rf2aH8W998cFvO3woALAHassrM+OVSnnBgQMHDtYOOj0zAQ/b3Zu+0z0BAAAAAAAAAAAAAADa2Yt/J+r0GAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANi/fg8AAP//Uunccw==")
+executing program 9:
+socket$inet6(0xa, 0xe, 0x2)
+
+program did not crash
+replaying the whole log did not cause a kernel crash
+single: executing 1 programs separately with timeout 1m40s
+testing program (duration=1m40s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+detailed listing:
+executing program 0:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+
+program crashed: WARNING in split_huge_page_to_list
+single: successfully extracted reproducer
+found reproducer with 1 syscalls
+minimizing guilty program
+extracting C reproducer
+testing compiled C program (duration=1m47.120448132s, {Threaded:true Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+simplifying C reproducer
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:8 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox:none SandboxArg:0 Leak:false NetInjection:true NetDevices:true NetReset:true Cgroups:true BinfmtMisc:true CloseFDs:true KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:true UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:true HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:false HandleSegv:true Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:true Swap:false UseTmpDir:false HandleSegv:false Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing compiled C program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+program crashed: WARNING in split_huge_page_to_list
+testing program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+detailed listing:
+executing program 0:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+
+program crashed: WARNING in split_huge_page_to_list
+validation run: crashed=true
+testing program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+detailed listing:
+executing program 0:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+
+program crashed: WARNING in split_huge_page_to_list
+validation run: crashed=true
+testing program (duration=1m47.120448132s, {Threaded:false Repeat:true RepeatTimes:0 Procs:1 Slowdown:1 Sandbox: SandboxArg:0 Leak:false NetInjection:false NetDevices:false NetReset:false Cgroups:false BinfmtMisc:false CloseFDs:false KCSAN:false DevlinkPCI:false NicVF:false USB:false VhciInjection:false Wifi:false IEEE802154:false Sysctl:false Swap:false UseTmpDir:false HandleSegv:false Trace:false LegacyOptions:{Collide:false Fault:false FaultCall:0 FaultNth:0}}): madvise
+detailed listing:
+executing program 0:
+madvise(&(0x7f0000002000/0x4000)=nil, 0x4000, 0x64)
+
+program crashed: WARNING in split_huge_page_to_list
+validation run: crashed=true
+reproducing took 13m2.867693996s
+repro crashed as (corrupted=false):
+flags: 0x4000000000010001(locked|head|zone=1)
+raw: 4000000000010001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000001 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 1217 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Modules linked in:
+CPU: 0 PID: 1217 Comm: syz.2.16 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc9000052fba0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: ffff88800bd41e40
+RDX: 0000000000000000 RSI: ffff88800bd41e40 RDI: 0000000000000002
+RBP: ffffc9000052fcc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffff520000a5f2a R12: ffffea00005d0000
+R13: ffffea00005d0080 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007f17aff0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f17af145f70 CR3: 000000000ab72002 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 00000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? console_unlock+0x1b4/0x240 kernel/printk/printk.c:2695
+ ? can_split_folio+0x530/0x530 arch/x86/include/asm/bitops.h:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? try_memory_failure_hugetlb+0x1bf/0xa40 mm/memory-failure.c:1943
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ split_huge_page include/linux/huge_mm.h:188 [inline]
+ try_to_split_thp_page+0x13e/0x5c0 mm/memory-failure.c:1622
+ memory_failure+0x9d8/0x2150 mm/memory-failure.c:2185
+ ? try_memory_failure_hugetlb+0xa40/0xa40 include/linux/hugetlb.h:677
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ns_capable_common+0x9d/0x140 kernel/capability.c:363
+ madvise_inject_error mm/madvise.c:1142 [inline]
+ do_madvise+0x8d9/0xf20 mm/madvise.c:1427
+ ? madvise_free_pte_range+0x1760/0x1760 arch/x86/include/asm/bitops.h:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? handle_mm_fault+0x42c/0x910 mm/memory.c:5229
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? do_user_addr_fault+0x722/0x1dc0 arch/x86/mm/fault.c:1467
+ __do_sys_madvise mm/madvise.c:1452 [inline]
+ __se_sys_madvise mm/madvise.c:1450 [inline]
+ __x64_sys_madvise+0xb5/0x120 mm/madvise.c:1450
+ ? exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f17af1b572d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffc453461f8 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007f17af3d5fa0 RCX: 00007f17af1b572d
+RDX: 0000000000000064 RSI: 0000000000004000 RDI: 0000200000002000
+RBP: 00007f17af23abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000ff8 R15: 00007f17af3d5fa0
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0x17402: recovery action for unsplit thp: Ignored
+2025/08/01 15:30:27 executed programs: 2
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+2025/08/01 15:30:32 executed programs: 273
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+
+final repro crashed as (corrupted=false):
+flags: 0x4000000000010001(locked|head|zone=1)
+raw: 4000000000010001 0000000000000000 dead000000000122 0000000000000000
+raw: 0000000000000001 0000000000000000 00000002ffffffff 0000000000000000
+page dumped because: VM_WARN_ON_ONCE_FOLIO(is_hzp)
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 1217 at mm/huge_memory.c:2660 split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Modules linked in:
+CPU: 0 PID: 1217 Comm: syz.2.16 Not tainted 6.3.0-rc6 #2
+RIP: 0010:split_huge_page_to_list+0x175d/0x1a50 mm/huge_memory.c:2660
+Code: 48 8b bd 10 ff ff ff 48 c7 c6 c0 e2 cd 83 48 83 05 67 b8 ec 05 01 e8 d2 a8 e4 ff 48 83 05 62 b8 ec 05 01 c6 05 d2 56 65 05 01 <0f> 0b 48 83 05 59 b8 ec 05 01 e9 ed f6 ff ff e8 7f ec c0 ff 48 83
+RSP: 0018:ffffc9000052fba0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: ffff88800bd41e40
+RDX: 0000000000000000 RSI: ffff88800bd41e40 RDI: 0000000000000002
+RBP: ffffc9000052fcc0 R08: ffffffff81617641 R09: 0000000000000000
+R10: 0000000000000005 R11: fffff520000a5f2a R12: ffffea00005d0000
+R13: ffffea00005d0080 R14: 0000000000000001 R15: 0000000000000021
+FS:  00007f17aff0ea00(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f17af145f70 CR3: 000000000ab72002 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 00000000
+Call Trace:
+ <TASK>
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? console_unlock+0x1b4/0x240 kernel/printk/printk.c:2695
+ ? can_split_folio+0x530/0x530 arch/x86/include/asm/bitops.h:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? try_memory_failure_hugetlb+0x1bf/0xa40 mm/memory-failure.c:1943
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ split_huge_page include/linux/huge_mm.h:188 [inline]
+ try_to_split_thp_page+0x13e/0x5c0 mm/memory-failure.c:1622
+ memory_failure+0x9d8/0x2150 mm/memory-failure.c:2185
+ ? try_memory_failure_hugetlb+0xa40/0xa40 include/linux/hugetlb.h:677
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? ns_capable_common+0x9d/0x140 kernel/capability.c:363
+ madvise_inject_error mm/madvise.c:1142 [inline]
+ do_madvise+0x8d9/0xf20 mm/madvise.c:1427
+ ? madvise_free_pte_range+0x1760/0x1760 arch/x86/include/asm/bitops.h:207
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? handle_mm_fault+0x42c/0x910 mm/memory.c:5229
+ ? __kasan_check_write+0x28/0x40 mm/kasan/shadow.c:37
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? do_user_addr_fault+0x722/0x1dc0 arch/x86/mm/fault.c:1467
+ __do_sys_madvise mm/madvise.c:1452 [inline]
+ __se_sys_madvise mm/madvise.c:1450 [inline]
+ __x64_sys_madvise+0xb5/0x120 mm/madvise.c:1450
+ ? exc_page_fault+0xd2/0x1a0 arch/x86/mm/fault.c:1557
+ do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+ do_syscall_64+0x41/0x90 arch/x86/entry/common.c:80
+ entry_SYSCALL_64_after_hwframe+0x62/0xcc
+RIP: 0033:0x7f17af1b572d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffc453461f8 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+RAX: ffffffffffffffda RBX: 00007f17af3d5fa0 RCX: 00007f17af1b572d
+RDX: 0000000000000064 RSI: 0000000000004000 RDI: 0000200000002000
+RBP: 00007f17af23abc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000ff8 R15: 00007f17af3d5fa0
+ </TASK>
+---[ end trace 0000000000000000 ]---
+Memory failure: 0x17402: recovery action for unsplit thp: Ignored
+2025/08/01 15:30:27 executed programs: 2
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+2025/08/01 15:30:32 executed programs: 273
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+Memory failure: 0x17402: already hardware poisoned
+Injecting memory failure for pfn 0x17402 at process virtual address 0x200000002000
+

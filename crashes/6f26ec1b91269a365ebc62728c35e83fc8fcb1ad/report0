@@ -1,0 +1,114 @@
+EXT4-fs error (device loop1): ext4_find_extent:899: inode #15: comm syz.1.1472: inode has invalid extent depth: 25964
+EXT4-fs warning (device loop1): ext4_da_update_reserve_space:369: ext4_da_update_reserve_space: ino 15, used 1 with only 0 reserved data blocks
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 1483 at fs/ext4/inode.c:373 ext4_da_update_reserve_space+0x44a/0x660 fs/ext4/inode.c:369
+Modules linked in:
+CPU: 0 PID: 1483 Comm: kworker/u2:10 Not tainted 6.3.0-rc6 #2
+Workqueue: writeback wb_workfn (flush-7:1)
+RIP: 0010:ext4_da_update_reserve_space+0x44a/0x660 fs/ext4/inode.c:373
+Code: 8b 7c 24 28 41 57 ba 71 01 00 00 49 c7 c0 20 b0 d1 83 53 48 c7 c1 60 99 d1 83 4c 89 c6 e8 5e e6 10 00 48 83 05 b6 d3 c0 05 01 <0f> 0b 48 b8 00 00 00 00 00 fc ff df 48 8b 55 d0 48 c1 ea 03 0f b6
+RSP: 0018:ffffc9000077f1a0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: 0000000000000001 RCX: ffff88800a080f40
+RDX: 0000000000000000 RSI: ffff88800a080f40 RDI: 0000000000000002
+RBP: ffffc9000077f1f0 R08: ffffffff81c3b3ec R09: 0000000000000000
+R10: 0000000000000001 R11: fffff520000efdcd R12: ffff888009db2170
+R13: 0000000000000001 R14: ffff88801aadd000 R15: 0000000000000000
+FS:  0000000000000000(0000) GS:ffffffff84b4c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ff2babb2008 CR3: 00000000107e6003 CR4: 0000000000770ef0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff4ff0 DR7: 0000000000000400
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ ext4_ext_map_blocks+0xe26/0x3890 fs/ext4/extents.c:4339
+ ? ext4_ext_release+0x20/0x20 fs/ext4/extents.c:3124
+ ? wb_do_writeback fs/fs-writeback.c:2208 [inline]
+ ? wb_workfn+0x2c5/0xf40 fs/fs-writeback.c:2248
+ ? worker_thread+0x727/0x1520 kernel/workqueue.c:2537
+ ? ret_from_fork+0x1f/0x30 arch/x86/entry/entry_64.S:308
+ ? __stack_depot_save+0x42/0x6b0 lib/stackdepot.c:371
+ ? ext4_es_lookup_extent+0xd0/0xbd0 fs/ext4/extents_status.c:923
+ ext4_map_blocks+0x8b5/0x1e80 fs/ext4/inode.c:651
+ ? ext4_issue_zeroout+0x200/0x200 fs/ext4/inode.c:431
+ ? slab_post_alloc_hook mm/slab.h:771 [inline]
+ ? slab_alloc_node mm/slub.c:3452 [inline]
+ ? slab_alloc mm/slub.c:3460 [inline]
+ ? __kmem_cache_alloc_lru mm/slub.c:3467 [inline]
+ ? kmem_cache_alloc+0x232/0x4b0 mm/slub.c:3476
+ ? mpage_release_unused_pages+0xab0/0xab0 fs/ext4/inode.c:1586
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ mpage_map_one_extent fs/ext4/inode.c:2421 [inline]
+ mpage_map_and_submit_extent+0x307/0x1400 fs/ext4/inode.c:2474
+ ext4_do_writepages+0x1271/0x23f0 fs/ext4/inode.c:2876
+ ? mpage_map_and_submit_extent+0x1400/0x1400 fs/ext4/inode.c:2537
+ ? ret_from_fork+0x1f/0x30 arch/x86/entry/entry_64.S:308
+ ext4_writepages+0x2b0/0x560 fs/ext4/inode.c:2964
+ ? ext4_normal_submit_inode_data_buffers+0x1f0/0x1f0 fs/ext4/inode.c:2984
+ ? wait_task_zombie+0x143e/0x1de0 kernel/exit.c:1205
+ ? wait_consider_task+0x59b/0x1030 kernel/exit.c:1432
+ ? do_wait_pid kernel/exit.c:1563 [inline]
+ ? do_wait+0xa27/0xe00 kernel/exit.c:1605
+ ? kernel_wait+0xc6/0x1b0 kernel/exit.c:1792
+ ? call_usermodehelper_exec_sync kernel/umh.c:137 [inline]
+ ? call_usermodehelper_exec_work+0xff/0x200 kernel/umh.c:164
+ ? process_one_work+0x985/0x1550 kernel/workqueue.c:2390
+ ? worker_thread+0x727/0x1520 kernel/workqueue.c:2537
+ ? ext4_normal_submit_inode_data_buffers+0x1f0/0x1f0 fs/ext4/inode.c:2984
+ do_writepages+0x1e8/0x700 mm/page-writeback.c:2551
+ ? dirty_ratio_handler+0xe0/0xe0 mm/page-writeback.c:527
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? wb_io_lists_populated+0x81/0x180 fs/fs-writeback.c:87
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? inode_io_list_move_locked+0x194/0x260 fs/fs-writeback.c:130
+ __writeback_single_inode+0xf0/0xd10 fs/fs-writeback.c:1600
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ writeback_sb_inodes+0x514/0x1090 fs/fs-writeback.c:1891
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? move_expired_inodes+0x599/0x860 fs/fs-writeback.c:1415
+ ? redirty_tail+0xa0/0xa0 fs/fs-writeback.c:1328
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? static_key_false include/linux/jump_label.h:270 [inline]
+ ? trace_writeback_queue_io include/trace/events/writeback.h:498 [inline]
+ ? queue_io+0x26d/0x490 fs/fs-writeback.c:1444
+ ? vbin_printf+0x1ba0/0x1ba0 lib/vsprintf.c:3089
+ wb_writeback+0x29e/0xa50 fs/fs-writeback.c:2065
+ ? __writeback_inodes_wb+0x2c0/0x2c0 fs/fs-writeback.c:1946
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? to_kthread kernel/kthread.c:76 [inline]
+ ? kthread_data+0x68/0xf0 kernel/kthread.c:234
+ wb_do_writeback fs/fs-writeback.c:2208 [inline]
+ wb_workfn+0x2c5/0xf40 fs/fs-writeback.c:2248
+ ? ttwu_do_activate kernel/sched/core.c:3713 [inline]
+ ? ttwu_queue kernel/sched/core.c:3956 [inline]
+ ? try_to_wake_up+0x536/0xe50 kernel/sched/core.c:4278
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? inode_wait_for_writeback+0x90/0x90 fs/fs-writeback.c:1488
+ ? rb_erase_cached include/linux/rbtree.h:126 [inline]
+ ? __dequeue_entity kernel/sched/fair.c:650 [inline]
+ ? set_next_entity+0x27c/0xa40 kernel/sched/fair.c:4991
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? write_comp_data+0x27/0xa0 kernel/kcov.c:236
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ ? __perf_event_task_sched_in+0x1b4/0x4d0 kernel/events/core.c:3987
+ ? __kasan_check_read+0x25/0x30 mm/kasan/shadow.c:31
+ ? read_word_at_a_time+0x1a/0x30 include/asm-generic/rwonce.h:85
+ ? strscpy+0xbb/0x330 lib/string.c:158
+ process_one_work+0x985/0x1550 kernel/workqueue.c:2390
+ ? __sanitizer_cov_trace_pc+0x31/0x80 kernel/kcov.c:207
+ worker_thread+0x727/0x1520 kernel/workqueue.c:2537
+ ? pci_mmcfg_check_reserved+0x260/0x260
+ ? rescuer_thread+0x1080/0x1080 kernel/workqueue.c:2637
+ kthread+0x347/0x450 kernel/kthread.c:376
+ ? calculate_sigpending+0xa6/0xd0 kernel/signal.c:199
+ ? kthread_exit+0x110/0x110 kernel/kthread.c:76
+ ret_from_fork+0x1f/0x30 arch/x86/entry/entry_64.S:308
+ </TASK>
+---[ end trace 0000000000000000 ]---
+SYZFAIL: failed to recv rpc
+fd=3 want=4 recv=0 n=0 (errno 9: Bad file descriptor)
+loop5: detected capacity change from 0 to 2048
+EXT4-fs (loop1): unmounting filesystem 00000000-0000-0000-0000-000000000000.

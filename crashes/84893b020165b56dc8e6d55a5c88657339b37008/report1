@@ -1,0 +1,34 @@
+EXT4-fs (loop4): Unrecognized mount option "uid>00000000000000000000" or missing value
+9pnet: Insufficient options for proto=fd
+loop0: detected capacity change from 0 to 512
+------------[ cut here ]------------
+Trying to write to read-only block-device loop0 (partno 0)
+WARNING: CPU: 1 PID: 92994 at block/blk-core.c:700 bio_check_ro -5.14/block/blk-core.c:700 [inline]
+WARNING: CPU: 1 PID: 92994 at block/blk-core.c:700 submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Modules linked in:
+CPU: 1 PID: 92994 Comm: kmmpd-loop0 Not tainted 5.14.0 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:bio_check_ro -5.14/block/blk-core.c:700 [inline]
+RIP: 0010:submit_bio_checks+0xef6/0x11e0 -5.14/block/blk-core.c:813
+Code: 00 00 45 0f b6 a4 24 38 03 00 00 48 89 ef 48 8d 74 24 50 e8 2c a0 fe ff 48 c7 c7 c0 07 17 a7 48 89 c6 44 89 e2 e8 f3 31 c0 01 <0f> 0b e9 52 f9 ff ff e8 fe 63 63 ff 4c 89 e2 48 b8 00 00 00 00 00
+RSP: 0018:ffff888020da7b08 EFLAGS: 00010286
+RAX: 0000000000000000 RBX: 1ffff110041b4f67 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffff88801477cd80 RDI: ffffed10041b4f53
+RBP: ffff88801b123e00 R08: ffffffffa425ed23 R09: 0000000000000000
+R10: 0000000000000001 R11: ffffed100da25cca R12: 0000000000000000
+R13: ffff88801b123e10 R14: ffff888017650c80 R15: ffff888003a4bf80
+FS:  0000000000000000(0000) GS:ffff88806d100000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f956c38e6b8 CR3: 000000001d4c0000 CR4: 0000000000750ee0
+PKRU: 55555554
+Call Trace:
+ submit_bio_noacct+0x7e/0xeb0 -5.14/block/blk-core.c:1028
+ submit_bio+0x17e/0x340 -5.14/block/blk-core.c:1105
+ submit_bh_wbc.isra.0+0x4e4/0x690 -5.14/fs/buffer.c:3050
+ write_mmp_block+0x358/0x6f0 -5.14/fs/ext4/mmp.c:55
+ kmmpd+0x4c5/0xa60 -5.14/fs/ext4/mmp.c:172
+ kthread+0x375/0x450 -5.14/kernel/kthread.c:319
+ ret_from_fork+0x1f/0x30 -5.14/arch/x86/entry/entry_64.S:295
+---[ end trace cb18c1d1fafc2be6 ]---
+EXT4-fs (loop0): mounted filesystem without journal. Opts: ,errors=continue. Quota mode: writeback.
+ext4 filesystem being mounted at /405/file0 supports timestamps until 2038 (0x7fffffff)

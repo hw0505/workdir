@@ -1,0 +1,46 @@
+loop6: detected capacity change from 0 to 136
+sg_write: data in/out 65500/2905 bytes for SCSI command 0x0-- guessing data in;
+   program syz.7.2771 not setting count and/or reply_len properly
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 10242 at lib/iov_iter.c:623 _copy_from_iter+0x301/0x1060
+Modules linked in:
+CPU: 0 PID: 10242 Comm: syz.7.2771 Not tainted 6.3.0-rc6 #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.12.0-59-gc9ba5276e321-prebuilt.qemu.org 04/01/2014
+RIP: 0010:_copy_from_iter+0x301/0x1060
+Code: 4d 8b 6f 08 48 b8 00 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 49 0b 00 00 49 8b 6f 10 e9 91 fe ff ff e8 4f 35 47 ff <0f> 0b 45 31 e4 e9 e1 fe ff ff e8 40 35 47 ff 31 ff 89 de e8 07 37
+RSP: 0018:ffff888026d8f618 EFLAGS: 00010282
+RAX: 0000000000000ed9 RBX: 0000000000000000 RCX: 0000000000080000
+RDX: ffffc90003998000 RSI: ffff88802700e480 RDI: 0000000000000002
+RBP: 0000000000001000 R08: ffff888026d8fa98 R09: 0000000000000100
+R10: ffff8880041eb867 R11: ffffed100083d70c R12: 0000000000001000
+R13: ffffea0000396600 R14: 0000000000000000 R15: ffff888026d8f838
+FS:  00007fbc9afee700(0000) GS:ffff88806d200000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000200000000002 CR3: 000000001d88a000 CR4: 0000000000750ef0
+PKRU: 80000000
+Call Trace:
+ <TASK>
+loop2: detected capacity change from 0 to 2048
+ copy_page_from_iter+0x25f/0x430
+ blk_rq_map_user_iov+0xb3a/0x15f0
+EXT4-fs: Ignoring removed i_version option
+ blk_rq_map_user+0xfa/0x160
+ blk_rq_map_user_io+0xcf/0xe0
+ sg_common_write.isra.0+0xd4b/0x1580
+loop6: detected capacity change from 0 to 8192
+ sg_write+0x6ce/0xb30
+ vfs_write+0x255/0xba0
+ ksys_write+0x125/0x250
+ do_syscall_64+0x3c/0x90
+ entry_SYSCALL_64_after_hwframe+0x72/0xdc
+RIP: 0033:0x7fbc9c9ac72d
+Code: 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fbc9afedba8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007fbc9cbccfa0 RCX: 00007fbc9c9ac72d
+RDX: 0000000000000b83 RSI: 0000200000000100 RDI: 0000000000000005
+RBP: 00007fbc9ca31bc0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fbc9cbccfac R14: 00007fbc9cbcd038 R15: 00007fbc9afedd40
+ </TASK>
+---[ end trace 0000000000000000 ]---
+ext4 filesystem being mounted at /383/file0 supports timestamps until 2038 (0x7fffffff)
